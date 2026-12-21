@@ -1,0 +1,29 @@
+extends SceneTree
+## Plays the first year of Dykanka with every plan of the scripted player and prints the results.
+## Use it after changing values in data/:
+##   godot --headless --path . --script res://tools/simulate.gd
+
+const GameData := preload("res://game/game_data.gd")
+const ScriptedPlayer := preload("res://tests/support/scripted_player.gd")
+
+
+func _process(_delta: float) -> bool:
+	var data := GameData.new()
+	data.load_all()
+	if not data.errors.is_empty():
+		print("\n".join(data.errors))
+		quit(1)
+		return true
+	print("%-15s %8s %6s %5s   %s" % ["plan", "families", "grain", "wood", "what went wrong"])
+	for plan: String in ScriptedPlayer.PLANS:
+		var result := ScriptedPlayer.play(data, ScriptedPlayer.PLANS[plan])
+		var settlement: ScriptedPlayer.Settlement = result.chapter.settlement
+		var problems := PackedStringArray()
+		for event: Dictionary in result.events:
+			if event.kind == "warning" or event.kind == "family_left":
+				problems.append("%s %s (%s)" % ["-1" if event.kind == "family_left" else "warning", event.trouble, event.date])
+			elif event.kind == "harvest" and event.spoiled.get("grain", 0) > 0:
+				problems.append("%d grain spoiled" % event.spoiled.grain)
+		print("%-15s %8d %6d %5d   %s" % [plan, settlement.families, settlement.stores.amount("grain"),
+				settlement.stores.amount("wood"), ", ".join(problems)])
+	return true
