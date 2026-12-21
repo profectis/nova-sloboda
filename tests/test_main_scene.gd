@@ -39,7 +39,7 @@ func test_a_chapter_ends_with_the_result_and_can_be_restarted() -> void:
 
 func test_every_shown_text_exists() -> void:
 	var shown := PackedStringArray()
-	for reason: String in ["outside", "terrain", "occupied", "near_terrain", "no_family", "cost"]:
+	for reason: String in ["outside", "terrain", "occupied", "near_terrain", "no_family", "cost", "limit"]:
 		shown.append("REASON_" + reason.to_upper())
 	for trouble in Main.Settlement.TROUBLES:
 		for key: String in ["OUTLOOK_%s", "OUTLOOK_%s_FINE", "MESSAGE_WARNING_%s", "MESSAGE_LEFT_%s", "END_LEFT_%s"]:

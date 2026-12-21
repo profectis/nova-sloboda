@@ -29,5 +29,13 @@
 		"width": 2, "height": 2,
 		"cost": { "wood": 10 },
 		"storage": 80
+	},
+	"church": {
+		"name": "BUILDING_CHURCH_NAME",
+		"info": "BUILDING_CHURCH_INFO",
+		"width": 3, "height": 3,
+		"cost": { "wood": 40, "silver": 20 },
+		"limit": 1,
+		"community": 1
 	}
 }

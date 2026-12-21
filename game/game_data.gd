@@ -6,6 +6,7 @@ const TileGrid := preload("res://core/tile_grid.gd")
 
 const TIME_FILE := "balance/time.json"
 const ECONOMY_FILE := "balance/economy.json"
+const CONTENTMENT_FILE := "balance/contentment.json"
 const RESOURCES_FILE := "resources.json"
 const BUILDINGS_FILE := "buildings.json"
 const START_PLACES_FILE := "start_places.json"
@@ -25,9 +26,33 @@ const ECONOMY_SCHEMA := {
 	"base_storage": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"harvest_day": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
 	"trouble_check_days": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
+	"currency": { "type": DataReader.TEXT },
+	"dues_per_family": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"newcomers_in_freedom": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"newcomers_with_dues": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"contentment_for_newcomers": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"contentment_for_all_newcomers": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+}
+## All in points of contentment, except for the number of families in "expected above".
+const CONTENTMENT_SCHEMA := {
+	"start": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"base": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"home_met": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"home_missing": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"food_met": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"food_missing": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"warmth_met": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"warmth_missing": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"community_met": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"community_missing_per_family": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"community_missing_max": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"community_expected_above": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"freedom_met": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"freedom_missing": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 }
 const RESOURCE_SCHEMA := {
 	"name": { "type": DataReader.TEXT },
+	"needs_storage": { "type": DataReader.FLAG, "default": true },
 }
 const BUILDING_SCHEMA := {
 	"name": { "type": DataReader.TEXT },
@@ -37,6 +62,8 @@ const BUILDING_SCHEMA := {
 	"cost": { "type": DataReader.AMOUNTS },
 	"housing": { "type": DataReader.WHOLE_NUMBER, "min": 0, "default": 0 },
 	"workers": { "type": DataReader.WHOLE_NUMBER, "min": 0, "default": 0 },
+	"limit": { "type": DataReader.WHOLE_NUMBER, "min": 0, "default": 0 }, ## 0 for any number
+	"community": { "type": DataReader.WHOLE_NUMBER, "min": 0, "default": 0 },
 	"storage": { "type": DataReader.WHOLE_NUMBER, "min": 0, "default": 0 },
 	"produces": { "type": DataReader.AMOUNTS, "default": {} },
 	"harvest": { "type": DataReader.AMOUNTS, "default": {} },
@@ -51,6 +78,7 @@ const START_PLACE_SCHEMA := {
 	"name": { "type": DataReader.TEXT },
 	"start_year": { "type": DataReader.WHOLE_NUMBER, "min": 1648 },
 	"years": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
+	"free_years": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"camp_x": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"camp_y": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"families": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
@@ -63,7 +91,7 @@ const START_PLACE_SCHEMA := {
 }
 
 var time := {}
-var economy := {}
+var economy := {} ## With "contentment" and "unlimited" (resources without storage), as Settlement needs it
 var resources := {}
 var buildings := {}
 var start_places := {}
@@ -76,7 +104,9 @@ func load_all(folder := "res://data") -> void:
 	var reader := DataReader.new()
 	time = reader.read_record(folder.path_join(TIME_FILE), TIME_SCHEMA)
 	economy = reader.read_record(folder.path_join(ECONOMY_FILE), ECONOMY_SCHEMA)
+	economy.contentment = reader.read_record(folder.path_join(CONTENTMENT_FILE), CONTENTMENT_SCHEMA)
 	resources = reader.read_table(folder.path_join(RESOURCES_FILE), RESOURCE_SCHEMA)
+	economy.unlimited = resources.keys().filter(func(id: String) -> bool: return not resources[id].get("needs_storage", true))
 	buildings = reader.read_table(folder.path_join(BUILDINGS_FILE), BUILDING_SCHEMA)
 	start_places = reader.read_table(folder.path_join(START_PLACES_FILE), START_PLACE_SCHEMA)
 	terrain = reader.read_table(folder.path_join(TERRAIN_FILE), TERRAIN_SCHEMA)
@@ -86,7 +116,7 @@ func load_all(folder := "res://data") -> void:
 	if not resources.is_empty(): # Otherwise its own error is enough.
 		for field: String in ["cost", "produces", "harvest"]:
 			_check_resource_ids(reader, buildings, field, folder.path_join(BUILDINGS_FILE))
-		for field: String in ["food", "fuel"]:
+		for field: String in ["food", "fuel", "currency"]:
 			if economy.has(field) and not resources.has(economy[field]):
 				reader.add_error(folder.path_join(ECONOMY_FILE), field, "is not a resource from " + RESOURCES_FILE)
 		_check_resource_ids(reader, start_places, "stock", folder.path_join(START_PLACES_FILE))

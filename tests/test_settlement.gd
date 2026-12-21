@@ -9,17 +9,26 @@ const TileGrid := preload("res://core/tile_grid.gd")
 
 const RULES := {
 	"food": "grain", "food_per_family": 10, "fuel": "wood", "fuel_per_home": 10,
-	"base_storage": 100, "harvest_day": 5, "trouble_check_days": 2,
+	"base_storage": 100, "harvest_day": 5, "trouble_check_days": 2, "unlimited": ["silver"],
+	"currency": "silver", "dues_per_family": 3, "newcomers_in_freedom": 2, "newcomers_with_dues": 1,
+	"contentment_for_newcomers": 40, "contentment_for_all_newcomers": 60,
+	"contentment": {
+		"start": 50, "base": 30, "home_met": 10, "home_missing": 15, "food_met": 10, "food_missing": 30,
+		"warmth_met": 10, "warmth_missing": 30, "community_met": 20, "community_missing_per_family": 4,
+		"community_missing_max": 40, "community_expected_above": 10, "freedom_met": 10, "freedom_missing": 10,
+	},
 }
 const BASE := {
 	"width": 1, "height": 1, "cost": {}, "housing": 0, "workers": 0, "storage": 0,
 	"produces": {}, "harvest": {}, "near_terrain": "", "near_radius": 1, "near_tiles_needed": 1,
+	"limit": 0, "community": 0,
 }
 
 var _definitions := {
 	"home": BASE.merged({ "housing": 1, "cost": { "wood": 5 } }, true),
 	"cutter": BASE.merged({ "workers": 1, "produces": { "wood": 20 }, "near_terrain": "forest", "near_tiles_needed": 2 }, true),
 	"field": BASE.merged({ "workers": 1, "harvest": { "grain": 60 } }, true),
+	"church": BASE.merged({ "community": 1, "limit": 1, "cost": { "silver": 5 } }, true),
 	"barn": BASE.merged({ "storage": 50 }, true),
 }
 
@@ -165,6 +174,103 @@ func test_forecast_reaches_into_the_next_year() -> void:
 	check_eq(settlement.forecast().hunger, { "season": "spring", "day": 8 }, "hunger after the winter")
 
 
+func test_newcomers_need_a_free_home() -> void:
+	var settlement := _settlement(1, 100, 100)
+	settlement.build("home", Vector2i(0, 2))
+	_run(settlement, 10)
+	check_eq(settlement.families, 1, "families without a free home")
+	for x in range(1, 5):
+		settlement.build("home", Vector2i(x, 2))
+	var events := _run(settlement, 10)
+	check_eq(settlement.families, 3, "two families arrive in autumn")
+	check_eq(_of_kind(events, Settlement.EVENT_ARRIVED),
+			[{ "kind": "arrived", "count": 2 }] as Array[Dictionary], "event")
+	_run(settlement, 10)
+	check_eq(settlement.families, 3, "nobody arrives in winter")
+
+
+func test_fewer_newcomers_when_discontent_or_with_dues() -> void:
+	var settlement := _settlement(1, 0, 0)
+	settlement.contentment = 60
+	check_eq(settlement.willing_newcomers(), 2, "content and free")
+	settlement.contentment = 59
+	check_eq(settlement.willing_newcomers(), 1, "less content")
+	settlement.contentment = 39
+	check_eq(settlement.willing_newcomers(), 0, "discontent")
+	settlement.contentment = 100
+	settlement.end_freedom()
+	check_eq(settlement.willing_newcomers(), 1, "content, but with dues")
+	_run(settlement, 1)
+	check_eq(settlement.willing_newcomers(), 0, "content, but hungry today")
+
+
+func test_every_need_changes_the_contentment() -> void:
+	var settlement := _settlement(1, 100, 100)
+	check_eq(settlement.contentment_target(), 45, "homeless")
+	settlement.build("home", Vector2i(0, 2))
+	check_eq(settlement.contentment_target(), 70, "all is well")
+	settlement.stores.add("silver", 5)
+	settlement.build("church", Vector2i(1, 2))
+	check_eq(settlement.contentment_target(), 90, "with a church")
+	settlement.end_freedom()
+	check_eq(settlement.contentment_target(), 70, "with dues")
+	settlement.stores.take("grain", 100)
+	_run(settlement, 1)
+	check_eq(settlement.contentment_target(), 30, "hungry")
+	settlement.stores.add("grain", 100)
+	_run(settlement, 4)
+	check_eq(settlement.contentment_target(), 70, "fed again")
+
+
+func test_contentment_moves_one_point_a_day() -> void:
+	var settlement := _settlement(1, 100, 100)
+	settlement.build("home", Vector2i(0, 2))
+	_run(settlement, 5)
+	check_eq(settlement.contentment, 55, "after 5 days")
+
+
+func test_only_a_larger_settlement_misses_a_church() -> void:
+	var settlement := _settlement(10, 0, 0)
+	check_eq(settlement.contentment_points().community, 0, "10 families")
+	settlement.families = 13
+	check_eq(settlement.contentment_points().community, -12, "13 families")
+	settlement.families = 50
+	check_eq(settlement.contentment_points().community, -40, "never more than the limit")
+
+
+func test_only_one_church() -> void:
+	var settlement := _settlement(1, 0, 0)
+	settlement.stores.add("silver", 500)
+	check_eq(settlement.stores.amount("silver"), 500, "silver needs no storage")
+	settlement.build("church", Vector2i(0, 2))
+	check_eq(settlement.build("church", Vector2i(1, 2)), Settlement.LIMIT, "second church")
+
+
+func test_dues_are_paid_in_autumn_after_the_freedom() -> void:
+	var settlement := _settlement(1, 100, 100)
+	settlement.build("home", Vector2i(0, 2))
+	_run(settlement, 25)
+	check_eq(settlement.stores.amount("silver"), 0, "silver while free")
+	settlement.end_freedom()
+	settlement.stores.add("grain", 100)
+	_run(settlement, 25)
+	check_eq(settlement.stores.amount("silver"), 0, "silver before the next autumn")
+	settlement.stores.add("grain", 100)
+	check_eq(_of_kind(_run(settlement, 10), Settlement.EVENT_DUES),
+			[{ "kind": "dues", "amount": 3 }] as Array[Dictionary], "event")
+	check_eq(settlement.stores.amount("silver"), 3, "silver")
+
+
+func test_freedom_runs_out() -> void:
+	var settlement := _settlement(1, 100, 100)
+	settlement.build("home", Vector2i(0, 2))
+	settlement.free_until_year = 1659
+	check_eq(_of_kind(_run(settlement, 39), Settlement.EVENT_FREEDOM_OVER).size(), 0, "events before")
+	check_eq(settlement.is_free(), true, "free on the last winter day")
+	check_eq(_of_kind(_run(settlement, 1), Settlement.EVENT_FREEDOM_OVER).size(), 1, "events")
+	check_eq(settlement.is_free(), false, "free in 1659")
+
+
 func test_demolishing_gives_back_half_and_frees_the_site() -> void:
 	var settlement := _settlement(1, 0, 5)
 	settlement.build("home", Vector2i(0, 2))
@@ -192,6 +298,7 @@ func _settlement(families: int, grain: int, wood: int) -> Settlement:
 	}, { "meadow": { "buildable": true }, "forest": { "buildable": false } }, DataReader.new(), "x")
 	var settlement := Settlement.new(Calendar.new(1658, 10), grid, _definitions, RULES)
 	settlement.families = families
+	settlement.free_until_year = 1700
 	settlement.stores.add("grain", grain)
 	settlement.stores.add("wood", wood)
 	return settlement

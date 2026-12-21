@@ -3,7 +3,13 @@
 	"food_per_family": 6,
 	"fuel": "wood",
 	"fuel_per_home": 6,
+	"currency": "silver",
+	"dues_per_family": 2,
 	"base_storage": 70,
 	"harvest_day": 20,
-	"trouble_check_days": 5
+	"trouble_check_days": 5,
+	"newcomers_in_freedom": 2,
+	"newcomers_with_dues": 1,
+	"contentment_for_newcomers": 40,
+	"contentment_for_all_newcomers": 60
 }

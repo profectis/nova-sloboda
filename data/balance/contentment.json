@@ -1,0 +1,10 @@
+{
+	"start": 50,
+	"base": 30,
+	"home_met": 10, "home_missing": 15,
+	"food_met": 10, "food_missing": 30,
+	"warmth_met": 10, "warmth_missing": 30,
+	"community_met": 20, "community_missing_per_family": 4, "community_missing_max": 40,
+	"community_expected_above": 10,
+	"freedom_met": 10, "freedom_missing": 10
+}

@@ -14,6 +14,7 @@ func _init(data: GameData, place_id: String) -> void:
 	settlement = Settlement.new(Calendar.new(place.start_year, data.time.days_per_season),
 			data.maps[place_id], data.buildings, data.economy)
 	settlement.families = place.families
+	settlement.free_until_year = place.start_year + place.free_years
 	for resource: String in place.stock:
 		settlement.stores.add(resource, place.stock[resource])
 	for building: Dictionary in place.buildings:

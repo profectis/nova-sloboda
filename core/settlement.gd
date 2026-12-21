@@ -3,6 +3,7 @@ extends RefCounted
 ## advance_day(), everything else is read from here.
 
 const Calendar := preload("res://core/calendar.gd")
+const Contentment := preload("res://core/contentment.gd")
 const Flow := preload("res://core/flow.gd")
 const Placement := preload("res://core/placement.gd")
 const Stores := preload("res://core/stores.gd")
@@ -11,6 +12,7 @@ const TileGrid := preload("res://core/tile_grid.gd")
 ## Refusals in addition to those of Placement.
 const NO_FAMILY := "no_family"
 const COST := "cost"
+const LIMIT := "limit"
 
 ## Troubles that make families leave.
 const HOMELESS := "homeless"
@@ -23,11 +25,18 @@ const EVENT_SEASON := "season"
 const EVENT_HARVEST := "harvest"
 const EVENT_WARNING := "warning"
 const EVENT_FAMILY_LEFT := "family_left"
+const EVENT_ARRIVED := "arrived"
+const EVENT_DUES := "dues"
+const EVENT_FREEDOM_OVER := "freedom_over"
 
 var calendar: Calendar
 var stores: Stores
 var grid: TileGrid
 var families: int
+## From 0 to 100. Moves by one point per day.
+var contentment: int
+## Until the end of the year before, the settlement pays no dues.
+var free_until_year: int
 ## Records with "type", "area", "yield_share" and "sown", in the order they were built.
 var buildings: Array[Dictionary] = []
 ## Troubles that occurred on the last day.
@@ -41,12 +50,15 @@ var _trouble_seen := {}
 var _trouble_checks := {}
 
 
+## `rules` needs the content of economy.json, `contentment` with its own rules and
+## `unlimited`, the resources that need no storage.
 func _init(new_calendar: Calendar, new_grid: TileGrid, definitions: Dictionary, rules: Dictionary) -> void:
 	calendar = new_calendar
 	grid = new_grid
 	_definitions = definitions
 	_rules = rules
-	stores = Stores.new(rules.base_storage)
+	stores = Stores.new(rules.base_storage, rules.unlimited)
+	contentment = rules.contentment.start
 
 
 # --- Building ---
@@ -54,6 +66,8 @@ func _init(new_calendar: Calendar, new_grid: TileGrid, definitions: Dictionary, 
 ## Returns Placement.OK or the first reason why this cannot be built here now.
 func check_build(type: String, position: Vector2i) -> String:
 	var definition: Dictionary = _definitions[type]
+	if definition.limit > 0 and count_of(type) >= definition.limit:
+		return LIMIT
 	var reason := Placement.check_site(grid, buildings, definition, position)
 	if reason != Placement.OK:
 		return reason
@@ -105,6 +119,14 @@ func refund(type: String) -> Dictionary:
 	return back
 
 
+func count_of(type: String) -> int:
+	var count := 0
+	for building in buildings:
+		if building.type == type:
+			count += 1
+	return count
+
+
 ## The building on this tile, or an empty record.
 func building_at(tile: Vector2i) -> Dictionary:
 	for building in buildings:
@@ -128,6 +150,10 @@ func homeless_families() -> int:
 	return maxi(0, families - housing())
 
 
+func free_homes() -> int:
+	return maxi(0, housing() - families)
+
+
 func free_families() -> int:
 	return maxi(0, families - _sum_of("workers"))
 
@@ -144,6 +170,45 @@ func working_buildings() -> Array[Dictionary]:
 	return working
 
 
+# --- Contentment and freedom ---
+
+## The points of each need, see Contentment.
+func contentment_points() -> Dictionary:
+	return Contentment.points({
+		Contentment.HOME: homeless_families() == 0,
+		Contentment.FOOD: not _is_troubled(HUNGER),
+		Contentment.WARMTH: not _is_troubled(COLD),
+		Contentment.COMMUNITY: _sum_of("community") > 0,
+		Contentment.FREEDOM: is_free(),
+	}, families, _rules.contentment)
+
+
+func contentment_target() -> int:
+	return Contentment.target(contentment_points(), _rules.contentment)
+
+
+## How many families would come at the start of a season if there were homes for them.
+## Nobody moves to a place where people are hungry or cold.
+func willing_newcomers() -> int:
+	if contentment < _rules.contentment_for_newcomers or _is_troubled(HUNGER) or _is_troubled(COLD):
+		return 0
+	var most: int = _rules.newcomers_in_freedom if is_free() else _rules.newcomers_with_dues
+	return most if contentment >= _rules.contentment_for_all_newcomers else mini(1, most)
+
+
+func is_free() -> bool:
+	return calendar.year < free_until_year
+
+
+## Ends the freedom from dues for good.
+func end_freedom() -> void:
+	free_until_year = mini(free_until_year, calendar.year)
+
+
+func yearly_dues() -> int:
+	return families * _rules.dues_per_family
+
+
 # --- Time ---
 
 ## Runs one day and returns what happened, as records with a "kind".
@@ -155,12 +220,10 @@ func advance_day() -> Array[Dictionary]:
 	_eat_and_heat()
 	if (calendar.elapsed_days + 1) % _rules.trouble_check_days == 0:
 		_check_troubles(events)
+	contentment = int(move_toward(contentment, contentment_target(), 1))
 	calendar.advance_day()
 	if calendar.day_of_season == 1:
-		events.append({ "kind": EVENT_SEASON, "season": calendar.season })
-		if is_sowing_time():
-			for building in buildings:
-				building.sown = not _definitions[building.type].harvest.is_empty()
+		_start_season(events)
 	return events
 
 
@@ -184,12 +247,31 @@ func copy() -> RefCounted:
 	var other: RefCounted = get_script().new(calendar.copy(), grid, _definitions, _rules)
 	other.stores = stores.copy()
 	other.families = families
+	other.contentment = contentment
+	other.free_until_year = free_until_year
 	other.buildings = buildings.duplicate(true)
 	for id: String in _flows:
 		other._flows[id] = _flows[id].copy()
 	other._trouble_seen = _trouble_seen.duplicate()
 	other._trouble_checks = _trouble_checks.duplicate()
 	return other
+
+
+func _start_season(events: Array[Dictionary]) -> void:
+	events.append({ "kind": EVENT_SEASON, "season": calendar.season })
+	if is_sowing_time():
+		for building in buildings:
+			building.sown = not _definitions[building.type].harvest.is_empty()
+		if calendar.year == free_until_year:
+			events.append({ "kind": EVENT_FREEDOM_OVER })
+	if calendar.season == Calendar.AUTUMN and not is_free():
+		stores.add(_rules.currency, yearly_dues())
+		events.append({ "kind": EVENT_DUES, "amount": yearly_dues() })
+	if calendar.season != Calendar.WINTER:
+		var arriving := mini(willing_newcomers(), free_homes())
+		if arriving > 0:
+			families += arriving
+			events.append({ "kind": EVENT_ARRIVED, "count": arriving })
 
 
 func _produce() -> void:
@@ -245,6 +327,11 @@ func _check_troubles(events: Array[Dictionary]) -> void:
 		elif families > 0:
 			families -= 1
 			events.append({ "kind": EVENT_FAMILY_LEFT, "trouble": trouble })
+
+
+## True from the day a trouble occurs until a check without it.
+func _is_troubled(trouble: String) -> bool:
+	return _trouble_seen.get(trouble, false) or _trouble_checks.get(trouble, 0) > 0
 
 
 func _use(resource: String, count: int) -> bool:

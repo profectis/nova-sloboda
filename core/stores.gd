@@ -1,14 +1,16 @@
 extends RefCounted
 ## Stored goods in whole units. No amount goes below 0 or above the capacity,
-## which applies to each resource on its own.
+## which applies to each resource on its own. Some need no room, such as money.
 
 var capacity: int
 
 var _amounts := {}
+var _unlimited: Array
 
 
-func _init(new_capacity: int) -> void:
+func _init(new_capacity: int, unlimited: Array = []) -> void:
 	capacity = new_capacity
+	_unlimited = unlimited
 
 
 func amount(resource: String) -> int:
@@ -17,9 +19,13 @@ func amount(resource: String) -> int:
 
 ## Stores as much as fits and returns how much that was. The rest spoils.
 func add(resource: String, count: int) -> int:
-	var stored := clampi(capacity - amount(resource), 0, count)
+	var stored := count if needs_no_room(resource) else clampi(capacity - amount(resource), 0, count)
 	_amounts[resource] = amount(resource) + stored
 	return stored
+
+
+func needs_no_room(resource: String) -> bool:
+	return resource in _unlimited
 
 
 ## Takes as much as there is and returns how much that was.
@@ -46,6 +52,6 @@ func pay(cost: Dictionary) -> bool:
 
 
 func copy() -> RefCounted:
-	var other: RefCounted = get_script().new(capacity)
+	var other: RefCounted = get_script().new(capacity, _unlimited)
 	other._amounts = _amounts.duplicate()
 	return other
