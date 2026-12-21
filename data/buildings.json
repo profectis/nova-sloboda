@@ -1,6 +1,33 @@
 {
-	"khata": { "name": "BUILDING_KHATA_NAME", "width": 2, "height": 2, "cost": { "wood": 12 } },
-	"woodcutter": { "name": "BUILDING_WOODCUTTER_NAME", "width": 2, "height": 2, "cost": { "wood": 8 } },
-	"field": { "name": "BUILDING_FIELD_NAME", "width": 3, "height": 3, "cost": {} },
-	"granary": { "name": "BUILDING_GRANARY_NAME", "width": 2, "height": 2, "cost": { "wood": 10 } }
+	"khata": {
+		"name": "BUILDING_KHATA_NAME",
+		"info": "BUILDING_KHATA_INFO",
+		"width": 2, "height": 2,
+		"cost": { "wood": 12 },
+		"housing": 1
+	},
+	"woodcutter": {
+		"name": "BUILDING_WOODCUTTER_NAME",
+		"info": "BUILDING_WOODCUTTER_INFO",
+		"width": 2, "height": 2,
+		"cost": { "wood": 8 },
+		"workers": 1,
+		"produces": { "wood": 20 },
+		"near_terrain": "forest", "near_radius": 3, "near_tiles_needed": 16
+	},
+	"field": {
+		"name": "BUILDING_FIELD_NAME",
+		"info": "BUILDING_FIELD_INFO",
+		"width": 3, "height": 3,
+		"cost": {},
+		"workers": 1,
+		"harvest": { "grain": 40 }
+	},
+	"granary": {
+		"name": "BUILDING_GRANARY_NAME",
+		"info": "BUILDING_GRANARY_INFO",
+		"width": 2, "height": 2,
+		"cost": { "wood": 10 },
+		"storage": 80
+	}
 }

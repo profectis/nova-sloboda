@@ -31,5 +31,10 @@ func test_all_names_have_an_english_text() -> void:
 	data.load_all()
 	for table: Dictionary in [data.resources, data.buildings, data.start_places]:
 		for id: String in table:
-			var key: String = table[id].name
-			check(not texts.get(key, "").is_empty(), "%s has an English text in strings.csv" % key)
+			_check_text(texts, table[id].name)
+			if table[id].has("info"):
+				_check_text(texts, table[id].info)
+
+
+func _check_text(texts: Dictionary, key: String) -> void:
+	check(not texts.get(key, "").is_empty(), "%s has an English text in strings.csv" % key)

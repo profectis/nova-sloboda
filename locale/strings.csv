@@ -1,7 +1,11 @@
 keys,en,uk
+BUILDING_FIELD_INFO,"Needs one family. Sown in spring, brings {harvest} grain in summer.",
 BUILDING_FIELD_NAME,Field,
+BUILDING_GRANARY_INFO,Keeps {storage} more of every good.,
 BUILDING_GRANARY_NAME,Granary,
+BUILDING_KHATA_INFO,A home for one family. Heated with wood in winter.,
 BUILDING_KHATA_NAME,Khata,
+BUILDING_WOODCUTTER_INFO,Needs one family and forest nearby. Brings up to {produces} wood per season.,
 BUILDING_WOODCUTTER_NAME,Woodcutter,
 PLACE_DYKANKA_NAME,Dykanka,
 RESOURCE_GRAIN_NAME,Grain,

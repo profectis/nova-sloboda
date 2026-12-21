@@ -1,0 +1,9 @@
+{
+	"food": "wood",
+	"food_per_family": 6,
+	"fuel": "wood",
+	"fuel_per_home": 6,
+	"base_storage": 70,
+	"harvest_day": 20,
+	"trouble_check_days": 5
+}
