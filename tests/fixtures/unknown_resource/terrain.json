@@ -1,0 +1,6 @@
+{
+	"meadow": { "buildable": true },
+	"forest": { "buildable": false },
+	"water": { "buildable": false },
+	"road": { "buildable": false }
+}

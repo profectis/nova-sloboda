@@ -2,14 +2,18 @@ extends RefCounted
 ## Reads JSON data files and checks them against a schema.
 ## Problems are collected in `errors`, so one run reports all of them.
 ##
-## A schema maps each field to a rule: { "type": TEXT }, { "type": WHOLE_NUMBER, "min": 1 },
-## { "type": NUMBER, "above": 0 } or { "type": AMOUNTS } (IDs with whole numbers from 0).
-## Every field is required, and unknown fields are errors, which catches typos.
+## A schema maps each field to a rule with one of the types below. Numbers can have a limit
+## ("min" or "above"), RECORDS need the "schema" of their entries. A field is required
+## unless its rule has a "default". Unknown fields are errors, which catches typos.
 
 const TEXT := "text"
 const NUMBER := "number"
 const WHOLE_NUMBER := "whole number"
-const AMOUNTS := "amounts"
+const FLAG := "flag" ## true or false
+const AMOUNTS := "amounts" ## IDs with whole numbers from 0
+const TEXTS := "texts" ## list of texts
+const TEXT_BY_ID := "text by id"
+const RECORDS := "records" ## list of records
 
 var errors: PackedStringArray = []
 
@@ -82,6 +86,8 @@ func _check_record(value: Variant, source: String, where: String, schema: Dictio
 		var field_where := field if where.is_empty() else "%s.%s" % [where, field]
 		if value.has(field):
 			record[field] = _check_value(value[field], source, field_where, schema[field])
+		elif schema[field].has("default"):
+			record[field] = schema[field].default
 		else:
 			add_error(source, field_where, "is missing")
 	for field: String in value:
@@ -94,10 +100,32 @@ func _check_record(value: Variant, source: String, where: String, schema: Dictio
 func _check_value(value: Variant, source: String, where: String, rule: Dictionary) -> Variant:
 	match rule.type:
 		TEXT:
-			if not value is String or value.strip_edges().is_empty():
-				add_error(source, where, "must be a text, got %s" % _show(value))
-				return ""
+			return _check_text(value, source, where)
+		FLAG:
+			if not value is bool:
+				add_error(source, where, "must be true or false, got %s" % _show(value))
+				return false
 			return value
+		TEXTS:
+			if not value is Array:
+				add_error(source, where, "must be a list in [ ]")
+				return []
+			return range(value.size()).map(func(i: int) -> String:
+				return _check_text(value[i], source, "%s[%d]" % [where, i]))
+		RECORDS:
+			if not value is Array:
+				add_error(source, where, "must be a list in [ ]")
+				return []
+			return range(value.size()).map(func(i: int) -> Dictionary:
+				return _check_record(value[i], source, "%s[%d]" % [where, i], rule.schema))
+		TEXT_BY_ID:
+			if not value is Dictionary:
+				add_error(source, where, "must be an object in { }")
+				return {}
+			var texts := {}
+			for id: String in value:
+				texts[id] = _check_text(value[id], source, "%s.%s" % [where, id])
+			return texts
 		AMOUNTS:
 			if not value is Dictionary:
 				add_error(source, where, "must be an object in { }")
@@ -109,6 +137,13 @@ func _check_value(value: Variant, source: String, where: String, rule: Dictionar
 			return amounts
 		_:
 			return _check_number(value, source, where, rule)
+
+
+func _check_text(value: Variant, source: String, where: String) -> String:
+	if not value is String or value.strip_edges().is_empty():
+		add_error(source, where, "must be a text, got %s" % _show(value))
+		return ""
+	return value
 
 
 ## JSON only knows floats, so whole numbers are converted to int here.

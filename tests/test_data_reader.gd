@@ -34,6 +34,34 @@ func test_missing_and_unknown_fields_are_reported() -> void:
 	_check_error('"size": 2', '"size": 2, "sise": 3', "x.json: sise is not a known field")
 
 
+func test_default_replaces_a_missing_field() -> void:
+	var reader := DataReader.new()
+	var record := reader.record_from_text("{}", "x.json",
+			{ "radius": { "type": DataReader.WHOLE_NUMBER, "default": 4 } })
+	check_eq(reader.errors, PackedStringArray(), "errors")
+	check_eq(record, { "radius": 4 }, "record")
+
+
+func test_lists_flags_and_nested_records() -> void:
+	var schema := {
+		"rows": { "type": DataReader.TEXTS },
+		"legend": { "type": DataReader.TEXT_BY_ID },
+		"open": { "type": DataReader.FLAG },
+		"spots": { "type": DataReader.RECORDS, "schema": { "x": { "type": DataReader.WHOLE_NUMBER } } },
+	}
+	var reader := DataReader.new()
+	var record := reader.record_from_text(
+			'{ "rows": ["a"], "legend": { "a": "b" }, "open": true, "spots": [{ "x": 1 }] }', "x.json", schema)
+	check_eq(reader.errors, PackedStringArray(), "errors")
+	check_eq(record, { "rows": ["a"], "legend": { "a": "b" }, "open": true, "spots": [{ "x": 1 }] }, "record")
+	reader.record_from_text(
+			'{ "rows": ["a", 1], "legend": { "a": 2 }, "open": 1, "spots": [{ "x": 1 }, {}] }', "x.json", schema)
+	check_eq(reader.errors, PackedStringArray([
+		"x.json: rows[1] must be a text, got 1", "x.json: legend.a must be a text, got 2",
+		"x.json: open must be true or false, got 1", "x.json: spots[1].x is missing",
+	]), "errors for wrong values")
+
+
 func test_broken_files_are_reported() -> void:
 	_check_error(VALID, "", "x.json: is empty")
 	_check_error(VALID, "[]", "x.json: must be an object in { }")
