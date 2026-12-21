@@ -2,14 +2,14 @@ keys,?plural,en,uk
 ?pluralrule,,nplurals=2; plural=(n != 1);,nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);
 BUILDING_CHUMAK_YARD_INFO,,Needs one family. Sends ox carts south with grain. They bring back salt and silver.,[MT] Потребує однієї родини. Посилає волів із зерном на південь. Назад вони везуть сіль і срібло.
 BUILDING_CHUMAK_YARD_NAME,,Chumak yard,[MT] Чумацький двір
-BUILDING_CHURCH_INFO,,"The heart of a larger sloboda. Makes families content, one is enough.",
-BUILDING_CHURCH_NAME,,Church,
-BUILDING_FIELD_INFO,,"Needs one family. Sown in spring, brings {harvest} grain in summer. Feeds two families.",
-BUILDING_FIELD_NAME,,Field,
-BUILDING_GRANARY_INFO,,Keeps {storage} more of every good. Without it a large harvest spoils.,
-BUILDING_GRANARY_NAME,,Granary,
-BUILDING_KHATA_INFO,,A home for one family. Heated with wood in winter. A free khata attracts newcomers.,
-BUILDING_KHATA_NAME,,Khata,
+BUILDING_CHURCH_INFO,,"The heart of a larger sloboda. Makes families content, one is enough.","[MT] Серце більшої слободи. Радує родини, однієї досить."
+BUILDING_CHURCH_NAME,,Church,[MT] Церква
+BUILDING_FIELD_INFO,,"Needs one family. Sown in spring, brings {harvest} grain in summer. Feeds two families.","[MT] Потребує однієї родини. Засівається навесні, улітку дає {harvest} зерна. Годує дві родини."
+BUILDING_FIELD_NAME,,Field,[MT] Поле
+BUILDING_GRANARY_INFO,,Keeps {storage} more of every good. Without it a large harvest spoils.,[MT] Вміщує на {storage} більше кожного добра. Без неї великий урожай псується.
+BUILDING_GRANARY_NAME,,Granary,[MT] Комора
+BUILDING_KHATA_INFO,,A home for one family. Heated with wood in winter. A free khata attracts newcomers.,[MT] Дім для однієї родини. Узимку опалюється дровами. Вільна хата вабить нових людей.
+BUILDING_KHATA_NAME,,Khata,[MT] Хата
 BUILDING_KORCHMA_INFO,,"The village inn. From ten families on, Cossacks stop here and offer their help.",[MT] Сільська корчма. Від десяти родин тут спиняються козаки й пропонують допомогу.
 BUILDING_KORCHMA_NAME,,Korchma,[MT] Корчма
 BUILDING_PALISADE_INFO,,Protection +{defence}. Hold the mouse button to build a row.,"[MT] Захист +{defence}. Тримайте кнопку миші, щоб ставити ряд."
@@ -18,8 +18,8 @@ BUILDING_SICH_INFO,,"Protection +{defence}. The camp of the Cossacks, where the 
 BUILDING_SICH_NAME,,Sich,[MT] Січ
 BUILDING_WATCHTOWER_INFO,,Protection +{defence}. Its signal fire warns the whole sloboda.,[MT] Захист +{defence}. Її сигнальний вогонь попереджає всю слободу.
 BUILDING_WATCHTOWER_NAME,,Watchtower,[MT] Сторожова вежа
-BUILDING_WOODCUTTER_INFO,,Needs one family and forest nearby. Brings up to {produces} wood per season.,
-BUILDING_WOODCUTTER_NAME,,Woodcutter,
+BUILDING_WOODCUTTER_INFO,,Needs one family and forest nearby. Brings up to {produces} wood per season.,[MT] Потребує однієї родини й лісу поруч. Дає до {produces} дерева за сезон.
+BUILDING_WOODCUTTER_NAME,,Woodcutter,[MT] Лісоруб
 BUILDING_ZYMIVNYK_INFO,,A winter farmstead: home and work for one family. Its animals are worth {produces} grain in every season.,"[MT] Зимове господарство: дім і праця для однієї родини. Худоба дає щосезону стільки, як {produces} зерна."
 BUILDING_ZYMIVNYK_NAME,,Zymivnyk,[MT] Зимівник
 CARD_ANDRUSOVO_A,,"Pay the ferryman, border or not","[MT] Заплатити перевізникові, хоч є кордон, хоч нема"
@@ -353,19 +353,34 @@ CARD_WOLVES_B,,Take the animals into the khaty,[MT] Забрати худобу 
 CARD_WOLVES_B_RESULT,,"Everybody is safe, but nobody sleeps well next to an ox.","[MT] Усі цілі, але поруч із волом добре не поспиш."
 CARD_WOLVES_TEXT,,"Tracks around the last khata, larger than a hand. In the night the oxen did not stop lowing.","[MT] Довкола крайньої хати сліди, більші за долоню. Уночі воли не переставали ревти."
 CARD_WOLVES_TITLE,,Wolves,[MT] Вовки
-CONTENTMENT_CHANGING,,{now} → {target},
-CONTENTMENT_NOW,,{now},
-CONTENTMENT_TITLE,,Contentment. Newcomers only come if it is high enough.,
-DEMOLISH_BACK,,Demolish: {name}. You get back: {goods}.,
-DEMOLISH_HINT,,Click a building to demolish it. Half of its cost comes back.,
-DEMOLISH_NAME,,Demolish,
-DEMOLISH_NOTHING_BACK,,Demolish: {name},
+CODEX_CHUMAKS_TEXT,,Traders who drove ox carts to the salt lakes of the Crimea and back. A caravan is called a valka and chooses its own otaman. A rooster rode along on the first cart as a clock. In Ukrainian the Milky Way is called the Chumak Way.,"[MT] Торговці, що їздили волами до соляних озер Криму й назад. Валка сама обирала собі отамана. На першому возі їхав півень замість годинника. Чумацький Шлях на небі названо на їхню честь."
+CODEX_CHUMAKS_TITLE,,Chumaks,[MT] Чумаки
+CODEX_HETMANATE_TEXT,,"The state of the Cossacks, founded in 1648 by Bohdan Khmelnytsky. Its uprising freed many peasants; it also brought massacres of Jews and Poles, which must not be forgotten. From 1654 on the Tsar was its protector, and he took one right after another from it. In 1764 the last hetman had to resign.","[MT] Козацька держава, заснована 1648 року Богданом Хмельницьким. Повстання звільнило багатьох селян; воно принесло й різанину євреїв та поляків, про яку не можна забувати. Від 1654 року цар був її протектором і відбирав у неї одне право за одним. 1764 року останній гетьман мусив зректися влади."
+CODEX_HETMANATE_TITLE,,The Hetmanate,[MT] Гетьманщина
+CODEX_KHATA_TEXT,,"A house of wood, wattle and clay, whitewashed inside and out, with a thick roof of straw or reeds. The stove takes up a quarter of the room. People cook in it, warm themselves at it and sleep on it.","[MT] Дім із дерева, лози й глини, побілений усередині й зовні, з товстою стріхою із соломи чи очерету. Піч займає чверть кімнати. У ній варять, біля неї гріються, на ній сплять."
+CODEX_KHATA_TITLE,,Khata,[MT] Хата
+CODEX_MUSCOVY_TEXT,,"This is what the state of the Tsars in Moscow was called on the maps of Europe. In 1721 Tsar Peter renamed it “Russian Empire” and so laid claim to the heritage of the old Kyivan Rus. In this game people keep the old name, as many did at the time.","[MT] Так на мапах Європи називали державу московських царів. 1721 року цар Петро перейменував її на «Російську імперію» і тим заявив права на спадок давньої Київської Русі. У цій грі люди тримаються старої назви, як тоді робив багато хто."
+CODEX_MUSCOVY_TITLE,,Muscovy,[MT] Московія
+CODEX_SICH_TEXT,,"The fortified camp of the Zaporozhian Cossacks on an island of the lower Dnipro. It moved several times; from 1652 to 1709 it stood at Chortomlyk. Everybody there had a voice in the rada, and the otaman was elected anew every year.","[MT] Укріплений табір запорозьких козаків на острові в пониззі Дніпра. Січ кілька разів переносили; від 1652 до 1709 року вона стояла на Чортомлику. На раді голос мав кожен, а отамана щороку обирали наново."
+CODEX_SICH_TITLE,,The Sich,[MT] Січ
+CODEX_SLOBODA_TEXT,,"A free settlement. Its founders promised newcomers that they would pay no dues for some years, often ten or more. So people came to empty land, and the empty land became villages. Many places in Ukraine are called Slobidka or Nova Sloboda to this day.","[MT] Вільне поселення. Засновники обіцяли прибулим, що ті кілька років, часто й понад десять, не платитимуть податків. Так люди приходили на порожню землю, і порожня земля ставала селами. Чимало місць в Україні й досі звуться Слобідка чи Нова Слобода."
+CODEX_SLOBODA_TITLE,,Sloboda,[MT] Слобода
+CODEX_TITLE,,Words and history,[MT] Слова й історія
+CONTENTMENT_CHANGING,,{now} → {target},[MT] {now} → {target}
+CONTENTMENT_NOW,,{now},[MT] {now}
+CONTENTMENT_TITLE,,Contentment. Newcomers only come if it is high enough.,"[MT] Вдоволення. Нові люди приходять, лише коли воно досить високе."
+DEMOLISH_BACK,,Demolish: {name}. You get back: {goods}.,[MT] Знести: {name}. Повернеться: {goods}.
+DEMOLISH_HINT,,Click a building to demolish it. Half of its cost comes back.,"[MT] Клацніть на будівлю, щоб знести її. Половина вартості повернеться."
+DEMOLISH_NAME,,Demolish,[MT] Знести
+DEMOLISH_NOTHING_BACK,,Demolish: {name},[MT] Знести: {name}
 DIFFICULTY_EASY,,easy,[MT] легко
 DIFFICULTY_HARD,,hard,[MT] важко
 DIFFICULTY_MEDIUM,,medium,[MT] середньо
 EFFECT_BURNS,,may burn: {name},[MT] може згоріти: {name}
 EFFECT_CONTENTMENT,,contentment,[MT] вдоволення
-EFFECT_FAMILIES,,family,[MT] родина
+EFFECT_FAMILIES,EFFECT_FAMILIES_PLURAL,family,[MT] родина
+,,families,[MT] родини
+,,,[MT] родин
 EFFECT_GOODS,,of all goods,[MT] усього добра
 EFFECT_STANDING,,standing with the Sich,[MT] повага на Січі
 EFFECT_THREAT,,Protection {protection} against {threat},[MT] Захист {protection} проти {threat}
@@ -382,29 +397,29 @@ Ukraine is defending its freedom against the same power again. People are still 
 Україна знову боронить свою свободу від тієї самої сили. Люди й далі зводять хати, печуть хліб і співають."
 ENDING_NOW_TITLE,,Then and now,[MT] Тоді й тепер
 ENDING_TITLE,,"The end of the Sich, 1775","[MT] Кінець Січі, 1775"
-END_ARRIVED,,Moved in: {count},
-END_CHAPTER,,The years {from} to {to} are over.,
-END_FAMILIES,,Families at the start: {start}. Living here now: {now}.,
-END_GROWN_TITLE,,The sloboda has grown,
-END_HELD_TITLE,,The sloboda has held on,
-END_LEFT_COLD,,Left because of the cold: {count},
-END_LEFT_HOMELESS,,Left without a home: {count},
-END_LEFT_HUNGER,,Left because of hunger: {count},
+END_ARRIVED,,Moved in: {count},[MT] Оселилося: {count}
+END_CHAPTER,,The years {from} to {to} are over.,[MT] Роки {from}–{to} минули.
+END_FAMILIES,,Families at the start: {start}. Living here now: {now}.,[MT] Родин на початку: {start}. Тепер тут живе: {now}.
+END_GROWN_TITLE,,The sloboda has grown,[MT] Слобода виросла
+END_HELD_TITLE,,The sloboda has held on,[MT] Слобода вистояла
+END_LEFT_COLD,,Left because of the cold: {count},[MT] Пішли через холод: {count}
+END_LEFT_HOMELESS,,Left without a home: {count},[MT] Пішли без даху над головою: {count}
+END_LEFT_HUNGER,,Left because of hunger: {count},[MT] Пішли через голод: {count}
 END_OTHER_PLACE,,Choose another place,[MT] Обрати інше місце
-END_PLAY_ON,,Keep building,
-END_THRIVING_TITLE,,A thriving sloboda,
-FREEDOM_ABOUT,,"New settlers pay no dues at first. That attracts more families, but brings no silver.",
+END_PLAY_ON,,Keep building,[MT] Будувати далі
+END_THRIVING_TITLE,,A thriving sloboda,[MT] Слобода квітне
+FREEDOM_ABOUT,,"New settlers pay no dues at first. That attracts more families, but brings no silver.","[MT] Нові поселенці спершу не платять податків. Це вабить більше родин, але не дає срібла."
 FREEDOM_ADVICE,,The families want a church. It costs {cost} silver. Silver comes from dues and from the chumaks.,[MT] Родини хочуть церкву. Вона коштує {cost} срібла. Срібло дають податки й чумаки.
-FREEDOM_CONFIRM_FINAL,,"This cannot be undone. If you wait, the freedom ends by itself in spring {year}.",
-FREEDOM_CONFIRM_GAIN,,"You gain: {amount} silver every autumn, more with every new family. You need it for a church.",
-FREEDOM_CONFIRM_LOSS,,"You lose: at most {with_dues} instead of {in_freedom} newcomers per season, and some contentment.",
-FREEDOM_CONFIRM_TITLE,,End the freedom from dues?,
-FREEDOM_CONFIRM_YES,,End the freedom,
-FREEDOM_DUES,,Dues every autumn: {amount} silver,
-FREEDOM_END,,End the freedom …,
-FREEDOM_UNTIL,,Free from dues until spring {year},
-GAME_SUBTITLE,,A free settlement at the edge of the steppe,
-GAME_TITLE,,Sloboda,
+FREEDOM_CONFIRM_FINAL,,"This cannot be undone. If you wait, the freedom ends by itself in spring {year}.","[MT] Цього не можна скасувати. Якщо зачекати, свобода скінчиться сама навесні {year} року."
+FREEDOM_CONFIRM_GAIN,,"You gain: {amount} silver every autumn, more with every new family. You need it for a church.","[MT] Ви здобудете: {amount} срібла щоосені, а з кожною новою родиною більше. Воно потрібне для церкви."
+FREEDOM_CONFIRM_LOSS,,"You lose: at most {with_dues} instead of {in_freedom} newcomers per season, and some contentment.",[MT] Ви втратите: щонайбільше {with_dues} замість {in_freedom} нових родин за сезон і трохи вдоволення.
+FREEDOM_CONFIRM_TITLE,,End the freedom from dues?,[MT] Скінчити свободу від податків?
+FREEDOM_CONFIRM_YES,,End the freedom,[MT] Скінчити свободу
+FREEDOM_DUES,,Dues every autumn: {amount} silver,[MT] Податки щоосені: {amount} срібла
+FREEDOM_END,,End the freedom …,[MT] Скінчити свободу …
+FREEDOM_UNTIL,,Free from dues until spring {year},[MT] Без податків до весни {year} року
+GAME_SUBTITLE,,A free settlement at the edge of the steppe,[MT] Вільне поселення на краю степу
+GAME_TITLE,,Sloboda,[MT] Слобода
 GUEST_GUIDE_INFO,,Half the risk for a valka,[MT] Удвічі менший ризик для валки
 GUEST_GUIDE_NAME,,The steppe guide,[MT] Степовий провідник
 GUEST_HORSE_BREEDER_INFO,,Shows you how to run a zymivnyk,[MT] Навчає вести зимівник
@@ -417,101 +432,102 @@ GUEST_SMITH_INFO,,Building costs 25 % less,[MT] Будівництво деше�
 GUEST_SMITH_NAME,,The smith,[MT] Коваль
 GUEST_VETERAN_INFO,,Protection +50 %,[MT] Захист +50 %
 GUEST_VETERAN_NAME,,The veteran,[MT] Ветеран
-HUD_AMOUNT,,{name}: {amount},
-HUD_CANCEL,,Cancel,
-HUD_DATE,,"{season} {year}, day {day}",
-HUD_FAMILIES,,Families: {count},
-HUD_HELP,,"Click to build, right click to cancel. Drag the map or use WASD, zoom with the mouse wheel. Space pauses, Esc opens the menu.",
-HUD_NUMBER,,{amount},
-HUD_PAUSE,,Pause,
-HUD_RESOURCE,,{name}: {amount} / {capacity},
-HUD_SPEED,,{speed}×,
-HUD_STOCK,,{amount} / {capacity},
-HUD_TOOL,,{name}: {info},
-INTRO_BEGIN,,Begin,
-MENU,,Menu,
-MENU_BACK,,Back to the game,
-MENU_CONTINUE,,Continue: {date},
-MENU_LOAD_AUTOSAVE,,Load autosave: {date},
-MENU_LOAD_SAVE,,Load saved game: {date},
+HUD_AMOUNT,,{name}: {amount},[MT] {name}: {amount}
+HUD_CANCEL,,Cancel,[MT] Скасувати
+HUD_DATE,,"{season} {year}, day {day}","[MT] {season} {year}, день {day}"
+HUD_FAMILIES,,Families: {count},[MT] Родини: {count}
+HUD_HELP,,"Click to build, right click to cancel. Drag the map or use WASD, zoom with the mouse wheel. Space pauses, Esc opens the menu.","[MT] Клацніть, щоб будувати, правою кнопкою скасуйте. Тягніть мапу або рухайтеся клавішами WASD, коліщатко змінює масштаб. Пробіл спиняє час, Esc відкриває меню."
+HUD_NUMBER,,{amount},[MT] {amount}
+HUD_PAUSE,,Pause,[MT] Пауза
+HUD_RESOURCE,,{name}: {amount} / {capacity},[MT] {name}: {amount} / {capacity}
+HUD_SPEED,,{speed}×,[MT] {speed}×
+HUD_STOCK,,{amount} / {capacity},[MT] {amount} / {capacity}
+HUD_TOOL,,{name}: {info},[MT] {name}: {info}
+INTRO_BEGIN,,Begin,[MT] Почати
+MENU,,Menu,[MT] Меню
+MENU_BACK,,Back to the game,[MT] Назад до гри
+MENU_CONTINUE,,Continue: {date},[MT] Далі: {date}
+MENU_LOAD_AUTOSAVE,,Load autosave: {date},[MT] Завантажити автозбереження: {date}
+MENU_LOAD_SAVE,,Load saved game: {date},[MT] Завантажити збережену гру: {date}
 MENU_MUSIC_OFF,,Music: off,[MT] Музика: вимкнено
 MENU_MUSIC_ON,,Music: on,[MT] Музика: увімкнено
-MENU_NEW,,New game,
-MENU_NEW_TEXT,,What you have not saved will be lost.,
-MENU_NEW_TITLE,,Start a new game?,
-MENU_QUIT,,Save and quit,
-MENU_QUIT_TITLE,,Quit,
-MENU_SAVE,,Save game,
+MENU_NEW,,New game,[MT] Нова гра
+MENU_NEW_TEXT,,What you have not saved will be lost.,[MT] Усе незбережене буде втрачено.
+MENU_NEW_TITLE,,Start a new game?,[MT] Почати нову гру?
+MENU_QUIT,,Save and quit,[MT] Зберегти й вийти
+MENU_QUIT_TITLE,,Quit,[MT] Вийти
+MENU_SAVE,,Save game,[MT] Зберегти гру
 MENU_SOUNDS_OFF,,Sounds: off,[MT] Звуки: вимкнено
 MENU_SOUNDS_ON,,Sounds: on,[MT] Звуки: увімкнено
-MESSAGE_ARRIVED,MESSAGE_ARRIVED_PLURAL,{count} family has moved in.,
-,,{count} families have moved in.,
+MESSAGE_ARRIVED,MESSAGE_ARRIVED_PLURAL,{count} family has moved in.,[MT] Оселилася {count} родина.
+,,{count} families have moved in.,[MT] Оселилися {count} родини.
+,,,[MT] Оселилося {count} родин.
 MESSAGE_BURNED,,Burned down: {name},[MT] Згоріло: {name}
-MESSAGE_DUES,,The dues are paid: {amount} silver.,
-MESSAGE_FREEDOM_OVER,,The free years are over. From autumn on the families pay dues.,
+MESSAGE_DUES,,The dues are paid: {amount} silver.,[MT] Податки сплачено: {amount} срібла.
+MESSAGE_FREEDOM_OVER,,The free years are over. From autumn on the families pay dues.,[MT] Вільні роки минули. Від осені родини платять податки.
 MESSAGE_GUEST_LEFT,,{name} moves on and thanks you for bread and salt.,[MT] {name} рушає далі й дякує за хліб-сіль.
 MESSAGE_GUEST_STAYED,,{name} likes it here and stays for good.,[MT] {name} уподобав це місце й лишається назавжди.
-MESSAGE_HARVEST,,The harvest is in: {stored} grain.,
-MESSAGE_HARVEST_SPOILED,,"The harvest is in: {stored} grain. {spoiled} spoiled, there was no room.",
-MESSAGE_LEFT_COLD,,A family has left its cold khata.,
-MESSAGE_LEFT_HOMELESS,,A family without a home has left.,
-MESSAGE_LEFT_HUNGER,,A hungry family has left.,
-MESSAGE_LOADED,,Game loaded.,
-MESSAGE_LOAD_FAILED,,This saved game cannot be read.,
+MESSAGE_HARVEST,,The harvest is in: {stored} grain.,[MT] Урожай зібрано: {stored} зерна.
+MESSAGE_HARVEST_SPOILED,,"The harvest is in: {stored} grain. {spoiled} spoiled, there was no room.","[MT] Урожай зібрано: {stored} зерна. {spoiled} зіпсувалося, бракувало місця."
+MESSAGE_LEFT_COLD,,A family has left its cold khata.,[MT] Одна родина покинула холодну хату.
+MESSAGE_LEFT_HOMELESS,,A family without a home has left.,[MT] Одна родина без хати пішла геть.
+MESSAGE_LEFT_HUNGER,,A hungry family has left.,[MT] Одна голодна родина пішла геть.
+MESSAGE_LOADED,,Game loaded.,[MT] Гру завантажено.
+MESSAGE_LOAD_FAILED,,This saved game cannot be read.,[MT] Цю збережену гру неможливо прочитати.
 MESSAGE_LOST,,Lost: {goods},[MT] Втрачено: {goods}
-MESSAGE_SAVED,,Game saved.,
-MESSAGE_SAVE_FAILED,,The game could not be saved.,
-MESSAGE_START,,Spring has come. Prepare for the winter: homes for everyone and enough grain and wood. Press Space to begin.,
+MESSAGE_SAVED,,Game saved.,[MT] Гру збережено.
+MESSAGE_SAVE_FAILED,,The game could not be saved.,[MT] Не вдалося зберегти гру.
+MESSAGE_START,,Spring has come. Prepare for the winter: homes for everyone and enough grain and wood. Press Space to begin.,"[MT] Прийшла весна. Готуйтеся до зими: кожному потрібна хата, а ще досить зерна й дерева. Натисніть пробіл, щоб почати."
 MESSAGE_VALKA_BACK,,The valka is back: {goods}.,[MT] Валка повернулася: {goods}.
 MESSAGE_VALKA_ROBBED,,Robbers have stopped the valka. It only brings {goods}.,[MT] Розбійники перестріли валку. Вона везе лише {goods}.
 MESSAGE_VALKA_SENT,,The valka sets off. Good luck on the road!,[MT] Валка рушає. Щасливої дороги!
-MESSAGE_WARNING_COLD,,The khaty are cold. Without wood families will leave.,
-MESSAGE_WARNING_HOMELESS,,It is winter and families have no home. They will leave soon.,
-MESSAGE_WARNING_HUNGER,,There is not enough grain. Families will leave soon.,
-NEED_COMMUNITY_MET,,A church,
-NEED_COMMUNITY_MISSING,,A church is missing,
-NEED_FOOD_MET,,Enough to eat,
-NEED_FOOD_MISSING,,Hunger,
-NEED_FREEDOM_MET,,Free from dues,
-NEED_FREEDOM_MISSING,,Dues to pay,
-NEED_HOME_MET,,Homes for everyone,
-NEED_HOME_MISSING,,Families without a khata,
+MESSAGE_WARNING_COLD,,The khaty are cold. Without wood families will leave.,[MT] У хатах холодно. Без дров родини підуть.
+MESSAGE_WARNING_HOMELESS,,It is winter and families have no home. They will leave soon.,"[MT] Зима, а в декого немає хати. Скоро вони підуть."
+MESSAGE_WARNING_HUNGER,,There is not enough grain. Families will leave soon.,[MT] Бракує зерна. Скоро родини підуть.
+NEED_COMMUNITY_MET,,A church,[MT] Є церква
+NEED_COMMUNITY_MISSING,,A church is missing,[MT] Бракує церкви
+NEED_FOOD_MET,,Enough to eat,[MT] Їжі досить
+NEED_FOOD_MISSING,,Hunger,[MT] Голод
+NEED_FREEDOM_MET,,Free from dues,[MT] Без податків
+NEED_FREEDOM_MISSING,,Dues to pay,[MT] Треба платити податки
+NEED_HOME_MET,,Homes for everyone,[MT] Хата є в кожного
+NEED_HOME_MISSING,,Families without a khata,[MT] Родини без хати
 NEED_MOOD_MET,,What people talk about,[MT] Про що гомонять люди
 NEED_MOOD_MISSING,,Worries,[MT] Клопоти
-NEED_WARMTH_MET,,No one freezes,
-NEED_WARMTH_MISSING,,Cold khaty,
-NEWCOMERS_NONE,,Nobody wants to move here now,
-NEWCOMERS_WILLING,,Newcomers next season: up to {count}. Free khaty: {free}.,
-OUTLOOK_COLD,,"Firewood lasts until {season}, day {day}",
-OUTLOOK_COLD_FINE,,Firewood is enough for the khaty,
+NEED_WARMTH_MET,,No one freezes,[MT] Ніхто не мерзне
+NEED_WARMTH_MISSING,,Cold khaty,[MT] Холодні хати
+NEWCOMERS_NONE,,Nobody wants to move here now,[MT] Зараз сюди ніхто не хоче
+NEWCOMERS_WILLING,,Newcomers next season: up to {count}. Free khaty: {free}.,[MT] Нових родин наступного сезону: до {count}. Вільних хат: {free}.
+OUTLOOK_COLD,,"Firewood lasts until {season}, day {day}","[MT] Дров вистачить: {season}, день {day}"
+OUTLOOK_COLD_FINE,,Firewood is enough for the khaty,[MT] Дров для хат досить
 OUTLOOK_GUEST,,{name} is here. {info}.,[MT] {name} гостює тут. {info}.
 OUTLOOK_HELP,,Standing with the Sich {count}. It helps in danger.,[MT] Повага на Січі {count}. Вона допоможе в біді.
-OUTLOOK_HOMELESS,,Families without a khata: {count},
-OUTLOOK_HOMELESS_FINE,,Every family has a khata,
-OUTLOOK_HUNGER,,"Grain lasts until {season}, day {day}",
-OUTLOOK_HUNGER_FINE,,Grain is enough for a year,
+OUTLOOK_HOMELESS,,Families without a khata: {count},[MT] Родин без хати: {count}
+OUTLOOK_HOMELESS_FINE,,Every family has a khata,[MT] Кожна родина має хату
+OUTLOOK_HUNGER,,"Grain lasts until {season}, day {day}","[MT] Зерна вистачить: {season}, день {day}"
+OUTLOOK_HUNGER_FINE,,Grain is enough for a year,[MT] Зерна досить на рік
 OUTLOOK_PROTECTION,,Protection {count},[MT] Захист {count}
 OUTLOOK_STANDING,,Standing with the Sich {count},[MT] Повага на Січі {count}
-OUTLOOK_TITLE,,The coming year,
-PLACE_DYKANKA_INTRO,,"Spring {year}. {families} families have stopped by the road near Poltava. The soil is black, the forest is close, and for {free_years} years nobody will ask them for dues. Some khaty already stand. Before the snow comes, everyone needs a roof, bread and firewood.",
-PLACE_DYKANKA_NAME,,Dykanka,
+OUTLOOK_TITLE,,The coming year,[MT] Рік попереду
+PLACE_DYKANKA_INTRO,,"Spring {year}. {families} families have stopped by the road near Poltava. The soil is black, the forest is close, and for {free_years} years nobody will ask them for dues. Some khaty already stand. Before the snow comes, everyone needs a roof, bread and firewood.","[MT] Весна {year} року. {families} родин спинилися край дороги під Полтавою. Земля чорна, ліс близько, і {free_years} років ніхто не питатиме з них податків. Кілька хат уже стоять. Доки не впав сніг, кожному потрібні дах, хліб і дрова."
+PLACE_DYKANKA_NAME,,Dykanka,[MT] Диканька
 PLACE_KHORTYTSIA_INTRO,,"Spring {year}. The largest island in the Dnipro, just below the rapids: oaks, rocks and grass up to the saddle. {families} families of Cossacks want to found a Sich of their own here. The Hetmanate has been abolished, and the Zaporozhian lands are the last that still govern themselves.","[MT] Весна {year} року. Найбільший острів Дніпра, одразу за порогами: дуби, скелі й трава по саме сідло. {families} козацьких родин хочуть заснувати тут власну Січ. Гетьманщину скасовано, і запорозькі землі останні, що ще самі собою правлять."
 PLACE_KHORTYTSIA_NAME,,Khortytsia,[MT] Хортиця
 PLACE_POLTAVA_INTRO,,"Spring {year}. Eleven years ago armies stood here, and the fields above the Vorskla are still full of iron. {families} families are building a sloboda below the town. For {free_years} years nobody may ask them for dues. But the Tsar in the north has great plans, and he needs hands for them.","[MT] Весна {year} року. Одинадцять років тому тут стояли війська, і поля над Ворсклою досі повні заліза. {families} родин будують слободу під містом. {free_years} роки ніхто не сміє вимагати з них податків. Та цар на півночі має великі задуми, і йому потрібні руки."
 PLACE_POLTAVA_NAME,,Poltava,[MT] Полтава
-PREVIEW_LATE_FIELD,,Too late to sow. No harvest before next year.,
-PREVIEW_YIELD,,Yield here: {percent} %,
+PREVIEW_LATE_FIELD,,Too late to sow. No harvest before next year.,[MT] Сіяти вже пізно. Урожай буде аж наступного року.
+PREVIEW_YIELD,,Yield here: {percent} %,[MT] Віддача тут: {percent} %
 PROTECTION_ABOUT,,"Every {count} families, palisades and watchtowers protect the sloboda.
 If the Sich thinks highly of you, it sends help.","[MT] Слободу захищають кожні {count} родини, частокіл і сторожові вежі.
 Якщо вас поважають на Січі, звідти надійде поміч."
-REASON_COST,,Not enough wood or silver,
-REASON_LIMIT,,There is already one,
-REASON_NEAR_TERRAIN,,No forest nearby,
-REASON_NO_FAMILY,,No free family to work here,
-REASON_OCCUPIED,,Something is already here,
-REASON_OUTSIDE,,Outside of the map,
+REASON_COST,,Not enough wood or silver,[MT] Бракує дерева або срібла
+REASON_LIMIT,,No more of these are possible,[MT] Більше таких не можна
+REASON_NEAR_TERRAIN,,No forest nearby,[MT] Поруч немає лісу
+REASON_NO_FAMILY,,No free family to work here,[MT] Немає вільної родини для праці
+REASON_OCCUPIED,,Something is already here,[MT] Тут уже щось стоїть
+REASON_OUTSIDE,,Outside of the map,[MT] Поза мапою
 REASON_PERMIT,,Nobody here knows how to run this yet,[MT] Тут ще ніхто не вміє цього робити
-REASON_TERRAIN,,Only meadow can be built on,
+REASON_TERRAIN,,Only meadow can be built on,[MT] Будувати можна лише на луці
 REGION_AZOV,,Sea of Azov,[MT] Азовське море
 REGION_BACK,,Back,[MT] Назад
 REGION_BAKHCHYSARAI,,Bakhchysarai,[MT] Бахчисарай
@@ -538,14 +554,14 @@ REGION_POLAND,,Poland-Lithuania,[MT] Річ Посполита
 REGION_START,,Start here,[MT] Почати тут
 REGION_TITLE,,Where does your story begin?,[MT] Де починається ваша історія?
 REGION_ZAPORIZHZHIA,,Zaporozhian Liberties,[MT] Вольності Запорозькі
-RESOURCE_GRAIN_NAME,,Grain,
+RESOURCE_GRAIN_NAME,,Grain,[MT] Зерно
 RESOURCE_SALT_NAME,,Salt,[MT] Сіль
-RESOURCE_SILVER_NAME,,Silver,
-RESOURCE_WOOD_NAME,,Wood,
-SEASON_AUTUMN,,Autumn,
-SEASON_SPRING,,Spring,
-SEASON_SUMMER,,Summer,
-SEASON_WINTER,,Winter,
+RESOURCE_SILVER_NAME,,Silver,[MT] Срібло
+RESOURCE_WOOD_NAME,,Wood,[MT] Дерево
+SEASON_AUTUMN,,Autumn,[MT] Осінь
+SEASON_SPRING,,Spring,[MT] Весна
+SEASON_SUMMER,,Summer,[MT] Літо
+SEASON_WINTER,,Winter,[MT] Зима
 VALKA_AWAY,VALKA_AWAY_PLURAL,The valka is back in {days} day,[MT] Валка повернеться за {days} день
 ,,The valka is back in {days} days,[MT] Валка повернеться за {days} дні
 ,,,[MT] Валка повернеться за {days} днів

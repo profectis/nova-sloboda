@@ -108,7 +108,7 @@ func test_saved_game_is_offered_after_closing() -> void:
 	_main.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 	_main.free()
 	_open_title()
-	check_eq(_main.hud.dialog.option_texts().size(), 3, "options with a saved game")
+	check_eq(_main.hud.dialog.option_texts().size(), 5, "options with a saved game")
 	_main._process(0.0)
 	check_eq(_main._world.scale, Vector2(3, 3), "zoom of the map behind the dialog")
 	_main.hud.dialog.choose(_main.load_game.bind("autosave"))
@@ -124,7 +124,7 @@ func test_save_and_load_from_the_menu() -> void:
 	check_eq(_main.chapter.settlement.calendar.elapsed_days, 3, "days after loading")
 	FileAccess.open(_temp.get_current_dir().path_join("save.json"), FileAccess.WRITE).store_string("{ broken")
 	_main.open_menu()
-	check_eq(_main.hud.dialog.option_texts().size(), 6, "a broken file is not offered")
+	check_eq(_main.hud.dialog.option_texts().size(), 7, "a broken file is not offered")
 	_main.hud.dialog.cancel()
 	_main.load_game("save")
 	check_eq(_main.chapter.settlement.calendar.elapsed_days, 3, "a broken file changes nothing")
@@ -162,6 +162,20 @@ func test_valka_leaves_and_comes_back() -> void:
 	_run_days(28)
 	check_eq(_main.chapter.valka.is_away(), false, "back")
 	check(settlement.stores.amount("salt") >= 3, "salt: %d" % settlement.stores.amount("salt"))
+
+
+func test_codex_leads_back_to_where_it_was_opened() -> void:
+	_main.open_menu()
+	_choose("CODEX_TITLE")
+	_choose("CODEX_MUSCOVY_TITLE")
+	_choose("REGION_BACK")
+	_choose("REGION_BACK")
+	_choose("MENU_BACK")
+	check(not _main.hud.dialog.visible, "back in the game")
+	_main._open_title()
+	_choose("CODEX_TITLE")
+	_choose("REGION_BACK")
+	check(_main._is_title_open, "back at the title")
 
 
 func test_untouched_game_does_not_replace_the_autosave() -> void:
@@ -203,7 +217,7 @@ func test_plural_forms() -> void:
 
 func _open_game() -> void:
 	_open_title()
-	check_eq(_main.hud.dialog.option_texts().size(), 2, "options without a saved game")
+	check_eq(_main.hud.dialog.option_texts().size(), 4, "options without a saved game")
 	_begin("dykanka")
 
 

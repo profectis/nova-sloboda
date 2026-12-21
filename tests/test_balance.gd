@@ -74,3 +74,16 @@ func _play_chapter(style: String) -> SteadyPlayer:
 	var player := SteadyPlayer.new(_data, SteadyPlayer.STYLES[style])
 	player.play()
 	return player
+
+
+func test_every_start_place_rewards_care() -> void:
+	for place: String in _data.start_places:
+		var results := []
+		for style: String in ["full life", "careless"]:
+			var player := SteadyPlayer.new(_data, SteadyPlayer.STYLES[style], null, place)
+			player.play()
+			results.append({ "families": player.chapter.settlement.families, "defeats": player.counts.get("defeats", 0) })
+		check(results[0].families >= 25, "%s: a careful player has many families, found %d" % [place, results[0].families])
+		check(results[1].families < results[0].families, "%s: carelessness costs families" % place)
+		check_eq(results[0].defeats, 0, place + ": enough protection prevents defeats")
+		check(results[1].defeats > 0, place + ": without protection there are defeats")

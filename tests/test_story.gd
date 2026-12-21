@@ -80,6 +80,16 @@ func test_choice_changes_the_settlement() -> void:
 	check_eq(chapter.story.open_card, "", "the card comes only once")
 
 
+func test_threats_become_bolder_with_the_years() -> void:
+	var chapter := _chapter_with({ "only": _card({}, [{ "threat": 10 }]) })
+	var choice: Dictionary = { "threat": 10 }
+	check_eq(chapter.story.threat_of(choice), 10, "first year")
+	chapter.settlement.calendar.elapsed_days = 5 * 4 * chapter.settlement.calendar.days_per_season
+	var percent: int = chapter.place.danger_percent_per_year
+	check(percent > 0, "danger grows")
+	check_eq(chapter.story.threat_of(choice), ceili(10 * (100 + 5 * percent) / 100.0), "sixth year")
+
+
 func test_threat_is_measured_against_the_protection() -> void:
 	for threat: int in [1, 2]: # Six families alone are worth 1.
 		var chapter := _chapter_with({ "only": _card({}, [{ "threat": threat, "loses_percent": 50, "burns": "khata", "gain": { "silver": 1 } }]) })

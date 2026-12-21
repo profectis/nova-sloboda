@@ -1,0 +1,8 @@
+{
+	"sloboda": { "title": "CODEX_SLOBODA_TITLE", "text": "CODEX_SLOBODA_TEXT" },
+	"khata": { "title": "CODEX_KHATA_TITLE", "text": "CODEX_KHATA_TEXT" },
+	"chumaks": { "title": "CODEX_CHUMAKS_TITLE", "text": "CODEX_CHUMAKS_TEXT" },
+	"sich": { "title": "CODEX_SICH_TITLE", "text": "CODEX_SICH_TEXT" },
+	"muscovy": { "title": "CODEX_MUSCOVY_TITLE", "text": "CODEX_MUSCOVY_TEXT" },
+	"hetmanate": { "title": "CODEX_HETMANATE_TITLE", "text": "CODEX_HETMANATE_TEXT" }
+}

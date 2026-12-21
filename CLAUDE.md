@@ -185,8 +185,14 @@ embroidery (vyshyvanka) borders on UI panels. Warm in summer, blue-white with gl
 - All pictures are drawn in code: ground in `game/world/ground.gd`, buildings in `building_art.gd` (map and building bar),
   icons as text in `game/ui/icons.gd`, panels in `embroidered_box.gd`. A new building needs a drawing there, a new resource an icon.
 - Everything in `game/world/` that moves is only for show: it reads the settlement, never changes it, and is not saved.
-- Balance: `"$GODOT" --headless --path . --script res://tools/simulate.gd` plays the first year with several plans and
-  all ten years with several styles, and prints the results. Run it after changing values in `data/`.
+- Balance: `"$GODOT" --headless --path . --script res://tools/simulate.gd` plays the first year with several plans, all ten
+  years with several styles and every start place with cards and trade. Run it after changing values in `data/`.
+  Parts run at the same time with names behind `--` (`year`, `styles`, a start place); tests likewise with `tests/run.gd -- 1/4`.
+- Events are cards in `data/events/*.json` (fields: `CARD_SCHEMA` and `CHOICE_SCHEMA` in `game/game_data.gd`). Each card needs a
+  choice that is always possible; historical ones carry `{year}` in the title. Threats grow by `danger_percent_per_year` of the place.
+- Sounds and music: `python tools/sound/make_sounds.py` computes them all. Never add recorded files without their licence.
+- Maps: `tools/map/make_placeholder_maps.py` and `make_placeholder_region.py` draw sketches by hand-set lines, not yet from a DEM.
+- Ukrainian drafts keep their `[MT]` in the CSV; `game/draft_translation.gd` hides it in the game. Remove it after a human review.
 - Start the game with `"$GODOT" --path .`. In a fresh clone or after changing `locale/strings.csv`, run the tests first:
   they import the texts, otherwise the game shows keys or old texts.
 - Commit messages in English, imperative mood.

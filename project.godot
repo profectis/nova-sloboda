@@ -21,7 +21,8 @@ window/size/viewport_height=720
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://locale/strings.en.translation")
+locale/translations=PackedStringArray("res://locale/strings.en.translation", "res://locale/strings.uk.translation")
+locale/fallback="en"
 
 [rendering]
 

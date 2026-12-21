@@ -12,7 +12,7 @@ const UiTheme := preload("res://game/ui/ui_theme.gd")
 const SCALE := 4
 const MARKER := Vector2(30, 30)
 ## Neighbours would cover each other: where a marker is drawn, in window pixels from its place.
-const MARKER_SHIFTS := { "dykanka": Vector2(-18, -22), "poltava": Vector2(-18, 14), "khortytsia": Vector2(18, 0) }
+const MARKER_SHIFTS := { "dykanka": Vector2(-18, -22), "poltava": Vector2(-18, 14), "khortytsia": Vector2(20, -16) }
 
 var chosen := ""
 

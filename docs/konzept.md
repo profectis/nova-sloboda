@@ -245,6 +245,14 @@ M5 · Ukrainisch und Veröffentlichung · uk-Texte gefüllt und geprüft, weiter
 
 Jeder Meilenstein endet mit einer spielbaren Version, die ihr beide testet.
 
+**Stand Dezember 2026:** M2d, M3 und M4 sind als erste Fassung gebaut, von M5 die ukrainische Rohfassung samt Sprachwahl. Offen sind:
+
+- **Geschichten und Epilog:** Alle Texte sind Entwürfe. Jahreszahlen, Orte und Namen bitte gegenprüfen.
+- **Ukrainisch:** maschinelle Entwürfe, in `locale/strings.csv` mit `[MT]` markiert. Ein Mensch muss sie prüfen.
+- **Karten:** Region und Siedlungen sind von Hand gesetzte Skizzen. Für echte Höhen- und Flussdaten muss ein Download freigegeben werden.
+- **Klang:** Musik und Geräusche sind berechnet, noch nicht von Menschen beurteilt.
+- **Entscheidungen:** weitere Kapitel (vier oder acht), Verkettung zur Kampagne, Spendenlink, Veröffentlichung.
+
 - **Iain:** Repo, Spielkern (bernensis als Vorlage), Umsetzung mit Claude Code.
 - **Freundin:** Startorte, Figuren, Ereignistexte, Stil-Entscheide, Spieltests.
 - **Gemeinsam:** nach jedem Meilenstein eine Spielrunde, danach Liste der nächsten Änderungen.

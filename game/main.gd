@@ -3,6 +3,7 @@ extends Node2D
 
 const Chapter := preload("res://game/chapter.gd")
 const Clock := preload("res://core/clock.gd")
+const DraftTranslation := preload("res://game/draft_translation.gd")
 const GameData := preload("res://game/game_data.gd")
 const Hud := preload("res://game/ui/hud.gd")
 const LifeView := preload("res://game/world/life_view.gd")
@@ -58,6 +59,8 @@ func _ready() -> void:
 		return
 	_files = SaveFiles.new(save_folder)
 	_settings = Settings.new(save_folder)
+	DraftTranslation.replace("uk")
+	TranslationServer.set_locale(_settings.language)
 	sound = Sound.new(_data.music)
 	sound.has_music = _settings.music
 	sound.has_sounds = _settings.sounds
@@ -180,12 +183,17 @@ func open_menu() -> void:
 		var saved := _files.load_chapter(slot, _data) if _files.has(slot) else null
 		if saved:
 			var text := tr("MENU_LOAD_SAVE" if slot == SaveFiles.MANUAL else "MENU_LOAD_AUTOSAVE")
-			options[text.format({ "date": hud.date_text(saved.settlement) })] = load_game.bind(slot)
+			options[text.format({ "date": _saved_text(saved) })] = load_game.bind(slot)
 	options[tr("MENU_MUSIC_ON" if _settings.music else "MENU_MUSIC_OFF")] = _toggle_music
 	options[tr("MENU_SOUNDS_ON" if _settings.sounds else "MENU_SOUNDS_OFF")] = _toggle_sounds
+	options[tr("CODEX_TITLE")] = _open_codex.bind(open_menu)
 	options[tr("MENU_NEW")] = _ask_for_new_game
 	options[tr("MENU_QUIT")] = _quit
 	_open_dialog(tr("MENU"), tr("HUD_HELP"), options)
+
+
+func _saved_text(saved: Chapter) -> String:
+	return tr(saved.place.name) + ", " + hud.date_text(saved.settlement)
 
 
 func _toggle_music() -> void:
@@ -202,6 +210,29 @@ func _toggle_sounds() -> void:
 	open_menu()
 
 
+## The texts are set when the scene starts, so it starts again.
+func _change_language(language: String) -> void:
+	_settings.language = language
+	_settings.store()
+	TranslationServer.set_locale(language)
+	get_tree().reload_current_scene()
+
+
+## Short explanations of words and history. `back` is where the way back leads.
+func _open_codex(back: Callable) -> void:
+	var options := {}
+	for id: String in _data.codex:
+		options[tr(_data.codex[id].title)] = _open_codex_entry.bind(id, back)
+	options[tr("REGION_BACK")] = back
+	_open_dialog(tr("CODEX_TITLE"), "", options, false)
+	hud.show_panels(back != _open_title)
+
+
+func _open_codex_entry(id: String, back: Callable) -> void:
+	_open_dialog(tr(_data.codex[id].title), tr(_data.codex[id].text), { tr("REGION_BACK"): _open_codex.bind(back) }, false)
+	hud.show_panels(back != _open_title)
+
+
 ## The newest saved village lives on behind the title.
 func _open_title() -> void:
 	var options := {}
@@ -209,8 +240,12 @@ func _open_title() -> void:
 	var saved := _files.load_chapter(slot, _data) if not slot.is_empty() else null
 	if saved:
 		_start(saved)
-		options[tr("MENU_CONTINUE").format({ "date": hud.date_text(saved.settlement) })] = load_game.bind(slot)
+		options[tr("MENU_CONTINUE").format({ "date": _saved_text(saved) })] = load_game.bind(slot)
 	options[tr("MENU_NEW")] = _choose_place
+	options[tr("CODEX_TITLE")] = _open_codex.bind(_open_title)
+	for language: String in Settings.LANGUAGES:
+		if language != _settings.language:
+			options[Settings.LANGUAGES[language]] = _change_language.bind(language)
 	options[tr("MENU_QUIT_TITLE")] = get_tree().quit
 	_open_dialog(tr("GAME_TITLE"), tr("GAME_SUBTITLE"), options, false, UiTheme.TITLE_SIZE)
 	_is_title_open = true
@@ -309,12 +344,14 @@ func _open_card() -> void:
 		return
 	var card: Dictionary = _data.cards[chapter.story.open_card]
 	var options := {}
+	var is_threat := false
 	for i: int in card.choices.size():
 		var choice: Dictionary = card.choices[i]
-		var effects := hud.effects_text(choice, chapter.story.protection())
+		is_threat = is_threat or choice.threat > 0
+		var effects := hud.effects_text(choice, chapter.story)
 		var text := tr(choice.text) + ("\n" + effects if effects else "")
 		options[text] = _answer_card.bind(i) if chapter.story.can_choose(choice) else Callable()
-	sound.play("card")
+	sound.play("alarm" if is_threat else "card")
 	_open_dialog(_fill(card.title), _fill(card.text), options, false)
 
 

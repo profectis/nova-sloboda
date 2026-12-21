@@ -38,6 +38,14 @@ func test_all_names_have_an_english_text() -> void:
 			_check_text(texts, table[id].name)
 			if table[id].has("info"):
 				_check_text(texts, table[id].info)
+	for id: String in data.codex:
+		_check_text(texts, data.codex[id].title)
+		_check_text(texts, data.codex[id].text)
+	for label: Dictionary in data.region.labels:
+		_check_text(texts, label.text)
+	for id: String in data.start_places:
+		_check_text(texts, data.start_places[id].intro)
+		_check_text(texts, "DIFFICULTY_" + data.start_places[id].difficulty.to_upper())
 	for id: String in data.cards:
 		var card: Dictionary = data.cards[id]
 		_check_text(texts, card.title)

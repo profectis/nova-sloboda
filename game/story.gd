@@ -74,6 +74,12 @@ func has_help() -> bool:
 	return standing >= _data.story.help_standing
 
 
+## How much protection it takes to beat the threat of a choice this year.
+func threat_of(choice: Dictionary) -> int:
+	var years := _settlement.calendar.year - _first_year
+	return ceili(choice.threat * (100 + _data.start_places[_place].danger_percent_per_year * years) / 100.0)
+
+
 func can_choose(choice: Dictionary) -> bool:
 	if choice.families > _settlement.free_homes():
 		return false
@@ -88,7 +94,7 @@ func choose(index: int) -> Dictionary:
 	assert(can_choose(choice))
 	open_card = ""
 	var outcome := { "text": choice.result, "is_bad": false, "lost": {}, "burned": "" }
-	if choice.threat > protection():
+	if threat_of(choice) > protection():
 		outcome.text = choice.defeat
 		outcome.is_bad = true
 		_settlement.add_mood(-_data.story.defeat_contentment, _data.story.defeat_days)

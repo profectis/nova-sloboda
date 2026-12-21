@@ -21,7 +21,7 @@ const UiTheme := preload("res://game/ui/ui_theme.gd")
 
 const DEMOLISH := "demolish" ## Tool besides the building types
 const SPEEDS: Array[int] = [0, 1, 2, 4]
-const MAX_MESSAGES := 5
+const MAX_MESSAGES := 4
 const SIDE_WIDTH := 324
 const SILVER := "silver"
 const TOP := 74 ## Where the side panels begin
@@ -77,7 +77,7 @@ func setup(data: GameData) -> void:
 	root.add_child(_panels)
 	_build_top_bar(_panels)
 	_build_state(_panels)
-	_build_messages(_panels)
+	_build_right_side(_panels)
 	_build_tools(_panels)
 	root.add_child(region)
 	region.setup(data)
@@ -225,15 +225,17 @@ func goods_text(goods: Dictionary) -> String:
 
 
 ## The second line of a choice on a card: everything it costs and brings.
-func effects_text(choice: Dictionary, protection: int) -> String:
+func effects_text(choice: Dictionary, story: Chapter.Story) -> String:
 	var parts := PackedStringArray()
 	if choice.threat > 0:
-		parts.append(tr("EFFECT_THREAT").format({ "protection": protection, "threat": choice.threat }))
+		parts.append(tr("EFFECT_THREAT").format({ "protection": story.protection(), "threat": story.threat_of(choice) }))
 	if choice.cost or choice.gain:
 		parts.append(change_text(choice.cost, choice.gain))
-	for field: String in ["contentment", "standing", "families"]:
+	for field: String in ["contentment", "standing"]:
 		if choice[field] != 0:
 			parts.append("%+d " % choice[field] + tr("EFFECT_" + field.to_upper()))
+	if choice.families != 0:
+		parts.append("%+d " % choice.families + tr_n("EFFECT_FAMILIES", "EFFECT_FAMILIES_PLURAL", absi(choice.families)))
 	if choice.threat == 0 and choice.loses_percent > 0:
 		parts.append("-%d %% %s" % [choice.loses_percent, tr("EFFECT_GOODS")])
 	if choice.threat == 0 and not choice.burns.is_empty():
@@ -345,7 +347,23 @@ func _build_state(root: Control) -> void:
 	column.add_child(_wrapping(_freedom_info, ""))
 	_end_freedom = _button(tr("FREEDOM_END"), func() -> void: end_freedom_chosen.emit())
 	column.add_child(_end_freedom)
-	column.add_child(HSeparator.new())
+
+
+## The messages, and below them everything about protection, guests and trade.
+func _build_right_side(root: Control) -> void:
+	var side := VBoxContainer.new()
+	side.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
+	side.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	side.offset_top = TOP
+	side.add_theme_constant_override("separation", 10)
+	side.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(side)
+	for content: Control in [_messages, VBoxContainer.new()]:
+		var panel := PanelContainer.new()
+		panel.custom_minimum_size.x = SIDE_WIDTH
+		panel.add_child(content)
+		side.add_child(panel)
+	var column: VBoxContainer = side.get_child(1).get_child(0)
 	for row: Array in [["protection", _protection], ["standing", _standing], ["guest", _guest]]:
 		_wrapping(row[1], "")
 		row[1].size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -355,16 +373,6 @@ func _build_state(root: Control) -> void:
 	_valka_part.add_child(_wrapping(_valka, ""))
 	_send_valka = _button(tr("VALKA_SEND"), func() -> void: valka_chosen.emit())
 	_valka_part.add_child(_send_valka)
-
-
-func _build_messages(root: Control) -> void:
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size.x = SIDE_WIDTH
-	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
-	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	panel.offset_top = TOP
-	panel.add_child(_messages)
-	root.add_child(panel)
 
 
 func _build_tools(root: Control) -> void:

@@ -5,6 +5,8 @@ var music := true
 var sounds := true
 var language := "en"
 
+const LANGUAGES := { "en": "English", "uk": "Українська" } ## Each in its own words, whatever is chosen
+
 var _path: String
 
 
@@ -15,6 +17,8 @@ func _init(folder: String) -> void:
 		music = bool(file.get_value("sound", "music", music))
 		sounds = bool(file.get_value("sound", "sounds", sounds))
 		language = str(file.get_value("text", "language", language))
+	if not LANGUAGES.has(language):
+		language = "en"
 
 
 func store() -> void:
