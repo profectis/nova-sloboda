@@ -50,6 +50,7 @@ const TERRAIN_SCHEMA := {
 const START_PLACE_SCHEMA := {
 	"name": { "type": DataReader.TEXT },
 	"start_year": { "type": DataReader.WHOLE_NUMBER, "min": 1648 },
+	"years": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
 	"camp_x": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"camp_y": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"families": { "type": DataReader.WHOLE_NUMBER, "min": 1 },

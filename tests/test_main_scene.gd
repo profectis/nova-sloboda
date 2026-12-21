@@ -24,8 +24,8 @@ func test_building_through_the_scene() -> void:
 	check_eq(_main.chapter.settlement.homeless_families(), 2, "homeless families")
 
 
-func test_a_whole_year_ends_with_the_result_and_can_be_restarted() -> void:
-	for day in 200:
+func test_a_chapter_ends_with_the_result_and_can_be_restarted() -> void:
+	for day in 1300:
 		if not _main.chapter.is_over():
 			_main.run_day()
 	check(_main.hud.is_end_shown(), "result is shown")

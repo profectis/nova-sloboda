@@ -154,6 +154,31 @@ func test_forecast_matches_what_really_happens() -> void:
 			check_eq(forecast.cold, today, "first cold day")
 
 
+func test_forecast_reaches_into_the_next_year() -> void:
+	var settlement := _settlement(1, 100, 100)
+	settlement.build("home", Vector2i(0, 2))
+	settlement.stores.capacity = 1000
+	settlement.stores.add("grain", 300)
+	_run(settlement, 32)
+	settlement.stores.take("grain", 1000)
+	settlement.stores.add("grain", 15)
+	check_eq(settlement.forecast().hunger, { "season": "spring", "day": 8 }, "hunger after the winter")
+
+
+func test_demolishing_gives_back_half_and_frees_the_site() -> void:
+	var settlement := _settlement(1, 0, 5)
+	settlement.build("home", Vector2i(0, 2))
+	settlement.demolish(settlement.building_at(Vector2i(0, 2)))
+	check_eq(settlement.stores.amount("wood"), 2, "half of 5 wood, rounded down")
+	check_eq(settlement.homeless_families(), 1, "homeless families")
+	check_eq(settlement.building_at(Vector2i(0, 2)), {}, "building on the site")
+	settlement.build("barn", Vector2i(0, 2))
+	settlement.stores.add("grain", 150)
+	settlement.demolish(settlement.buildings[0])
+	check_eq(settlement.stores.capacity, 100, "capacity without the barn")
+	check_eq(settlement.stores.amount("grain"), 150, "goods stay")
+
+
 func test_forecast_shows_all_troubles_even_if_hunger_comes_first() -> void:
 	var forecast := _settlement(2, 10, 0).forecast()
 	check_eq(forecast.hunger.season, "spring", "hunger")

@@ -87,6 +87,32 @@ func add_building(type: String, position: Vector2i) -> void:
 	stores.capacity += definition.storage
 
 
+## Gives back half of the cost, rounded down. What no longer fits into the stores stays there.
+func demolish(building: Dictionary) -> void:
+	var definition: Dictionary = _definitions[building.type]
+	buildings.erase(building)
+	stores.capacity -= definition.storage
+	var back := refund(building.type)
+	for resource: String in back:
+		stores.add(resource, back[resource])
+
+
+func refund(type: String) -> Dictionary:
+	var back := {}
+	for resource: String in _definitions[type].cost:
+		@warning_ignore("integer_division")
+		back[resource] = _definitions[type].cost[resource] / 2
+	return back
+
+
+## The building on this tile, or an empty record.
+func building_at(tile: Vector2i) -> Dictionary:
+	for building in buildings:
+		if building.area.has_point(tile):
+			return building
+	return {}
+
+
 ## Fields built in spring are sown at once, later ones have to wait for the next spring.
 func is_sowing_time() -> bool:
 	return calendar.season == Calendar.SPRING
@@ -138,13 +164,13 @@ func advance_day() -> Array[Dictionary]:
 	return events
 
 
-## Looks ahead to the end of the year, as if nothing more was built and all families stayed.
+## Looks one year ahead, as if nothing more was built and all families stayed.
 ## Otherwise a hunger in autumn would hide that homes are missing in winter. Returns the
 ## first day of each coming trouble as { trouble: { "season", "day" } }.
 func forecast() -> Dictionary:
 	var future := copy()
 	var first_days := {}
-	while future.calendar.year == calendar.year:
+	for i in calendar.days_per_season * Calendar.SEASONS.size():
 		var today := { "season": future.calendar.season, "day": future.calendar.day_of_season }
 		future.advance_day()
 		future.families = families

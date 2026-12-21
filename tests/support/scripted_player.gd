@@ -1,5 +1,5 @@
 extends RefCounted
-## Plays a chapter by a fixed plan: builds everything on the list as soon as it is possible,
+## Plays the first years of a chapter by a fixed plan: builds everything on the list as soon as it is possible,
 ## earlier entries first, each on the best free site. Used for balance tests and tools/simulate.gd.
 
 const Chapter := preload("res://game/chapter.gd")
@@ -20,13 +20,13 @@ const PLANS := {
 }
 
 
-## Returns the chapter after its end and what happened as { "chapter", "events" }.
-static func play(data: GameData, plan: Array) -> Dictionary:
+## Returns the chapter after these years and what happened as { "chapter", "events" }.
+static func play(data: GameData, plan: Array, years := 1) -> Dictionary:
 	var chapter := Chapter.new(data, "dykanka")
 	var settlement := chapter.settlement
 	var open := plan.duplicate()
 	var events: Array[Dictionary] = []
-	while not chapter.is_over():
+	while not chapter.is_over() and settlement.calendar.year < chapter.place.start_year + years:
 		var still_open := []
 		for type: String in open:
 			if not _build(settlement, type):

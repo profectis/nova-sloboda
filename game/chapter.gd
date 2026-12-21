@@ -1,5 +1,5 @@
 extends RefCounted
-## One playable chapter: a start place from the first spring until its first winter is over.
+## One playable chapter: a start place from its first spring for a fixed number of years.
 
 const Calendar := preload("res://core/calendar.gd")
 const GameData := preload("res://game/game_data.gd")
@@ -21,4 +21,4 @@ func _init(data: GameData, place_id: String) -> void:
 
 
 func is_over() -> bool:
-	return settlement.families == 0 or settlement.calendar.year > place.start_year
+	return settlement.families == 0 or settlement.calendar.year >= place.start_year + place.years

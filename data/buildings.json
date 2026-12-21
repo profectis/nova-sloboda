@@ -21,7 +21,7 @@
 		"width": 3, "height": 3,
 		"cost": {},
 		"workers": 1,
-		"harvest": { "grain": 40 }
+		"harvest": { "grain": 50 }
 	},
 	"granary": {
 		"name": "BUILDING_GRANARY_NAME",
