@@ -13,25 +13,32 @@ var elapsed_days := 0
 
 @warning_ignore("integer_division")
 var year: int:
-	get: return _start_year + elapsed_days / (_days_per_season * SEASONS.size())
+	get: return _start_year + elapsed_days / (days_per_season * SEASONS.size())
 
 @warning_ignore("integer_division")
 var season: String:
-	get: return SEASONS[elapsed_days / _days_per_season % SEASONS.size()]
+	get: return SEASONS[elapsed_days / days_per_season % SEASONS.size()]
 
 ## Counts from 1.
 var day_of_season: int:
-	get: return elapsed_days % _days_per_season + 1
+	get: return elapsed_days % days_per_season + 1
+
+var days_per_season: int
 
 var _start_year: int
-var _days_per_season: int
 
 
 ## Starts on the first spring day of start_year.
-func _init(start_year: int, days_per_season: int) -> void:
+func _init(start_year: int, new_days_per_season: int) -> void:
 	_start_year = start_year
-	_days_per_season = days_per_season
+	days_per_season = new_days_per_season
 
 
 func advance_day() -> void:
 	elapsed_days += 1
+
+
+func copy() -> RefCounted:
+	var other: RefCounted = get_script().new(_start_year, days_per_season)
+	other.elapsed_days = elapsed_days
+	return other

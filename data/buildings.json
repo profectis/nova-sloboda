@@ -10,9 +10,9 @@
 		"name": "BUILDING_WOODCUTTER_NAME",
 		"info": "BUILDING_WOODCUTTER_INFO",
 		"width": 2, "height": 2,
-		"cost": { "wood": 8 },
+		"cost": {},
 		"workers": 1,
-		"produces": { "wood": 20 },
+		"produces": { "wood": 15 },
 		"near_terrain": "forest", "near_radius": 3, "near_tiles_needed": 16
 	},
 	"field": {

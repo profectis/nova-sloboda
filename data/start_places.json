@@ -3,7 +3,7 @@
 		"name": "PLACE_DYKANKA_NAME",
 		"start_year": 1658,
 		"families": 6,
-		"stock": { "grain": 70, "wood": 30 },
+		"stock": { "grain": 70, "wood": 22 },
 		"buildings": [
 			{ "type": "khata", "x": 15, "y": 8 },
 			{ "type": "khata", "x": 19, "y": 7 },
