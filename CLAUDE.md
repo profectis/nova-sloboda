@@ -4,7 +4,7 @@ Sloboda is a cozy 2D pixel-art settlement builder set in real Ukrainian places f
 and down to Khortytsia, 1648–1775. Starting from a small place, the player grows a free Cossack
 settlement (sloboda), hosts Zaporozhian Cossacks, sends salt caravans south and holds out against
 raids and the power of Muscovy. It is a sister project of `bernensis` (same idea,
-Canton of Bern) and shares its core systems.
+Canton of Bern) and follows its core ideas, but shares no code with it (see "Tech").
 
 Design concept (German): "Sloboda – Spielkonzept" doc. When this file and the doc disagree, ask.
 
@@ -18,9 +18,10 @@ Design concept (German): "Sloboda – Spielkonzept" doc. When this file and the 
 
 ## Tech
 - Engine: **Godot 4.8, standard build (GDScript), exactly this version.** See "Godot version pinning" below.
-- Shared core (map grid, building placement, economy tick, seasons, save/load) lives in a separate
-  module shared with `bernensis`. Game-specific code must not leak into the core; core must not
-  reference Sloboda content.
+- The core (map grid, building placement, economy tick, seasons, save/load) lives in `core/`, written in
+  GDScript for this repo. `bernensis` is a JavaScript browser game, so its code cannot be shared; use it as a
+  reference for proven ideas (daily ticks, placement rules as data, refusal reasons as IDs).
+  Game-specific code must not leak into the core; core must not reference Sloboda content.
 - Content is data-driven: buildings, resources, prices, events live in `data/` (JSON or CSV), not in code.
 - Pixel art: 16×16 tiles, nearest-neighbour scaling (3× or 4×), no anti-aliasing, no sub-pixel movement.
 - Desktop only (Windows, macOS, Linux). Target 60 fps on a mid-range laptop.
@@ -178,6 +179,8 @@ embroidery (vyshyvanka) borders on UI panels. Warm in summer, blue-white with gl
 ## Working agreement
 - Plan first for anything bigger than one file; keep tasks small (one building, one system, one event).
 - After each change: run the headless tests and the game; report what you could not verify.
+- Headless tests: `bash tools/test.sh` or `powershell -File tools/test.ps1` (both check the Godot version first).
+  Tests are `tests/test_*.gd`, extend `tests/support/test_case.gd` and have `test_` methods. Any script error fails the test.
 - Commit messages in English, imperative mood.
 - Milestones: M1 prototype winter (Dykanka) → M2 settlement → M3 trade → M4 region map, first three start places, visitors, enemy events → M5 Ukrainian and release.
   Do not start features from a later milestone without asking.
