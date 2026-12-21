@@ -2,6 +2,7 @@
 	"dykanka": {
 		"name": "PLACE_DYKANKA_NAME",
 		"start_year": 1658,
+		"camp_x": 18, "camp_y": 12,
 		"families": 6,
 		"stock": { "grain": 70, "wood": 22 },
 		"buildings": [

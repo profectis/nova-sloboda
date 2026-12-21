@@ -1,1 +1,1 @@
-{ "village": { "name": "X", "start_year": 1658, "families": 1, "stock": { "gold": 1 }, "buildings": [] } }
+{ "village": { "name": "X", "start_year": 1658, "camp_x": 0, "camp_y": 0, "families": 1, "stock": { "gold": 1 }, "buildings": [] } }

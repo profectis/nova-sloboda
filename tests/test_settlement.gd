@@ -141,20 +141,23 @@ func test_families_leave_when_hungry_in_any_season() -> void:
 
 
 func test_forecast_matches_what_really_happens() -> void:
-	var settlement := _settlement(2, 50, 12)
+	var settlement := _settlement(1, 100, 8)
 	settlement.build("home", Vector2i(0, 2))
 	var forecast := settlement.forecast()
 	check_eq(settlement.calendar.elapsed_days, 0, "forecast does not change the settlement")
-	check_eq(settlement.stores.amount("grain"), 50, "grain after the forecast")
-	var real := {}
-	while settlement.calendar.year == 1658 and settlement.families > 0:
+	check_eq(settlement.stores.amount("grain"), 100, "grain after the forecast")
+	check_eq(forecast.keys(), ["cold"], "only the wood runs out")
+	while settlement.troubles_today.is_empty():
 		var today := { "season": settlement.calendar.season, "day": settlement.calendar.day_of_season }
 		settlement.advance_day()
-		for trouble in settlement.troubles_today:
-			if not real.has(trouble):
-				real[trouble] = today
-	check_eq(forecast, real, "first day of each trouble")
-	check(real.has("hunger"), "the example contains hunger")
+		if settlement.troubles_today.has("cold"):
+			check_eq(forecast.cold, today, "first cold day")
+
+
+func test_forecast_shows_all_troubles_even_if_hunger_comes_first() -> void:
+	var forecast := _settlement(2, 10, 0).forecast()
+	check_eq(forecast.hunger.season, "spring", "hunger")
+	check_eq(forecast.homeless, { "season": "winter", "day": 1 }, "homeless")
 
 
 ## Seasons have 10 days. Forest is in the top left corner.

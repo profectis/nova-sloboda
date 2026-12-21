@@ -138,14 +138,16 @@ func advance_day() -> Array[Dictionary]:
 	return events
 
 
-## Looks ahead to the end of the year, as if nothing more was built. Returns the
+## Looks ahead to the end of the year, as if nothing more was built and all families stayed.
+## Otherwise a hunger in autumn would hide that homes are missing in winter. Returns the
 ## first day of each coming trouble as { trouble: { "season", "day" } }.
 func forecast() -> Dictionary:
 	var future := copy()
 	var first_days := {}
-	while future.calendar.year == calendar.year and future.families > 0:
+	while future.calendar.year == calendar.year:
 		var today := { "season": future.calendar.season, "day": future.calendar.day_of_season }
 		future.advance_day()
+		future.families = families
 		for trouble: String in future.troubles_today:
 			if not first_days.has(trouble):
 				first_days[trouble] = today
