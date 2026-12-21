@@ -95,10 +95,25 @@ func test_save_and_load_from_the_menu() -> void:
 	check_eq(_main.chapter.settlement.calendar.elapsed_days, 3, "days after loading")
 	FileAccess.open(_temp.get_current_dir().path_join("save.json"), FileAccess.WRITE).store_string("{ broken")
 	_main.open_menu()
-	check_eq(_main.hud.dialog.option_texts().size(), 4, "a broken file is not offered")
+	check_eq(_main.hud.dialog.option_texts().size(), 6, "a broken file is not offered")
 	_main.hud.dialog.cancel()
 	_main.load_game("save")
 	check_eq(_main.chapter.settlement.calendar.elapsed_days, 3, "a broken file changes nothing")
+
+
+func test_sounds_follow_the_settings() -> void:
+	_main.choose_tool("khata")
+	_main.build_at(Vector2i(20, 14))
+	check_eq(_main.sound.played.get("build", 0), 1, "sound of building")
+	_main.open_menu()
+	_choose("MENU_SOUNDS_ON")
+	_choose("MENU_MUSIC_ON")
+	_main.hud.dialog.cancel()
+	_main.demolish_at(Vector2i(20, 14))
+	check_eq(_main.sound.played.get("demolish", 0), 0, "no sound when it is off")
+	_main.free()
+	_open_title()
+	check_eq([_main.sound.has_music, _main.sound.has_sounds], [false, false], "settings after a restart")
 
 
 func test_untouched_game_does_not_replace_the_autosave() -> void:

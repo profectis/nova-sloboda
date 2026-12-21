@@ -1,6 +1,7 @@
 extends RefCounted
 ## All Sloboda content from data/. Use it only if `errors` is empty after load_all().
 
+const Calendar := preload("res://core/calendar.gd")
 const DataReader := preload("res://core/data_reader.gd")
 const TileGrid := preload("res://core/tile_grid.gd")
 
@@ -15,6 +16,7 @@ const MAP_FILE := "maps/%s.json"
 const STORY_FILE := "balance/story.json"
 const GUESTS_FILE := "guests.json"
 const CARDS_FOLDER := "events"
+const MUSIC_FILE := "music.json"
 
 const TIME_SCHEMA := {
 	"days_per_season": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
@@ -73,6 +75,11 @@ const STORY_SCHEMA := {
 	"help_standing": { "type": DataReader.WHOLE_NUMBER, "min": 0 }, ## From here on the Sich helps to defend
 	"help_defence": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"stay_standing": { "type": DataReader.WHOLE_NUMBER, "min": 0 }, ## From here on guests settle down
+}
+const TUNE_SCHEMA := { ## See tune.gd
+	"beats_per_minute": { "type": DataReader.NUMBER, "above": 0 },
+	"melody": { "type": DataReader.TEXT },
+	"bass": { "type": DataReader.TEXT },
 }
 const GUEST_SCHEMA := {
 	"name": { "type": DataReader.TEXT },
@@ -167,6 +174,7 @@ var terrain := {}
 var maps := {} ## TileGrid by start place
 var story := {} ## Rules for cards and guests
 var guests := {}
+var music := {} ## One tune for each season
 var cards := {} ## From all files in events/
 var errors: PackedStringArray = []
 
@@ -183,6 +191,10 @@ func load_all(folder := "res://data") -> void:
 	terrain = reader.read_table(folder.path_join(TERRAIN_FILE), TERRAIN_SCHEMA)
 	story = reader.read_record(folder.path_join(STORY_FILE), STORY_SCHEMA)
 	guests = reader.read_table(folder.path_join(GUESTS_FILE), GUEST_SCHEMA)
+	music = reader.read_table(folder.path_join(MUSIC_FILE), TUNE_SCHEMA)
+	for season: String in Calendar.SEASONS:
+		if not music.has(season):
+			reader.add_error(folder.path_join(MUSIC_FILE), season, "is missing")
 	_load_cards(reader, folder.path_join(CARDS_FOLDER))
 	for place: String in start_places:
 		var path := folder.path_join(MAP_FILE % place)

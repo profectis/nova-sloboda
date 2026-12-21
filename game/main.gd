@@ -10,8 +10,10 @@ const LightView := preload("res://game/world/light_view.gd")
 const MapView := preload("res://game/world/map_view.gd")
 const Placement := preload("res://core/placement.gd")
 const SaveFiles := preload("res://game/save_files.gd")
+const Settings := preload("res://game/settings.gd")
 const Settlement := preload("res://core/settlement.gd")
 const SettlementView := preload("res://game/world/settlement_view.gd")
+const Sound := preload("res://game/sound.gd")
 const Story := preload("res://game/story.gd")
 const UiTheme := preload("res://game/ui/ui_theme.gd")
 const VillageLife := preload("res://game/world/village_life.gd")
@@ -28,9 +30,11 @@ var chapter: Chapter
 var clock: Clock
 var life: VillageLife
 var hud := Hud.new()
+var sound: Sound
 
 var _data := GameData.new()
 var _files: SaveFiles
+var _settings: Settings
 var _world := Node2D.new()
 var _map_view := MapView.new()
 var _settlement_view := SettlementView.new()
@@ -53,6 +57,11 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	_files = SaveFiles.new(save_folder)
+	_settings = Settings.new(save_folder)
+	sound = Sound.new(_data.music)
+	sound.has_music = _settings.music
+	sound.has_sounds = _settings.sounds
+	add_child(sound)
 	add_child(_world)
 	_world.add_child(_map_view)
 	_world.add_child(_settlement_view)
@@ -134,6 +143,7 @@ func choose_tool(id: String) -> void:
 func build_at(tile: Vector2i) -> String:
 	var reason := chapter.settlement.build(_chosen, tile)
 	if reason == Placement.OK:
+		sound.play("build")
 		_refresh()
 	return reason
 
@@ -142,6 +152,7 @@ func demolish_at(tile: Vector2i) -> void:
 	var building := chapter.settlement.building_at(tile)
 	if not building.is_empty():
 		chapter.settlement.demolish(building)
+		sound.play("demolish")
 		_refresh()
 
 
@@ -167,9 +178,25 @@ func open_menu() -> void:
 		if saved:
 			var text := tr("MENU_LOAD_SAVE" if slot == SaveFiles.MANUAL else "MENU_LOAD_AUTOSAVE")
 			options[text.format({ "date": hud.date_text(saved.settlement) })] = load_game.bind(slot)
+	options[tr("MENU_MUSIC_ON" if _settings.music else "MENU_MUSIC_OFF")] = _toggle_music
+	options[tr("MENU_SOUNDS_ON" if _settings.sounds else "MENU_SOUNDS_OFF")] = _toggle_sounds
 	options[tr("MENU_NEW")] = _ask_for_new_game
 	options[tr("MENU_QUIT")] = _quit
 	_open_dialog(tr("MENU"), tr("HUD_HELP"), options)
+
+
+func _toggle_music() -> void:
+	_settings.music = not _settings.music
+	sound.has_music = _settings.music
+	_settings.store()
+	open_menu()
+
+
+func _toggle_sounds() -> void:
+	_settings.sounds = not _settings.sounds
+	sound.has_sounds = _settings.sounds
+	_settings.store()
+	open_menu()
 
 
 ## The newest saved village lives on behind the title.
@@ -233,6 +260,7 @@ func _open_card() -> void:
 		var effects := hud.effects_text(choice, chapter.story.protection())
 		var text := tr(choice.text) + ("\n" + effects if effects else "")
 		options[text] = _answer_card.bind(i) if chapter.story.can_choose(choice) else Callable()
+	sound.play("card")
 	_open_dialog(tr(card.title), _fill(card.text), options, false)
 
 
@@ -308,6 +336,7 @@ func _process(delta: float) -> void:
 	if clock.speed > 0 or _is_title_open:
 		life.advance(delta * (1 + clock.speed) / 2.0) # Less hurried than the calendar
 	_light_view.follow(_world.transform)
+	sound.follow(life.phase, chapter.settlement.calendar.season)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -437,6 +466,7 @@ func _report(event: Dictionary) -> void:
 		Settlement.EVENT_ARRIVED:
 			hud.show_message(tr_n("MESSAGE_ARRIVED", "MESSAGE_ARRIVED_PLURAL", event.count).format({ "count": event.count }))
 		Settlement.EVENT_DUES:
+			sound.play("coins")
 			hud.show_message(tr("MESSAGE_DUES").format({ "amount": event.amount }))
 		Settlement.EVENT_FREEDOM_OVER:
 			hud.show_message(tr("MESSAGE_FREEDOM_OVER"))

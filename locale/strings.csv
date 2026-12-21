@@ -165,12 +165,16 @@ MENU_BACK,,Back to the game,
 MENU_CONTINUE,,Continue: {date},
 MENU_LOAD_AUTOSAVE,,Load autosave: {date},
 MENU_LOAD_SAVE,,Load saved game: {date},
+MENU_MUSIC_OFF,,Music: off,[MT] Музика: вимкнено
+MENU_MUSIC_ON,,Music: on,[MT] Музика: увімкнено
 MENU_NEW,,New game,
 MENU_NEW_TEXT,,What you have not saved will be lost.,
 MENU_NEW_TITLE,,Start a new game?,
 MENU_QUIT,,Save and quit,
 MENU_QUIT_TITLE,,Quit,
 MENU_SAVE,,Save game,
+MENU_SOUNDS_OFF,,Sounds: off,[MT] Звуки: вимкнено
+MENU_SOUNDS_ON,,Sounds: on,[MT] Звуки: увімкнено
 MESSAGE_ARRIVED,MESSAGE_ARRIVED_PLURAL,{count} family has moved in.,
 ,,{count} families have moved in.,
 MESSAGE_BURNED,,Burned down: {name},[MT] Згоріло: {name}
