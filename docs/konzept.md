@@ -197,10 +197,10 @@ Das Spiel erzählt vom Aufbau, verschweigt aber die Unterdrückung nicht. Diese 
 
 ## Technik und Übersetzung
 
-Sloboda bekommt ein eigenes Repo und teilt sich den Spielkern mit bernensis. So profitieren beide Spiele von jeder Verbesserung an Karte, Wirtschaft und Jahreszeiten.
+Sloboda bekommt ein eigenes Repo und einen eigenen Spielkern. bernensis ist ein Browserspiel in JavaScript und basiert nicht auf Godot; sein Code lässt sich deshalb nicht mitbenutzen, dient aber als Vorlage für Karte, Wirtschaft und Jahreszeiten.
 
-- **Engine:** Godot 4.8, seit dem 10. Dezember 2026 die aktuelle stabile Version, für Sloboda und bernensis gleich. Die CSV-Pluralformen gibt es seit 4.6, sie sind also dabei. Die Version wird fest gepinnt (siehe unten).
-- **Gemeinsamer Kern:** Kartenraster, Baulogik, Wirtschaftssimulation, Jahreszeiten und Speichern als eigenes Modul (Git-Submodule oder eigenes Paket). Spielspezifisch bleiben nur Grafik, Gebäude-Daten, Story und Texte.
+- **Engine:** Godot 4.8, seit dem 10. Dezember 2026 die aktuelle stabile Version. Die CSV-Pluralformen gibt es seit 4.6, sie sind also dabei. Die Version wird fest gepinnt (siehe unten).
+- **Eigener Kern:** Kartenraster, Baulogik, Wirtschaftssimulation, Jahreszeiten und Speichern liegen in GDScript im Ordner `core/`, getrennt vom übrigen Spiel. Spielspezifisch bleiben nur Grafik, Gebäude-Daten, Story und Texte.
 - **Datengetrieben:** Gebäude, Rohstoffe, Preise und Ereignisse stehen in Daten-Dateien (JSON oder CSV), nicht im Code. So kann deine Freundin Werte und Texte ändern, ohne zu programmieren.
 - **Übersetzung ab Tag 1:** Kein sichtbarer Text im Code, nur Schlüssel wie `BUILDING_KHATA_NAME`. Alle Texte in einer CSV mit Spalten `en` und `uk`. Ukrainisch hat drei Pluralformen (1 / 2–4 / 5+); Godot kann seit Version 4.6 Pluralformen direkt in CSV-Dateien.
 - **Schrift:** Pixelschrift mit allen ukrainischen Zeichen (Ґ, Є, І, Ї, Apostroph ʼ). Kandidaten: *Public Pixel* (CC0) oder *Pixel Ultima* (SIL Open Font License).
@@ -242,7 +242,7 @@ M5 · Ukrainisch und Veröffentlichung · uk-Texte gefüllt und geprüft, weiter
 
 Jeder Meilenstein endet mit einer spielbaren Version, die ihr beide testet.
 
-- **Iain:** Repo, gemeinsamer Kern mit bernensis, Umsetzung mit Claude Code.
+- **Iain:** Repo, Spielkern (bernensis als Vorlage), Umsetzung mit Claude Code.
 - **Freundin:** Startorte, Figuren, Ereignistexte, Stil-Entscheide, Spieltests.
 - **Gemeinsam:** nach jedem Meilenstein eine Spielrunde, danach Liste der nächsten Änderungen.
 
