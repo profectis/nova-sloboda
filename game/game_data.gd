@@ -16,6 +16,7 @@ const MAP_FILE := "maps/%s.json"
 const TIME_SCHEMA := {
 	"days_per_season": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
 	"seconds_per_day": { "type": DataReader.NUMBER, "above": 0 },
+	"seconds_per_village_day": { "type": DataReader.NUMBER, "above": 0 }, ## Sunrise to sunrise, only for show
 }
 ## Food, fuel and yields are amounts per season.
 const ECONOMY_SCHEMA := {

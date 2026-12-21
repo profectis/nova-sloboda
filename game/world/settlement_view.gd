@@ -1,5 +1,5 @@
 extends Node2D
-## Draws buildings, families and the building preview with placeholder shapes.
+## Draws buildings and the building preview with placeholder shapes. Everything that moves is in life_view.gd.
 ## Call queue_redraw() after every change.
 
 const Calendar := preload("res://core/calendar.gd")
@@ -25,16 +25,13 @@ func _draw() -> void:
 		var corner: Vector2i = building.area.position * TILE
 		match building.type:
 			"khata":
-				var in_use := _khata_index(building) < homes_in_use
-				_draw_khata(corner, in_use)
-				if in_use:
-					_draw_family(corner + Vector2i(24, 26))
+				_draw_khata(corner, _khata_index(building) < homes_in_use)
 			"field": _draw_field(corner, building)
 			"woodcutter": _draw_woodcutter(corner, building in working)
 			"granary": _draw_granary(corner)
 			"church": _draw_church(corner)
 	if settlement.homeless_families() > 0:
-		_draw_camp(settlement.homeless_families())
+		_draw_camp()
 	if not preview.is_empty():
 		_draw_preview()
 
@@ -73,12 +70,6 @@ func _draw_khata(corner: Vector2i, in_use: bool) -> void:
 	_box(corner, 9, 20, 4, 3, WINDOW_LIGHT if heated else Palette.DNIPRO_BLUE)
 	_box(corner, 21, 2, 3, 6, Palette.BLACK_EARTH)
 	_draw_roof(corner, 2, 5, 28, 10)
-	if heated:
-		var smoke := Palette.mix(Palette.SNOW_BLUE, Palette.BLACK_EARTH, 0.35)
-		_box(corner, 22, -1, 1, 2, smoke)
-		_box(corner, 23, -4, 1, 2, smoke)
-		_box(corner, 22, -7, 1, 2, smoke)
-
 
 func _draw_field(corner: Vector2i, building: Dictionary) -> void:
 	var earth := Palette.mix(Palette.BLACK_EARTH, Palette.STRAW, 0.2)
@@ -139,23 +130,9 @@ func _draw_church(corner: Vector2i) -> void:
 		_box(corner, x, 34, 4, 4, WINDOW_LIGHT if _is_winter() else Palette.DNIPRO_BLUE)
 
 
-## One figure stands for one family.
-func _draw_family(at: Vector2i) -> void:
-	_box(at, 0, 0, 3, 2, Palette.STRAW)
-	_box(at, 0, 2, 3, 2, Palette.LIME_WHITE)
-	_box(at, 0, 4, 3, 2, Palette.KALYNA_RED)
-	_box(at, 0, 6, 3, 1, Palette.BLACK_EARTH)
-
-
-func _draw_camp(count: int) -> void:
-	var fire := camp * TILE + Vector2i(6, 8)
-	_box(fire, -1, 3, 6, 2, Palette.BLACK_EARTH)
-	_box(fire, 0, 0, 4, 3, Palette.KALYNA_RED)
-	_box(fire, 1, 1, 2, 2, WINDOW_LIGHT)
-	for i in count:
-		var side := -1 if i % 2 == 0 else 1
-		@warning_ignore("integer_division")
-		_draw_family(fire + Vector2i(1 + side * (7 + i / 2 * 5), i % 3))
+## The logs of the fire. The flames move, so they are in life_view.gd.
+func _draw_camp() -> void:
+	_box(camp * TILE, 5, 11, 6, 2, Palette.BLACK_EARTH)
 
 
 func _draw_preview() -> void:

@@ -232,10 +232,11 @@ Die fertigen Dateien (`.godot-version`, Prüfskripte für Bash und PowerShell, H
 
 Der erste Meilenstein ist ein spielbarer Winter: Erst wenn Überleben Spaß macht, kommen Handel und Story dazu.
 
-*Diagram: Erst ein spielbarer Winter, dann Handel und Story (Meilensteine · 5 Phasen, ohne feste Daten)*
+*Diagram: Erst ein spielbarer Winter, dann Handel und Story (Meilensteine · 6 Phasen, ohne feste Daten)*
 
 M1 · Prototyp · Siedlungskarte Dykanka, Chata, Feld, Speicher, Holzfäller; Winter, in dem Familien ohne Haus wegziehen\
 M2 · Siedlung · Sloboda-Zuzug, Bedürfnisse der Familien, Speichern und Laden, alle Texte über Schlüssel\
+M2b · Leben im Dorf · Leute bei der Arbeit, Tag und Nacht, Tiere, kleine Alltagsgeschichten, Musik und Geräusche\
 M3 · Handel · Tschumaken-Karawane mit Risiko, Jahrmarkt, Silber als Währung\
 M4 · Story und Gefahren · Regionskarte, drei Startorte, Kosaken-Besucher, Feindereignisse, Palisade und Wachturm\
 M5 · Ukrainisch und Veröffentlichung · uk-Texte gefüllt und geprüft, weitere Kapitel, Feinschliff, erste Version z. B. auf itch.io

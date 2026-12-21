@@ -5,11 +5,14 @@ const Chapter := preload("res://game/chapter.gd")
 const Clock := preload("res://core/clock.gd")
 const GameData := preload("res://game/game_data.gd")
 const Hud := preload("res://game/ui/hud.gd")
+const LifeView := preload("res://game/world/life_view.gd")
+const LightView := preload("res://game/world/light_view.gd")
 const MapView := preload("res://game/world/map_view.gd")
 const Placement := preload("res://core/placement.gd")
 const SaveFiles := preload("res://game/save_files.gd")
 const Settlement := preload("res://core/settlement.gd")
 const SettlementView := preload("res://game/world/settlement_view.gd")
+const VillageLife := preload("res://game/world/village_life.gd")
 
 const PLACE := "dykanka"
 const TILE := 16
@@ -21,6 +24,7 @@ const START_VIEW := Vector2(0, -48) ## From the camp, so that the forest north o
 var save_folder := "user://saves" ## Tests use their own
 var chapter: Chapter
 var clock: Clock
+var life: VillageLife
 var hud := Hud.new()
 
 var _data := GameData.new()
@@ -28,6 +32,8 @@ var _files: SaveFiles
 var _world := Node2D.new()
 var _map_view := MapView.new()
 var _settlement_view := SettlementView.new()
+var _life_view := LifeView.new()
+var _light_view := LightView.new()
 var _zoom := ZOOMS[0]
 var _center := Vector2.ZERO ## World position in the middle of the window
 var _chosen := "" ## Building type, Hud.DEMOLISH or empty
@@ -47,6 +53,10 @@ func _ready() -> void:
 	add_child(_world)
 	_world.add_child(_map_view)
 	_world.add_child(_settlement_view)
+	_world.add_child(_life_view)
+	_world.add_child(_light_view.tint)
+	add_child(_light_view)
+	hud.layer = _light_view.layer + 1
 	add_child(hud)
 	hud.setup(_data.resources, _data.buildings)
 	hud.speed_chosen.connect(set_speed)
@@ -91,6 +101,9 @@ func _start(new_chapter: Chapter) -> void:
 	_map_view.grid = chapter.settlement.grid
 	_settlement_view.settlement = chapter.settlement
 	_settlement_view.camp = Vector2i(chapter.place.camp_x, chapter.place.camp_y)
+	life = VillageLife.new(chapter.settlement, _data.buildings, _settlement_view.camp, _data.time.seconds_per_village_day)
+	_life_view.show_life(life, chapter.settlement, _settlement_view.camp)
+	_light_view.show_life(life, chapter.settlement, _settlement_view.camp)
 	_center = Vector2(_settlement_view.camp * TILE) + START_VIEW
 	hud.start(chapter.place.name)
 	choose_tool("")
@@ -231,6 +244,9 @@ func _process(delta: float) -> void:
 				int(_is_down(KEY_S, KEY_DOWN)) - int(_is_down(KEY_W, KEY_UP)))
 		_center += direction * SCROLL_SPEED * delta
 	_place_world()
+	if clock.speed > 0:
+		life.advance(delta * (1 + clock.speed) / 2.0) # Less hurried than the calendar
+	_light_view.follow(_world.transform)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -339,6 +355,7 @@ func _preview_text(reason: String) -> String:
 
 
 func _refresh() -> void:
+	life.update()
 	_map_view.season = chapter.settlement.calendar.season
 	_update_preview()
 	hud.refresh(chapter.settlement)
