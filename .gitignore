@@ -1,0 +1,14 @@
+# Godot editor cache and generated translations
+.godot/
+*.translation
+
+# Export output and signing credentials
+build/
+export_credentials.cfg
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
