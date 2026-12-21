@@ -11,7 +11,8 @@ var _passed := 0
 var _failed := 0
 
 
-func _initialize() -> void:
+## Runs in the first frame, because nodes only become ready once the tree is live.
+func _process(_delta: float) -> bool:
 	quit(1) # Stays the result if the runner itself breaks before the end.
 	OS.add_logger(_catcher)
 	for file in DirAccess.get_files_at(TEST_DIR):
@@ -25,6 +26,7 @@ func _initialize() -> void:
 	elif _failed == 0:
 		print("TESTS OK")
 		quit(0)
+	return true
 
 
 func _run_file(file: String) -> void:
