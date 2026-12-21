@@ -41,6 +41,7 @@ var _hovered := Vector2i(-1, -1)
 var _dragging := false
 var _speed_before_pause := 1
 var _speed_before_dialog := 0
+var _is_title_open := false
 
 
 func _ready() -> void:
@@ -63,14 +64,13 @@ func _ready() -> void:
 	hud.tool_chosen.connect(func(id: String) -> void: choose_tool("" if id == _chosen else id))
 	hud.end_freedom_chosen.connect(_ask_to_end_freedom)
 	hud.menu_chosen.connect(open_menu)
-	hud.dialog.closed.connect(func() -> void: set_speed(_speed_before_dialog))
+	hud.dialog.closed.connect(_on_dialog_closed)
 	start_new_game()
-	if not _files.newest().is_empty():
-		_open_start()
+	_open_title()
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and not _is_title_open:
 		_autosave()
 
 
@@ -163,16 +163,35 @@ func open_menu() -> void:
 			options[text.format({ "date": hud.date_text(saved.settlement) })] = load_game.bind(slot)
 	options[tr("MENU_NEW")] = _ask_for_new_game
 	options[tr("MENU_QUIT")] = _quit
-	_open_dialog(tr("MENU"), "", options)
+	_open_dialog(tr("MENU"), tr("HUD_HELP"), options)
 
 
-func _open_start() -> void:
-	var saved := _files.load_chapter(_files.newest(), _data)
+## The newest saved village lives on behind the title.
+func _open_title() -> void:
+	var options := {}
+	var slot := _files.newest()
+	var saved := _files.load_chapter(slot, _data) if not slot.is_empty() else null
 	if saved:
-		_open_dialog(tr("START_TITLE"), "", {
-			tr("MENU_CONTINUE").format({ "date": hud.date_text(saved.settlement) }): load_game.bind(_files.newest()),
-			tr("MENU_NEW"): func() -> void: pass,
-		})
+		_start(saved)
+		options[tr("MENU_CONTINUE").format({ "date": hud.date_text(saved.settlement) })] = load_game.bind(slot)
+	options[tr("MENU_NEW")] = _begin_new_game
+	options[tr("MENU_QUIT_TITLE")] = get_tree().quit
+	_open_dialog(tr("GAME_TITLE"), tr("GAME_SUBTITLE"), options, false, 64)
+	_is_title_open = true
+	hud.show_panels(false)
+
+
+func _on_dialog_closed() -> void:
+	_is_title_open = false
+	hud.show_panels(true)
+	set_speed(_speed_before_dialog)
+
+
+func _begin_new_game() -> void:
+	start_new_game()
+	var text := tr(chapter.place.intro).format({ "year": chapter.place.start_year,
+			"families": chapter.place.families, "free_years": chapter.place.free_years })
+	_open_dialog(tr(chapter.place.name), text + "\n\n" + tr("HUD_HELP"), { tr("INTRO_BEGIN"): func() -> void: pass })
 
 
 func _open_end() -> void:
@@ -188,13 +207,13 @@ func _open_end() -> void:
 		lines.append(tr("END_LEFT_" + trouble.to_upper()).format({ "count": chapter.left[trouble] }))
 	_open_dialog(tr(title), "\n".join(lines), {
 		tr("END_PLAY_ON"): func() -> void: chapter.plays_on = true,
-		tr("MENU_NEW"): start_new_game,
+		tr("MENU_NEW"): _begin_new_game,
 	}, false)
 
 
 func _ask_for_new_game() -> void:
 	_open_dialog(tr("MENU_NEW_TITLE"), tr("MENU_NEW_TEXT"),
-			{ tr("MENU_NEW"): start_new_game, tr("HUD_CANCEL"): func() -> void: pass })
+			{ tr("MENU_NEW"): _begin_new_game, tr("HUD_CANCEL"): func() -> void: pass })
 
 
 func _ask_to_end_freedom() -> void:
@@ -213,11 +232,11 @@ func _end_freedom() -> void:
 
 
 ## Time stands still while a dialog is open.
-func _open_dialog(title: String, text: String, options: Dictionary, can_cancel := true) -> void:
+func _open_dialog(title: String, text: String, options: Dictionary, can_cancel := true, title_size := 26) -> void:
 	_speed_before_dialog = 0 if chapter.is_over() else clock.speed
 	set_speed(0)
 	_dragging = false
-	hud.dialog.open(title, text, options, can_cancel)
+	hud.dialog.open(title, text, options, can_cancel, title_size)
 
 
 ## Keeps an untouched new game from replacing an older one.
@@ -244,7 +263,7 @@ func _process(delta: float) -> void:
 				int(_is_down(KEY_S, KEY_DOWN)) - int(_is_down(KEY_W, KEY_UP)))
 		_center += direction * SCROLL_SPEED * delta
 	_place_world()
-	if clock.speed > 0:
+	if clock.speed > 0 or _is_title_open:
 		life.advance(delta * (1 + clock.speed) / 2.0) # Less hurried than the calendar
 	_light_view.follow(_world.transform)
 

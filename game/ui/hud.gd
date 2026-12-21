@@ -7,8 +7,10 @@ signal tool_chosen(id: String)
 signal end_freedom_chosen
 signal menu_chosen
 
+const BuildingPicture := preload("res://game/ui/building_picture.gd")
 const Contentment := preload("res://core/contentment.gd")
 const Dialog := preload("res://game/ui/dialog.gd")
+const Icons := preload("res://game/ui/icons.gd")
 const Palette := preload("res://game/world/palette.gd")
 const Settlement := preload("res://core/settlement.gd")
 const UiTheme := preload("res://game/ui/ui_theme.gd")
@@ -18,6 +20,8 @@ const SPEEDS: Array[int] = [0, 1, 2, 4]
 const MAX_MESSAGES := 5
 const SIDE_WIDTH := 300
 const SILVER := "silver"
+const TOP := 84 ## Where the side panels begin
+const OUTLOOK_ICONS := { "homeless": "home", "cold": "wood", "hunger": "grain" }
 
 var dialog := Dialog.new()
 
@@ -29,7 +33,7 @@ var _families := Label.new()
 var _date := Label.new()
 var _speed_buttons := {}
 var _outlook := {}
-var _contentment := Label.new()
+var _contentment := Label.new() ## Its icon row has a tooltip with all needs
 var _missing_needs := Label.new()
 var _newcomers := Label.new()
 var _freedom := Label.new()
@@ -37,6 +41,9 @@ var _freedom_info := Label.new()
 var _end_freedom: Button
 var _messages := VBoxContainer.new()
 var _tool_buttons := {}
+var _tool_contents := {}
+var _chosen_tool := ""
+var _panels := Control.new() ## Everything but the dialog
 var _hint := Label.new()
 var _hint_panel := PanelContainer.new()
 
@@ -49,10 +56,13 @@ func setup(resources: Dictionary, buildings: Dictionary) -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
-	_build_top_bar(root)
-	_build_state(root)
-	_build_messages(root)
-	_build_tools(root)
+	_panels.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_panels.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(_panels)
+	_build_top_bar(_panels)
+	_build_state(_panels)
+	_build_messages(_panels)
+	_build_tools(_panels)
 	root.add_child(dialog)
 
 
@@ -63,12 +73,22 @@ func start(place_name: String) -> void:
 	_messages.get_parent().hide()
 
 
+## Without panels only the map and the dialog are visible.
+func show_panels(are_visible: bool) -> void:
+	_panels.visible = are_visible
+
+
 func refresh(settlement: Settlement) -> void:
 	for id: String in _goods:
-		var key := "HUD_AMOUNT" if settlement.stores.needs_no_room(id) else "HUD_RESOURCE"
-		_goods[id].text = tr(key).format({ "name": tr(_resources[id].name),
-				"amount": settlement.stores.amount(id), "capacity": settlement.stores.capacity })
-	_families.text = tr("HUD_FAMILIES").format({ "count": settlement.families })
+		var amount := settlement.stores.amount(id)
+		var needs_room := not settlement.stores.needs_no_room(id)
+		var values := { "name": tr(_resources[id].name), "amount": amount, "capacity": settlement.stores.capacity }
+		_goods[id].text = tr("HUD_STOCK" if needs_room else "HUD_NUMBER").format(values)
+		_goods[id].get_parent().tooltip_text = tr("HUD_RESOURCE" if needs_room else "HUD_AMOUNT").format(values)
+	_families.text = tr("HUD_NUMBER").format({ "amount": settlement.families })
+	_families.get_parent().tooltip_text = tr("HUD_FAMILIES").format({ "count": settlement.families })
+	for id: String in _tool_contents:
+		_tool_contents[id].modulate.a = 1.0 if settlement.stores.can_pay(_buildings[id].cost) else 0.45
 	_date.text = date_text(settlement)
 	_refresh_outlook(settlement)
 	_refresh_contentment(settlement)
@@ -87,6 +107,7 @@ func show_speed(speed: int) -> void:
 
 
 func show_tool(id: String) -> void:
+	_chosen_tool = id
 	for tool: String in _tool_buttons:
 		_tool_buttons[tool].set_pressed_no_signal(tool == id)
 	show_hint("" if id.is_empty() else tool_info(id))
@@ -124,7 +145,7 @@ func tool_info(id: String) -> String:
 	if id == DEMOLISH:
 		return tr("DEMOLISH_HINT")
 	var building: Dictionary = _buildings[id]
-	return tr(building.info).format({ "storage": building.storage,
+	return tr("HUD_TOOL").format({ "name": tr(building.name), "info": tr(building.info) }).format({ "storage": building.storage,
 			"harvest": building.harvest.values().max(), "produces": building.produces.values().max() })
 
 
@@ -175,7 +196,7 @@ func _refresh_contentment(settlement: Settlement) -> void:
 			all.append(line)
 			if points[need] < 0:
 				missing.append(line)
-	_contentment.tooltip_text = "\n".join(all)
+	_contentment.get_parent().tooltip_text = tr("CONTENTMENT_TITLE") + "\n" + "\n".join(all)
 	_missing_needs.text = "\n".join(missing)
 	_missing_needs.visible = not missing.is_empty()
 	var willing := settlement.willing_newcomers()
@@ -190,42 +211,52 @@ func _color(label: Label, is_good: bool) -> void:
 
 func _build_top_bar(root: Control) -> void:
 	var panel := PanelContainer.new()
+	var linen := UiTheme.embroidered(12, 8)
+	linen.has_top_stitches = false
+	linen.content_margin_bottom = 20
+	panel.add_theme_stylebox_override("panel", linen)
 	panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	root.add_child(panel)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 22)
 	panel.add_child(row)
 	_place.add_theme_color_override("font_color", Palette.KALYNA_RED)
-	row.add_child(_place)
+	_place.add_theme_font_size_override("font_size", 22)
+	row.add_child(_with_icon("flower", _place))
 	for id: String in _resources:
 		_goods[id] = Label.new()
-		row.add_child(_goods[id])
-	row.add_child(_families)
-	_contentment.mouse_filter = Control.MOUSE_FILTER_STOP # For the tooltip with all needs
-	row.add_child(_contentment)
+		row.add_child(_with_icon(id, _goods[id]))
+	row.add_child(_with_icon("families", _families))
+	row.add_child(_with_icon("contentment", _contentment))
 	_date.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_date.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(_date)
 	var buttons := HBoxContainer.new()
 	row.add_child(buttons)
 	for speed in SPEEDS:
-		var text := tr("HUD_PAUSE") if speed == 0 else tr("HUD_SPEED").format({ "speed": speed })
-		_speed_buttons[speed] = _button(text, func() -> void: speed_chosen.emit(speed), true)
-		buttons.add_child(_speed_buttons[speed])
+		var button := _button("", func() -> void: speed_chosen.emit(speed), true)
+		button.icon = Icons.texture("pause" if speed == 0 else "speed_%d" % speed)
+		button.tooltip_text = tr("HUD_PAUSE") if speed == 0 else tr("HUD_SPEED").format({ "speed": speed })
+		_speed_buttons[speed] = button
+		buttons.add_child(button)
 	buttons.add_child(_button(tr("MENU"), func() -> void: menu_chosen.emit()))
 
 
 func _build_state(root: Control) -> void:
 	var panel := PanelContainer.new()
-	panel.position = Vector2(12, 68)
+	panel.position = Vector2(12, TOP)
 	panel.custom_minimum_size.x = SIDE_WIDTH
 	root.add_child(panel)
 	var column := VBoxContainer.new()
 	panel.add_child(column)
-	column.add_child(_wrapping(Label.new(), tr("OUTLOOK_TITLE")))
+	var title := _wrapping(Label.new(), tr("OUTLOOK_TITLE"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", Palette.KALYNA_RED)
+	column.add_child(title)
 	for trouble in Settlement.TROUBLES:
 		_outlook[trouble] = _wrapping(Label.new(), "")
-		column.add_child(_outlook[trouble])
+		_outlook[trouble].size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		column.add_child(_with_icon(OUTLOOK_ICONS[trouble], _outlook[trouble]))
 	column.add_child(HSeparator.new())
 	column.add_child(_wrapping(_newcomers, ""))
 	_color(_missing_needs, false)
@@ -243,7 +274,7 @@ func _build_messages(root: Control) -> void:
 	panel.custom_minimum_size.x = SIDE_WIDTH
 	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
 	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	panel.offset_top = 68
+	panel.offset_top = TOP
 	panel.add_child(_messages)
 	root.add_child(panel)
 
@@ -255,6 +286,7 @@ func _build_tools(root: Control) -> void:
 	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(bottom)
+	_hint_panel.theme_type_variation = UiTheme.PLAIN
 	_hint_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_hint_panel.add_child(_hint)
 	_hint_panel.hide()
@@ -267,17 +299,71 @@ func _build_tools(root: Control) -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(row)
 	for id: String in _buildings.keys() + [DEMOLISH]:
-		var title := tr("DEMOLISH_NAME") if id == DEMOLISH else tr(_buildings[id].name)
-		var cost: Dictionary = {} if id == DEMOLISH else _buildings[id].cost
-		var button := _button("%d  %s\n%s" % [_tool_buttons.size() + 1, title,
-				goods_text(cost) if cost else tr("HUD_FREE")], func() -> void: tool_chosen.emit(id), true)
-		button.tooltip_text = tool_info(id)
-		_tool_buttons[id] = button
-		row.add_child(button)
-	var help := Label.new()
-	help.text = tr("HUD_HELP")
-	help.add_theme_font_size_override("font_size", 13)
-	column.add_child(help)
+		row.add_child(_build_tool(id, _tool_buttons.size() + 1))
+
+
+## A button with a picture, its number key and what the building costs.
+func _build_tool(id: String, number: int) -> Control:
+	var tool := MarginContainer.new() # Lays the content over the button
+	var button := _button("", func() -> void: tool_chosen.emit(id), true)
+	button.mouse_entered.connect(func() -> void:
+		if _chosen_tool.is_empty():
+			show_hint(tool_info(id)))
+	button.mouse_exited.connect(func() -> void:
+		if _chosen_tool.is_empty():
+			show_hint(""))
+	_tool_buttons[id] = button
+	tool.add_child(button)
+	var content := MarginContainer.new()
+	for side: String in ["left", "right", "top", "bottom"]:
+		content.add_theme_constant_override("margin_" + side, 5)
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tool.add_child(content)
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(column)
+	var costs := HBoxContainer.new()
+	costs.alignment = BoxContainer.ALIGNMENT_CENTER
+	costs.custom_minimum_size.y = 26
+	costs.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if id == DEMOLISH:
+		var picture := _icon("demolish")
+		picture.custom_minimum_size = BuildingPicture.SIZE
+		column.add_child(picture)
+	else:
+		var building: Dictionary = _buildings[id]
+		column.add_child(BuildingPicture.new(id, Vector2i(building.width, building.height)))
+		_tool_contents[id] = column
+		for resource: String in building.cost:
+			var amount := Label.new()
+			amount.text = tr("HUD_NUMBER").format({ "amount": building.cost[resource] })
+			costs.add_child(_icon(resource))
+			costs.add_child(amount)
+	column.add_child(costs)
+	var key := Label.new()
+	key.text = str(number)
+	key.add_theme_font_size_override("font_size", 14)
+	key.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	content.add_child(key)
+	return tool
+
+
+func _icon(id: String) -> TextureRect:
+	var icon := TextureRect.new()
+	if Icons.has(id):
+		icon.texture = Icons.texture(id)
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return icon
+
+
+func _with_icon(id: String, label: Label) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_STOP # For tooltips
+	row.add_child(_icon(id))
+	row.add_child(label)
+	return row
 
 
 ## Without focus, so that Space always pauses instead of pressing a button.

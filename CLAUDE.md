@@ -182,6 +182,8 @@ embroidery (vyshyvanka) borders on UI panels. Warm in summer, blue-white with gl
 - After each change: run the headless tests and the game; report what you could not verify.
 - Headless tests: `bash tools/test.sh` or `powershell -File tools/test.ps1` (both check the Godot version first).
   Tests are `tests/test_*.gd`, extend `tests/support/test_case.gd` and have `test_` methods. Any script error fails the test.
+- All pictures are drawn in code: ground in `game/world/ground.gd`, buildings in `building_art.gd` (map and building bar),
+  icons as text in `game/ui/icons.gd`, panels in `embroidered_box.gd`. A new building needs a drawing there, a new resource an icon.
 - Everything in `game/world/` that moves is only for show: it reads the settlement, never changes it, and is not saved.
 - Balance: `"$GODOT" --headless --path . --script res://tools/simulate.gd` plays the first year with several plans and
   all ten years with several styles, and prints the results. Run it after changing values in `data/`.
@@ -189,5 +191,6 @@ embroidery (vyshyvanka) borders on UI panels. Warm in summer, blue-white with gl
   they import the texts, otherwise the game shows keys or old texts.
 - Commit messages in English, imperative mood.
 - Milestones: M1 prototype winter (Dykanka) → M2 settlement → M2b living village
-  (people, day and night, animals, small everyday stories, sound) → M3 trade → M4 region map, first three start places, visitors, enemy events → M5 Ukrainian and release.
+  (people, day and night, animals) → M2c look (ground, buildings, embroidered UI, title, pixel font)
+  → M2d small everyday stories and sound → M3 trade → M4 region map, first three start places, visitors, enemy events → M5 Ukrainian and release.
   Do not start features from a later milestone without asking.

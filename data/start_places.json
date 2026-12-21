@@ -1,6 +1,7 @@
 {
 	"dykanka": {
 		"name": "PLACE_DYKANKA_NAME",
+		"intro": "PLACE_DYKANKA_INTRO",
 		"start_year": 1658, "years": 10, "free_years": 8,
 		"camp_x": 18, "camp_y": 12,
 		"families": 6,

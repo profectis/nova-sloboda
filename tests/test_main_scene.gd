@@ -74,13 +74,12 @@ func test_the_freedom_is_explained() -> void:
 
 
 func test_saved_game_is_offered_after_closing() -> void:
-	check(not _main.hud.dialog.visible, "no start dialog without saved games")
 	_run_days(35)
 	var saved := _main.chapter.to_save()
 	_main.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 	_main.free()
-	_open_game()
-	check(_main.hud.dialog.visible, "start dialog")
+	_open_title()
+	check_eq(_main.hud.dialog.option_texts().size(), 3, "options with a saved game")
 	_main._process(0.0)
 	check_eq(_main._world.scale, Vector2(3, 3), "zoom of the map behind the dialog")
 	_main.hud.dialog.choose(_main.load_game.bind("autosave"))
@@ -135,6 +134,13 @@ func test_plural_forms() -> void:
 
 
 func _open_game() -> void:
+	_open_title()
+	check_eq(_main.hud.dialog.option_texts().size(), 2, "options without a saved game")
+	_choose("MENU_NEW")
+	_choose("INTRO_BEGIN")
+
+
+func _open_title() -> void:
 	_main = load("res://game/main.tscn").instantiate()
 	_main.save_folder = _temp.get_current_dir()
 	(Engine.get_main_loop() as SceneTree).root.add_child(_main)
