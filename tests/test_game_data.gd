@@ -21,11 +21,12 @@ func test_unknown_resources_are_reported() -> void:
 func test_all_names_have_an_english_text() -> void:
 	var texts := {}
 	var file := FileAccess.open("res://locale/strings.csv", FileAccess.READ)
+	var english := Array(file.get_csv_line()).find("en")
 	while not file.eof_reached():
 		var line := file.get_csv_line()
-		if line.size() > 1:
+		if line.size() > 1 and not line[0].is_empty(): # Empty for further plural forms
 			check(not texts.has(line[0]), "key %s exists only once" % line[0])
-			texts[line[0]] = line[1]
+			texts[line[0]] = line[english]
 
 	var data := GameData.new()
 	data.load_all()

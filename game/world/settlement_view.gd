@@ -4,7 +4,6 @@ extends Node2D
 
 const Calendar := preload("res://core/calendar.gd")
 const Palette := preload("res://game/world/palette.gd")
-const Placement := preload("res://core/placement.gd")
 const Settlement := preload("res://core/settlement.gd")
 
 const TILE := 16
@@ -12,7 +11,7 @@ const WINDOW_LIGHT := Color("ffe08a")
 
 var settlement: Settlement
 var camp: Vector2i ## Tile where families without a home stay
-var preview := {} ## Empty or { "definition", "position", "allowed" }
+var preview := {} ## Empty or { "area", "allowed", "reach" in tiles }
 
 
 func _draw() -> void:
@@ -33,6 +32,7 @@ func _draw() -> void:
 			"field": _draw_field(corner, building)
 			"woodcutter": _draw_woodcutter(corner, building in working)
 			"granary": _draw_granary(corner)
+			"church": _draw_church(corner)
 	if settlement.homeless_families() > 0:
 		_draw_camp(settlement.homeless_families())
 	if not preview.is_empty():
@@ -115,6 +115,30 @@ func _draw_granary(corner: Vector2i) -> void:
 	_draw_roof(corner, 2, 3, 28, 11)
 
 
+## Wooden church with three domes, 3 by 3 tiles.
+func _draw_church(corner: Vector2i) -> void:
+	var wood := Palette.mix(Palette.BLACK_EARTH, Palette.STRAW, 0.3)
+	var dome := Palette.LIME_WHITE if _is_winter() else Palette.DEEP_GREEN
+	for part: Array in [[7, 14, 10], [31, 14, 10], [18, 4, 12]]: # x, y and width of each tower
+		var x: int = part[0]
+		var y: int = part[1]
+		var width: int = part[2]
+		_box(corner, x, y + 6, width, 24, Palette.BLACK_EARTH)
+		_box(corner, x + 1, y + 7, width - 2, 22, wood)
+		_box(corner, x, y + 1, width, 5, dome)
+		_box(corner, x + 2, y - 1, width - 4, 2, dome)
+		@warning_ignore("integer_division")
+		var middle := x + width / 2
+		_box(corner, middle, y - 6, 1, 5, Palette.STRAW)
+		_box(corner, middle - 1, y - 5, 3, 1, Palette.STRAW)
+	_box(corner, 3, 28, 42, 18, Palette.BLACK_EARTH)
+	for row in range(29, 45, 3):
+		_box(corner, 4, row, 40, 2, wood)
+	_box(corner, 20, 34, 8, 12, Palette.BLACK_EARTH)
+	for x: int in [10, 34]:
+		_box(corner, x, 34, 4, 4, WINDOW_LIGHT if _is_winter() else Palette.DNIPRO_BLUE)
+
+
 ## One figure stands for one family.
 func _draw_family(at: Vector2i) -> void:
 	_box(at, 0, 0, 3, 2, Palette.STRAW)
@@ -135,11 +159,11 @@ func _draw_camp(count: int) -> void:
 
 
 func _draw_preview() -> void:
-	var area := Placement.area_of(preview.definition, preview.position)
+	var area: Rect2i = preview.area
 	var color := Palette.DEEP_GREEN if preview.allowed else Palette.KALYNA_RED
 	var rect := Rect2(area.position * TILE, area.size * TILE)
 	draw_rect(rect, Color(color, 0.45))
 	draw_rect(rect.grow(-0.5), color, false, 1.0)
-	if not preview.definition.near_terrain.is_empty():
-		var reach := rect.grow(preview.definition.near_radius * TILE)
+	if preview.reach > 0:
+		var reach := rect.grow(preview.reach * TILE)
 		draw_rect(reach.grow(-0.5), Color(Palette.LIME_WHITE, 0.7), false, 1.0)

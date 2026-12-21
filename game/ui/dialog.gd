@@ -1,0 +1,64 @@
+extends CenterContainer
+## A window in the middle that blocks everything behind it until it is closed.
+
+signal closed
+
+const Palette := preload("res://game/world/palette.gd")
+
+var _can_cancel := false
+var _title := Label.new()
+var _text := Label.new()
+var _options := VBoxContainer.new()
+
+
+func _init() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	hide()
+	var panel := PanelContainer.new()
+	add_child(panel)
+	var column := VBoxContainer.new()
+	column.custom_minimum_size.x = 420
+	column.add_theme_constant_override("separation", 14)
+	panel.add_child(column)
+	_title.add_theme_font_size_override("font_size", 26)
+	_title.add_theme_color_override("font_color", Palette.KALYNA_RED)
+	for label: Label in [_title, _text]:
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		column.add_child(label)
+	column.add_child(_options)
+
+
+## `options` maps button texts to what they do after the dialog has closed.
+func open(title: String, text: String, options: Dictionary, can_cancel := true) -> void:
+	_can_cancel = can_cancel
+	_title.text = title
+	_text.text = text
+	_text.visible = not text.is_empty()
+	for old in _options.get_children():
+		_options.remove_child(old)
+		old.queue_free()
+	for option: String in options:
+		var button := Button.new()
+		button.text = option
+		button.focus_mode = Control.FOCUS_NONE
+		button.pressed.connect(choose.bind(options[option]))
+		_options.add_child(button)
+	show()
+
+
+func choose(action: Callable) -> void:
+	hide()
+	closed.emit()
+	action.call()
+
+
+func cancel() -> void:
+	if _can_cancel:
+		hide()
+		closed.emit()
+
+
+func option_texts() -> PackedStringArray:
+	return _options.get_children().map(func(button: Button) -> String: return button.text)

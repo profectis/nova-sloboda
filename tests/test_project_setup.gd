@@ -16,4 +16,4 @@ func test_translation_table_has_expected_columns() -> void:
 	var file := FileAccess.open("res://locale/strings.csv", FileAccess.READ)
 	check(file != null, "locale/strings.csv can be opened")
 	if file:
-		check_eq(",".join(file.get_csv_line()), "keys,en,uk", "header of locale/strings.csv")
+		check_eq(",".join(file.get_csv_line()), "keys,?plural,en,uk", "header of locale/strings.csv")

@@ -83,10 +83,11 @@ Rules:
 
 ## Localization rules
 - Every player-facing string is a key, e.g. `BUILDING_KHATA_NAME`, `EVENT_LONG_WINTER_BODY`.
-- All strings live in `locale/strings.csv` with columns `keys,en,uk`. Add the `en` text whenever you add a key;
+- All strings live in `locale/strings.csv` with columns `keys,?plural,en,uk`. Add the `en` text whenever you add a key;
   leave `uk` empty or mark machine drafts with a leading `[MT]` so a human reviewer can find them.
 - Ukrainian has three plural forms (1 / 2–4 / 5+, with 11–14 using the "many" form). Always use the engine's
   plural API (Godot: `tr_n()` and the `?plural` CSV column), never `if count == 1`.
+  Further plural forms follow in rows with an empty key; the `?pluralrule` row holds the rules of both languages.
 - UI must tolerate ~40 % longer text: no fixed-width labels, let panels grow or wrap.
 - Font: a pixel font that covers Ґ Є І Ї and the apostrophe ʼ (e.g. Public Pixel CC0, Pixel Ultima OFL).
   Include its licence file in the repo.
@@ -182,7 +183,7 @@ embroidery (vyshyvanka) borders on UI panels. Warm in summer, blue-white with gl
 - Headless tests: `bash tools/test.sh` or `powershell -File tools/test.ps1` (both check the Godot version first).
   Tests are `tests/test_*.gd`, extend `tests/support/test_case.gd` and have `test_` methods. Any script error fails the test.
 - Balance: `"$GODOT" --headless --path . --script res://tools/simulate.gd` plays the first year with several plans and
-  prints the results. Run it after changing values in `data/`.
+  all ten years with several styles, and prints the results. Run it after changing values in `data/`.
 - Start the game with `"$GODOT" --path .`. In a fresh clone or after changing `locale/strings.csv`, run the tests first:
   they import the texts, otherwise the game shows keys or old texts.
 - Commit messages in English, imperative mood.

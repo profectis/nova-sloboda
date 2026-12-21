@@ -1,76 +1,80 @@
 extends CanvasLayer
-## Everything around the map: goods, date, speed, outlook, messages, building bar and the end.
-## Reads the chapter and reports clicks, but never changes the chapter itself.
+## Everything around the map: goods, date, speed, outlook, contentment, messages, building bar.
+## Reads the settlement and reports clicks, but never changes the settlement itself.
 
 signal speed_chosen(speed: int)
-signal building_chosen(type: String)
-signal restart_chosen
+signal tool_chosen(id: String)
+signal end_freedom_chosen
+signal menu_chosen
 
-const Chapter := preload("res://game/chapter.gd")
+const Contentment := preload("res://core/contentment.gd")
+const Dialog := preload("res://game/ui/dialog.gd")
 const Palette := preload("res://game/world/palette.gd")
-const Placement := preload("res://core/placement.gd")
 const Settlement := preload("res://core/settlement.gd")
 const UiTheme := preload("res://game/ui/ui_theme.gd")
 
+const DEMOLISH := "demolish" ## Tool besides the building types
 const SPEEDS: Array[int] = [0, 1, 2, 4]
 const MAX_MESSAGES := 5
+const SIDE_WIDTH := 300
 
-var _data_resources: Dictionary
-var _data_buildings: Dictionary
+var dialog := Dialog.new()
+
+var _resources: Dictionary
+var _buildings: Dictionary
 var _place := Label.new()
 var _goods := {}
 var _families := Label.new()
 var _date := Label.new()
 var _speed_buttons := {}
 var _outlook := {}
+var _contentment := Label.new()
+var _missing_needs := Label.new()
+var _newcomers := Label.new()
+var _freedom := Label.new()
+var _end_freedom: Button
 var _messages := VBoxContainer.new()
-var _messages_panel: PanelContainer
-var _building_buttons := {}
+var _tool_buttons := {}
 var _hint := Label.new()
-var _hint_panel: PanelContainer
-var _end_panel: CenterContainer
-var _end_title := Label.new()
-var _end_text := Label.new()
+var _hint_panel := PanelContainer.new()
 
 
 func setup(resources: Dictionary, buildings: Dictionary) -> void:
-	_data_resources = resources
-	_data_buildings = buildings
+	_resources = resources
+	_buildings = buildings
 	var root := Control.new()
 	root.theme = UiTheme.create()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	_build_top_bar(root)
-	_build_side(root)
-	_build_bottom(root)
-	_build_end(root)
+	_build_state(root)
+	_build_messages(root)
+	_build_tools(root)
+	root.add_child(dialog)
 
 
-func start(chapter: Chapter) -> void:
-	_place.text = tr(chapter.place.name)
+func start(place_name: String) -> void:
+	_place.text = tr(place_name)
 	for message in _messages.get_children():
 		message.free()
-	_end_panel.hide()
-	show_message(tr("MESSAGE_START"))
+	_messages.get_parent().hide()
 
 
 func refresh(settlement: Settlement) -> void:
 	for id: String in _goods:
-		_goods[id].text = tr("HUD_RESOURCE").format({ "name": tr(_data_resources[id].name),
+		var key := "HUD_AMOUNT" if settlement.stores.needs_no_room(id) else "HUD_RESOURCE"
+		_goods[id].text = tr(key).format({ "name": tr(_resources[id].name),
 				"amount": settlement.stores.amount(id), "capacity": settlement.stores.capacity })
 	_families.text = tr("HUD_FAMILIES").format({ "count": settlement.families })
-	_date.text = tr("HUD_DATE").format({ "season": season_name(settlement.calendar.season),
-			"year": settlement.calendar.year, "day": settlement.calendar.day_of_season })
-	var forecast := settlement.forecast()
-	for trouble: String in _outlook:
-		var label: Label = _outlook[trouble]
-		var is_coming := forecast.has(trouble)
-		label.text = tr("OUTLOOK_" + trouble.to_upper() + ("" if is_coming else "_FINE"))
-		if is_coming:
-			label.text = label.text.format({ "count": settlement.homeless_families(),
-					"season": season_name(forecast[trouble].season), "day": forecast[trouble].day })
-		label.add_theme_color_override("font_color", Palette.KALYNA_RED if is_coming else Palette.DEEP_GREEN)
+	_date.text = date_text(settlement)
+	_refresh_outlook(settlement)
+	_refresh_contentment(settlement)
+	_end_freedom.visible = settlement.is_free()
+	if settlement.is_free():
+		_freedom.text = tr("FREEDOM_UNTIL").format({ "year": settlement.free_until_year })
+	else:
+		_freedom.text = tr("FREEDOM_DUES").format({ "amount": settlement.yearly_dues() })
 
 
 func show_speed(speed: int) -> void:
@@ -78,10 +82,10 @@ func show_speed(speed: int) -> void:
 		_speed_buttons[value].set_pressed_no_signal(value == speed)
 
 
-func show_chosen_building(type: String) -> void:
-	for id: String in _building_buttons:
-		_building_buttons[id].set_pressed_no_signal(id == type)
-	show_hint("" if type.is_empty() else building_info(type))
+func show_tool(id: String) -> void:
+	for tool: String in _tool_buttons:
+		_tool_buttons[tool].set_pressed_no_signal(tool == id)
+	show_hint("" if id.is_empty() else tool_info(id))
 
 
 func show_hint(text: String) -> void:
@@ -90,31 +94,18 @@ func show_hint(text: String) -> void:
 
 
 func show_message(text: String, is_bad := false) -> void:
-	var label := _wrapping_label(text)
+	var label := _wrapping(Label.new(), text)
 	if is_bad:
 		label.add_theme_color_override("font_color", Palette.KALYNA_RED)
 	_messages.add_child(label)
 	if _messages.get_child_count() > MAX_MESSAGES:
 		_messages.get_child(0).free()
+	_messages.get_parent().show()
 
 
-## `left` counts the families that left by trouble.
-func show_end(families_at_start: int, families_now: int, left: Dictionary) -> void:
-	if families_now == 0:
-		_end_title.text = tr("END_ABANDONED_TITLE")
-	elif families_now < families_at_start:
-		_end_title.text = tr("END_SOME_STAYED_TITLE")
-	else:
-		_end_title.text = tr("END_ALL_STAYED_TITLE")
-	var lines := PackedStringArray([tr("END_FAMILIES").format({ "start": families_at_start, "now": families_now })])
-	for trouble: String in left:
-		lines.append(tr("END_LEFT_" + trouble.to_upper()).format({ "count": left[trouble] }))
-	_end_text.text = "\n".join(lines)
-	_end_panel.show()
-
-
-func is_end_shown() -> bool:
-	return _end_panel.visible
+func date_text(settlement: Settlement) -> String:
+	return tr("HUD_DATE").format({ "season": season_name(settlement.calendar.season),
+			"year": settlement.calendar.year, "day": settlement.calendar.day_of_season })
 
 
 func season_name(season: String) -> String:
@@ -125,10 +116,62 @@ func reason_text(reason: String) -> String:
 	return tr("REASON_" + reason.to_upper())
 
 
-func building_info(type: String) -> String:
-	var building: Dictionary = _data_buildings[type]
+func tool_info(id: String) -> String:
+	if id == DEMOLISH:
+		return tr("DEMOLISH_HINT")
+	var building: Dictionary = _buildings[id]
 	return tr(building.info).format({ "storage": building.storage,
 			"harvest": building.harvest.values().max(), "produces": building.produces.values().max() })
+
+
+func demolish_text(type: String, refund: Dictionary) -> String:
+	return tr("DEMOLISH_BACK" if refund else "DEMOLISH_NOTHING_BACK").format(
+			{ "name": tr(_buildings[type].name), "goods": goods_text(refund) })
+
+
+func goods_text(goods: Dictionary) -> String:
+	var parts := PackedStringArray()
+	for id: String in goods:
+		parts.append("%s %d" % [tr(_resources[id].name), goods[id]])
+	return ", ".join(parts)
+
+
+func _refresh_outlook(settlement: Settlement) -> void:
+	var forecast := settlement.forecast()
+	for trouble: String in _outlook:
+		var is_coming := forecast.has(trouble)
+		var values := { "count": settlement.homeless_families() }
+		if is_coming:
+			values.season = season_name(forecast[trouble].season)
+			values.day = forecast[trouble].day
+		_outlook[trouble].text = tr("OUTLOOK_" + trouble.to_upper() + ("" if is_coming else "_FINE")).format(values)
+		_color(_outlook[trouble], not is_coming)
+
+
+func _refresh_contentment(settlement: Settlement) -> void:
+	var target := settlement.contentment_target()
+	_contentment.text = tr("CONTENTMENT_NOW" if target == settlement.contentment else "CONTENTMENT_CHANGING").format(
+			{ "now": settlement.contentment, "target": target })
+	var points := settlement.contentment_points()
+	var all := PackedStringArray()
+	var missing := PackedStringArray()
+	for need: String in Contentment.NEEDS:
+		if points[need] != 0:
+			var line := "%+d  %s" % [points[need], tr("NEED_%s_%s" % [need.to_upper(), "MET" if points[need] > 0 else "MISSING"])]
+			all.append(line)
+			if points[need] < 0:
+				missing.append(line)
+	_contentment.tooltip_text = "\n".join(all)
+	_missing_needs.text = "\n".join(missing)
+	_missing_needs.visible = not missing.is_empty()
+	var willing := settlement.willing_newcomers()
+	_newcomers.text = tr("NEWCOMERS_WILLING" if willing else "NEWCOMERS_NONE").format(
+			{ "count": willing, "free": settlement.free_homes() })
+	_color(_newcomers, willing > 0)
+
+
+func _color(label: Label, is_good: bool) -> void:
+	label.add_theme_color_override("font_color", Palette.DEEP_GREEN if is_good else Palette.KALYNA_RED)
 
 
 func _build_top_bar(root: Control) -> void:
@@ -136,52 +179,66 @@ func _build_top_bar(root: Control) -> void:
 	panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	root.add_child(panel)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 24)
+	row.add_theme_constant_override("separation", 22)
 	panel.add_child(row)
 	_place.add_theme_color_override("font_color", Palette.KALYNA_RED)
 	row.add_child(_place)
-	for id: String in _data_resources:
+	for id: String in _resources:
 		_goods[id] = Label.new()
 		row.add_child(_goods[id])
 	row.add_child(_families)
+	_contentment.mouse_filter = Control.MOUSE_FILTER_STOP # For the tooltip with all needs
+	row.add_child(_contentment)
 	_date.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_date.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(_date)
-	var speeds := HBoxContainer.new()
-	row.add_child(speeds)
+	var buttons := HBoxContainer.new()
+	row.add_child(buttons)
 	for speed in SPEEDS:
 		var text := tr("HUD_PAUSE") if speed == 0 else tr("HUD_SPEED").format({ "speed": speed })
-		_speed_buttons[speed] = _toggle_button(text, func() -> void: speed_chosen.emit(speed))
-		speeds.add_child(_speed_buttons[speed])
+		_speed_buttons[speed] = _button(text, func() -> void: speed_chosen.emit(speed), true)
+		buttons.add_child(_speed_buttons[speed])
+	buttons.add_child(_button(tr("MENU"), func() -> void: menu_chosen.emit()))
 
 
-func _build_side(root: Control) -> void:
-	var side := VBoxContainer.new()
-	side.position = Vector2(12, 68)
-	side.custom_minimum_size.x = 330
-	side.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(side)
-	var outlook_panel := PanelContainer.new()
-	side.add_child(outlook_panel)
-	var outlook := VBoxContainer.new()
-	outlook_panel.add_child(outlook)
-	outlook.add_child(_wrapping_label(tr("OUTLOOK_TITLE")))
+func _build_state(root: Control) -> void:
+	var panel := PanelContainer.new()
+	panel.position = Vector2(12, 68)
+	panel.custom_minimum_size.x = SIDE_WIDTH
+	root.add_child(panel)
+	var column := VBoxContainer.new()
+	panel.add_child(column)
+	column.add_child(_wrapping(Label.new(), tr("OUTLOOK_TITLE")))
 	for trouble in Settlement.TROUBLES:
-		_outlook[trouble] = _wrapping_label("")
-		outlook.add_child(_outlook[trouble])
-	_messages_panel = PanelContainer.new()
-	_messages_panel.add_child(_messages)
-	side.add_child(_messages_panel)
+		_outlook[trouble] = _wrapping(Label.new(), "")
+		column.add_child(_outlook[trouble])
+	column.add_child(HSeparator.new())
+	column.add_child(_wrapping(_newcomers, ""))
+	_color(_missing_needs, false)
+	column.add_child(_wrapping(_missing_needs, ""))
+	column.add_child(HSeparator.new())
+	column.add_child(_wrapping(_freedom, ""))
+	_end_freedom = _button(tr("FREEDOM_END"), func() -> void: end_freedom_chosen.emit())
+	column.add_child(_end_freedom)
 
 
-func _build_bottom(root: Control) -> void:
+func _build_messages(root: Control) -> void:
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size.x = SIDE_WIDTH
+	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	panel.offset_top = 68
+	panel.add_child(_messages)
+	root.add_child(panel)
+
+
+func _build_tools(root: Control) -> void:
 	var bottom := VBoxContainer.new()
 	bottom.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 12)
 	bottom.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(bottom)
-	_hint_panel = PanelContainer.new()
 	_hint_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_hint_panel.add_child(_hint)
 	_hint_panel.hide()
@@ -193,16 +250,13 @@ func _build_bottom(root: Control) -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(row)
-	var number := 0
-	for type: String in _data_buildings:
-		number += 1
-		var cost := PackedStringArray()
-		for resource: String in _data_buildings[type].cost:
-			cost.append("%s %d" % [tr(_data_resources[resource].name), _data_buildings[type].cost[resource]])
-		var text := "%d  %s\n%s" % [number, tr(_data_buildings[type].name), ", ".join(cost) if cost else tr("HUD_FREE")]
-		var button := _toggle_button(text, func() -> void: building_chosen.emit(type))
-		button.tooltip_text = building_info(type)
-		_building_buttons[type] = button
+	for id: String in _buildings.keys() + [DEMOLISH]:
+		var title := tr("DEMOLISH_NAME") if id == DEMOLISH else tr(_buildings[id].name)
+		var cost: Dictionary = {} if id == DEMOLISH else _buildings[id].cost
+		var button := _button("%d  %s\n%s" % [_tool_buttons.size() + 1, title,
+				goods_text(cost) if cost else tr("HUD_FREE")], func() -> void: tool_chosen.emit(id), true)
+		button.tooltip_text = tool_info(id)
+		_tool_buttons[id] = button
 		row.add_child(button)
 	var help := Label.new()
 	help.text = tr("HUD_HELP")
@@ -210,41 +264,17 @@ func _build_bottom(root: Control) -> void:
 	column.add_child(help)
 
 
-func _build_end(root: Control) -> void:
-	_end_panel = CenterContainer.new()
-	_end_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_end_panel.mouse_filter = Control.MOUSE_FILTER_STOP # No building behind the result
-	_end_panel.hide()
-	root.add_child(_end_panel)
-	var panel := PanelContainer.new()
-	_end_panel.add_child(panel)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 14)
-	panel.add_child(column)
-	_end_title.add_theme_font_size_override("font_size", 26)
-	_end_title.add_theme_color_override("font_color", Palette.KALYNA_RED)
-	for label: Label in [_end_title, _end_text]:
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		column.add_child(label)
-	var button := Button.new()
-	button.text = tr("END_PLAY_AGAIN")
-	button.focus_mode = Control.FOCUS_NONE
-	button.pressed.connect(func() -> void: restart_chosen.emit())
-	column.add_child(button)
-
-
 ## Without focus, so that Space always pauses instead of pressing a button.
-func _toggle_button(text: String, action: Callable) -> Button:
+func _button(text: String, action: Callable, is_toggle := false) -> Button:
 	var button := Button.new()
 	button.text = text
-	button.toggle_mode = true
+	button.toggle_mode = is_toggle
 	button.focus_mode = Control.FOCUS_NONE
 	button.pressed.connect(action)
 	return button
 
 
-func _wrapping_label(text: String) -> Label:
-	var label := Label.new()
+func _wrapping(label: Label, text: String) -> Label:
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return label

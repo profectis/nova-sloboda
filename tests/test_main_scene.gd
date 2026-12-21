@@ -1,15 +1,16 @@
 extends "res://tests/support/test_case.gd"
-## Runs the real game scene without a window.
+## Runs the real game scene without a window, with saved games in a temporary folder.
 
+const Contentment := preload("res://core/contentment.gd")
 const Main := preload("res://game/main.gd")
 const Placement := preload("res://core/placement.gd")
 
+var _temp := DirAccess.create_temp("sloboda")
 var _main: Main
 
 
 func _init() -> void:
-	_main = load("res://game/main.tscn").instantiate()
-	(Engine.get_main_loop() as SceneTree).root.add_child(_main)
+	_open_game()
 
 
 func _notification(what: int) -> void:
@@ -17,24 +18,84 @@ func _notification(what: int) -> void:
 		_main.free()
 
 
-func test_building_through_the_scene() -> void:
-	_main.choose_building("khata")
+func test_building_and_demolishing_through_the_scene() -> void:
+	_main.choose_tool("khata")
 	check_eq(_main.build_at(Vector2i(20, 14)), Placement.OK, "free meadow")
 	check_eq(_main.build_at(Vector2i(20, 14)), Placement.OCCUPIED, "same place again")
 	check_eq(_main.chapter.settlement.homeless_families(), 2, "homeless families")
+	_main.choose_tool(Main.Hud.DEMOLISH)
+	_main.demolish_at(Vector2i(21, 15))
+	_main.demolish_at(Vector2i(0, 0))
+	check_eq(_main.chapter.settlement.homeless_families(), 3, "homeless families after demolishing")
 
 
-func test_a_chapter_ends_with_the_result_and_can_be_restarted() -> void:
-	for day in 1300:
-		if not _main.chapter.is_over():
-			_main.run_day()
-	check(_main.hud.is_end_shown(), "result is shown")
+func test_the_chapter_ends_and_the_player_can_go_on() -> void:
+	_run_days(10 * 120 - 1)
+	check(not _main.hud.dialog.visible, "no dialog before the end")
+	_run_days(1)
+	check(_main.hud.dialog.visible, "result is shown")
 	_main.set_speed(1)
-	check_eq(_main.clock.speed, 0, "time stands still after the end")
-	_main.start_chapter()
-	check(not _main.hud.is_end_shown(), "result is hidden after the restart")
-	check_eq(_main.chapter.settlement.families, 6, "families after the restart")
-	check_eq(_main.chapter.settlement.calendar.elapsed_days, 0, "days after the restart")
+	check_eq(_main.clock.speed, 0, "time stands still")
+	_main.hud.dialog.cancel()
+	check(_main.hud.dialog.visible, "the result needs a decision")
+	_choose("END_PLAY_ON")
+	check(not _main.hud.dialog.visible, "result is closed")
+	_run_days(130)
+	check_eq(_main.chapter.settlement.calendar.year, 1669, "year")
+	check(not _main.hud.dialog.visible, "the result does not come back")
+
+
+func test_new_game_starts_from_the_beginning() -> void:
+	_run_days(10)
+	_main.start_new_game()
+	check_eq(_main.chapter.settlement.calendar.elapsed_days, 0, "days")
+	check_eq(_main.chapter.settlement.families, 6, "families")
+
+
+func test_ending_the_freedom_needs_a_confirmation() -> void:
+	_main.set_speed(2)
+	_main.hud.end_freedom_chosen.emit()
+	check_eq(_main.clock.speed, 0, "speed while asking")
+	_choose("HUD_CANCEL")
+	check_eq(_main.chapter.settlement.is_free(), true, "free after cancelling")
+	check_eq(_main.clock.speed, 2, "speed after asking")
+	_main.hud.end_freedom_chosen.emit()
+	_choose("FREEDOM_CONFIRM_YES")
+	check_eq(_main.chapter.settlement.is_free(), false, "free after confirming")
+
+
+func test_saved_game_is_offered_after_closing() -> void:
+	check(not _main.hud.dialog.visible, "no start dialog without saved games")
+	_run_days(35)
+	var saved := _main.chapter.to_save()
+	_main.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	_main.free()
+	_open_game()
+	check(_main.hud.dialog.visible, "start dialog")
+	_main._process(0.0)
+	check_eq(_main._world.scale, Vector2(3, 3), "zoom of the map behind the dialog")
+	_main.hud.dialog.choose(_main.load_game.bind("autosave"))
+	check_eq(_main.chapter.to_save(), saved, "game after loading")
+
+
+func test_save_and_load_from_the_menu() -> void:
+	_run_days(3)
+	_main.open_menu()
+	_choose("MENU_SAVE")
+	_run_days(5)
+	_main.load_game("save")
+	check_eq(_main.chapter.settlement.calendar.elapsed_days, 3, "days after loading")
+	FileAccess.open(_temp.get_current_dir().path_join("save.json"), FileAccess.WRITE).store_string("{ broken")
+	_main.open_menu()
+	check_eq(_main.hud.dialog.option_texts().size(), 4, "a broken file is not offered")
+	_main.hud.dialog.cancel()
+	_main.load_game("save")
+	check_eq(_main.chapter.settlement.calendar.elapsed_days, 3, "a broken file changes nothing")
+
+
+func test_untouched_game_does_not_replace_the_autosave() -> void:
+	_main.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	check_eq(DirAccess.get_files_at(_temp.get_current_dir()), PackedStringArray(), "files")
 
 
 func test_every_shown_text_exists() -> void:
@@ -44,12 +105,41 @@ func test_every_shown_text_exists() -> void:
 	for trouble in Main.Settlement.TROUBLES:
 		for key: String in ["OUTLOOK_%s", "OUTLOOK_%s_FINE", "MESSAGE_WARNING_%s", "MESSAGE_LEFT_%s", "END_LEFT_%s"]:
 			shown.append(key % trouble.to_upper())
+	for need: String in Contentment.NEEDS:
+		shown.append("NEED_%s_MET" % need.to_upper())
+		shown.append("NEED_%s_MISSING" % need.to_upper())
 	for season: String in Main.Chapter.Calendar.SEASONS:
 		shown.append("SEASON_" + season.to_upper())
-	var literal := RegEx.create_from_string("\"([A-Z]+_[A-Z_]*[A-Z])\"")
+	var literal := RegEx.create_from_string("\"([A-Z]+(_[A-Z]+)*_[A-Z]+|MENU)\"")
 	for file: String in ["res://game/main.gd", "res://game/ui/hud.gd"]:
 		for found in literal.search_all(FileAccess.get_file_as_string(file)):
-			shown.append(found.get_string(1))
-	check(shown.size() > 40, "texts are found in the code")
+			if not found.get_string(1).ends_with("_PLURAL"):
+				shown.append(found.get_string(1))
+	check(shown.size() > 80, "texts are found in the code")
 	for key in shown:
 		check(_main.tr(key) != key, "%s has a text" % key)
+
+
+func test_plural_forms() -> void:
+	check_eq(_main.tr_n("MESSAGE_ARRIVED", "MESSAGE_ARRIVED_PLURAL", 1), "{count} family has moved in.", "one")
+	check_eq(_main.tr_n("MESSAGE_ARRIVED", "MESSAGE_ARRIVED_PLURAL", 2), "{count} families have moved in.", "two")
+
+
+func _open_game() -> void:
+	_main = load("res://game/main.tscn").instantiate()
+	_main.save_folder = _temp.get_current_dir()
+	(Engine.get_main_loop() as SceneTree).root.add_child(_main)
+
+
+func _run_days(count: int) -> void:
+	for day in count:
+		_main.run_day()
+
+
+## Presses the button with this text in the open dialog.
+func _choose(key: String) -> void:
+	for button: Button in _main.hud.dialog.find_children("*", "Button", true, false):
+		if button.text == _main.tr(key):
+			button.pressed.emit()
+			return
+	check(false, "dialog has the option " + key)

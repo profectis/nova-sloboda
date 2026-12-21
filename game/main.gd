@@ -7,6 +7,7 @@ const GameData := preload("res://game/game_data.gd")
 const Hud := preload("res://game/ui/hud.gd")
 const MapView := preload("res://game/world/map_view.gd")
 const Placement := preload("res://core/placement.gd")
+const SaveFiles := preload("res://game/save_files.gd")
 const Settlement := preload("res://core/settlement.gd")
 const SettlementView := preload("res://game/world/settlement_view.gd")
 
@@ -17,21 +18,23 @@ const SCROLL_SPEED := 160.0 ## World pixels per second
 const VIEW_MARGIN := Vector2(120, 60) ## World pixels that may be seen beyond the map, behind the panels
 const START_VIEW := Vector2(0, -48) ## From the camp, so that the forest north of the village is visible
 
+var save_folder := "user://saves" ## Tests use their own
 var chapter: Chapter
 var clock: Clock
 var hud := Hud.new()
 
 var _data := GameData.new()
+var _files: SaveFiles
 var _world := Node2D.new()
 var _map_view := MapView.new()
 var _settlement_view := SettlementView.new()
 var _zoom := ZOOMS[0]
 var _center := Vector2.ZERO ## World position in the middle of the window
-var _chosen := ""
+var _chosen := "" ## Building type, Hud.DEMOLISH or empty
 var _hovered := Vector2i(-1, -1)
 var _dragging := false
 var _speed_before_pause := 1
-var _left := {}
+var _speed_before_dialog := 0
 
 
 func _ready() -> void:
@@ -40,27 +43,57 @@ func _ready() -> void:
 		push_error("Broken game data:\n" + "\n".join(_data.errors))
 		get_tree().quit(1)
 		return
+	_files = SaveFiles.new(save_folder)
 	add_child(_world)
 	_world.add_child(_map_view)
 	_world.add_child(_settlement_view)
 	add_child(hud)
 	hud.setup(_data.resources, _data.buildings)
 	hud.speed_chosen.connect(set_speed)
-	hud.building_chosen.connect(func(type: String) -> void: choose_building("" if type == _chosen else type))
-	hud.restart_chosen.connect(start_chapter)
-	start_chapter()
+	hud.tool_chosen.connect(func(id: String) -> void: choose_tool("" if id == _chosen else id))
+	hud.end_freedom_chosen.connect(_ask_to_end_freedom)
+	hud.menu_chosen.connect(open_menu)
+	hud.dialog.closed.connect(func() -> void: set_speed(_speed_before_dialog))
+	start_new_game()
+	if not _files.newest().is_empty():
+		_open_start()
 
 
-func start_chapter() -> void:
-	chapter = Chapter.new(_data, PLACE)
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_autosave()
+
+
+func start_new_game() -> void:
+	_start(Chapter.new(_data, PLACE))
+	hud.show_message(tr("MESSAGE_START"))
+
+
+func load_game(slot: String) -> void:
+	var loaded := _files.load_chapter(slot, _data)
+	if loaded == null:
+		hud.show_message(tr("MESSAGE_LOAD_FAILED"), true)
+		return
+	_start(loaded)
+	hud.show_message(tr("MESSAGE_LOADED"))
+	if chapter.is_over():
+		_open_end()
+
+
+func save_game() -> void:
+	var error := _files.store(SaveFiles.MANUAL, chapter)
+	hud.show_message(tr("MESSAGE_SAVED" if error == OK else "MESSAGE_SAVE_FAILED"), error != OK)
+
+
+func _start(new_chapter: Chapter) -> void:
+	chapter = new_chapter
 	clock = Clock.new(_data.time.seconds_per_day)
-	_left = {}
 	_map_view.grid = chapter.settlement.grid
 	_settlement_view.settlement = chapter.settlement
 	_settlement_view.camp = Vector2i(chapter.place.camp_x, chapter.place.camp_y)
 	_center = Vector2(_settlement_view.camp * TILE) + START_VIEW
-	hud.start(chapter)
-	choose_building("")
+	hud.start(chapter.place.name)
+	choose_tool("")
 	set_speed(0)
 	_refresh()
 
@@ -68,16 +101,16 @@ func start_chapter() -> void:
 func set_speed(speed: int) -> void:
 	if chapter.is_over():
 		speed = 0
-	elif speed == 0 and clock.speed != 0:
+	if speed == 0 and clock.speed != 0:
 		_speed_before_pause = clock.speed
 	clock.speed = speed
 	hud.show_speed(speed)
 
 
-## Chooses what a click on the map builds. Empty for nothing.
-func choose_building(type: String) -> void:
-	_chosen = type
-	hud.show_chosen_building(type)
+## Chooses what a click on the map does: a building type, Hud.DEMOLISH or empty for nothing.
+func choose_tool(id: String) -> void:
+	_chosen = id
+	hud.show_tool(id)
 	_update_preview()
 
 
@@ -88,28 +121,120 @@ func build_at(tile: Vector2i) -> String:
 	return reason
 
 
+func demolish_at(tile: Vector2i) -> void:
+	var building := chapter.settlement.building_at(tile)
+	if not building.is_empty():
+		chapter.settlement.demolish(building)
+		_refresh()
+
+
 func run_day() -> void:
-	for event in chapter.settlement.advance_day():
+	for event in chapter.advance_day():
 		_report(event)
 	_refresh()
+	if chapter.settlement.calendar.day_of_season == 1:
+		_autosave()
 	if chapter.is_over():
-		choose_building("")
-		set_speed(0)
-		hud.show_end(chapter.place.families, chapter.settlement.families, _left)
+		choose_tool("")
+		_open_end()
+
+
+# --- Dialogs ---
+
+func open_menu() -> void:
+	var options := { tr("MENU_BACK"): func() -> void: pass, tr("MENU_SAVE"): save_game }
+	for slot in SaveFiles.SLOTS:
+		var saved := _files.load_chapter(slot, _data) if _files.has(slot) else null
+		if saved:
+			var text := tr("MENU_LOAD_SAVE" if slot == SaveFiles.MANUAL else "MENU_LOAD_AUTOSAVE")
+			options[text.format({ "date": hud.date_text(saved.settlement) })] = load_game.bind(slot)
+	options[tr("MENU_NEW")] = _ask_for_new_game
+	options[tr("MENU_QUIT")] = _quit
+	_open_dialog(tr("MENU"), "", options)
+
+
+func _open_start() -> void:
+	var saved := _files.load_chapter(_files.newest(), _data)
+	if saved:
+		_open_dialog(tr("START_TITLE"), "", {
+			tr("MENU_CONTINUE").format({ "date": hud.date_text(saved.settlement) }): load_game.bind(_files.newest()),
+			tr("MENU_NEW"): func() -> void: pass,
+		})
+
+
+func _open_end() -> void:
+	var now := chapter.settlement.families
+	var before: int = chapter.place.families
+	var title := "END_THRIVING_TITLE" if now >= before * 3 else "END_GROWN_TITLE" if now > before else "END_HELD_TITLE"
+	var lines := PackedStringArray([
+		tr("END_CHAPTER").format({ "from": chapter.place.start_year, "to": chapter.place.start_year + chapter.place.years }),
+		tr("END_FAMILIES").format({ "start": before, "now": now }),
+		tr("END_ARRIVED").format({ "count": chapter.arrived }),
+	])
+	for trouble: String in chapter.left:
+		lines.append(tr("END_LEFT_" + trouble.to_upper()).format({ "count": chapter.left[trouble] }))
+	_open_dialog(tr(title), "\n".join(lines), {
+		tr("END_PLAY_ON"): func() -> void: chapter.plays_on = true,
+		tr("MENU_NEW"): start_new_game,
+	}, false)
+
+
+func _ask_for_new_game() -> void:
+	_open_dialog(tr("MENU_NEW_TITLE"), tr("MENU_NEW_TEXT"),
+			{ tr("MENU_NEW"): start_new_game, tr("HUD_CANCEL"): func() -> void: pass })
+
+
+func _ask_to_end_freedom() -> void:
+	var text := tr("FREEDOM_CONFIRM_TEXT").format({ "amount": chapter.settlement.yearly_dues(),
+			"with_dues": _data.economy.newcomers_with_dues, "in_freedom": _data.economy.newcomers_in_freedom })
+	_open_dialog(tr("FREEDOM_CONFIRM_TITLE"), text,
+			{ tr("FREEDOM_CONFIRM_YES"): _end_freedom, tr("HUD_CANCEL"): func() -> void: pass })
+
+
+func _end_freedom() -> void:
+	chapter.settlement.end_freedom()
+	_refresh()
+
+
+## Time stands still while a dialog is open.
+func _open_dialog(title: String, text: String, options: Dictionary, can_cancel := true) -> void:
+	_speed_before_dialog = 0 if chapter.is_over() else clock.speed
+	set_speed(0)
+	_dragging = false
+	hud.dialog.open(title, text, options, can_cancel)
+
+
+## Keeps an untouched new game from replacing an older one.
+func _autosave() -> void:
+	if chapter and chapter.settlement.calendar.elapsed_days > 0:
+		_files.store(SaveFiles.AUTOMATIC, chapter)
+
+
+func _quit() -> void:
+	_autosave()
+	get_tree().quit()
+
+
+# --- Input ---
 
 
 func _process(delta: float) -> void:
 	for day in clock.advance(delta):
-		if not chapter.is_over():
+		if clock.speed > 0: # An event may have stopped the time.
 			run_day()
-	var direction := Vector2(
-			int(_is_down(KEY_D, KEY_RIGHT)) - int(_is_down(KEY_A, KEY_LEFT)),
-			int(_is_down(KEY_S, KEY_DOWN)) - int(_is_down(KEY_W, KEY_UP)))
-	_center += direction * SCROLL_SPEED * delta
+	if not hud.dialog.visible:
+		var direction := Vector2(
+				int(_is_down(KEY_D, KEY_RIGHT)) - int(_is_down(KEY_A, KEY_LEFT)),
+				int(_is_down(KEY_S, KEY_DOWN)) - int(_is_down(KEY_W, KEY_UP)))
+		_center += direction * SCROLL_SPEED * delta
 	_place_world()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if hud.dialog.visible:
+		if event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE:
+			hud.dialog.cancel()
+		return
 	if event is InputEventMouseMotion:
 		if _dragging:
 			_center -= event.relative / _zoom
@@ -125,12 +250,15 @@ func _on_mouse_button(event: InputEventMouseButton) -> void:
 		MOUSE_BUTTON_LEFT:
 			if event.pressed and not _chosen.is_empty():
 				_hover(event.position)
-				build_at(_hovered)
+				if _chosen == Hud.DEMOLISH:
+					demolish_at(_hovered)
+				else:
+					build_at(_hovered)
 			else:
 				_dragging = event.pressed
 		MOUSE_BUTTON_RIGHT:
 			if event.pressed:
-				choose_building("")
+				choose_tool("")
 		MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
 			if event.pressed:
 				_zoom = ZOOMS[-1] if event.button_index == MOUSE_BUTTON_WHEEL_UP else ZOOMS[0]
@@ -138,14 +266,17 @@ func _on_mouse_button(event: InputEventMouseButton) -> void:
 
 
 func _on_key(key: Key) -> void:
-	var types := _data.buildings.keys()
+	var tools := _data.buildings.keys() + [Hud.DEMOLISH]
 	if key == KEY_SPACE:
 		set_speed(_speed_before_pause if clock.speed == 0 else 0)
 	elif key == KEY_ESCAPE:
-		choose_building("")
-	elif key >= KEY_1 and key < KEY_1 + types.size() and not chapter.is_over():
-		var type: String = types[key - KEY_1]
-		choose_building("" if type == _chosen else type)
+		if _chosen.is_empty():
+			open_menu()
+		else:
+			choose_tool("")
+	elif key >= KEY_1 and key < KEY_1 + tools.size():
+		var id: String = tools[key - KEY_1]
+		choose_tool("" if id == _chosen else id)
 
 
 func _is_down(key: Key, other: Key) -> bool:
@@ -174,10 +305,21 @@ func _hover(screen_position: Vector2) -> void:
 
 func _update_preview() -> void:
 	_settlement_view.preview = {}
-	if not _chosen.is_empty() and chapter.settlement.grid.contains(_hovered):
+	if _chosen == Hud.DEMOLISH:
+		var building := chapter.settlement.building_at(_hovered)
+		if building.is_empty():
+			hud.show_hint(hud.tool_info(_chosen))
+		else:
+			_settlement_view.preview = { "area": building.area, "allowed": false, "reach": 0 }
+			hud.show_hint(hud.demolish_text(building.type, chapter.settlement.refund(building.type)))
+	elif not _chosen.is_empty() and chapter.settlement.grid.contains(_hovered):
+		var definition: Dictionary = _data.buildings[_chosen]
 		var reason := chapter.settlement.check_build(_chosen, _hovered)
 		_settlement_view.preview = {
-			"definition": _data.buildings[_chosen], "position": _hovered, "allowed": reason == Placement.OK }
+			"area": Placement.area_of(definition, _hovered),
+			"allowed": reason == Placement.OK,
+			"reach": 0 if definition.near_terrain.is_empty() else definition.near_radius,
+		}
 		hud.show_hint(_preview_text(reason))
 	_settlement_view.queue_redraw()
 
@@ -190,7 +332,7 @@ func _preview_text(reason: String) -> String:
 		return tr("PREVIEW_YIELD").format({ "percent": roundi(chapter.settlement.yield_share_at(_chosen, _hovered) * 100) })
 	if not building.harvest.is_empty() and not chapter.settlement.is_sowing_time():
 		return tr("PREVIEW_LATE_FIELD")
-	return hud.building_info(_chosen)
+	return hud.tool_info(_chosen)
 
 
 func _refresh() -> void:
@@ -210,5 +352,10 @@ func _report(event: Dictionary) -> void:
 		Settlement.EVENT_WARNING:
 			hud.show_message(tr("MESSAGE_WARNING_" + event.trouble.to_upper()), true)
 		Settlement.EVENT_FAMILY_LEFT:
-			_left[event.trouble] = _left.get(event.trouble, 0) + 1
 			hud.show_message(tr("MESSAGE_LEFT_" + event.trouble.to_upper()), true)
+		Settlement.EVENT_ARRIVED:
+			hud.show_message(tr_n("MESSAGE_ARRIVED", "MESSAGE_ARRIVED_PLURAL", event.count).format({ "count": event.count }))
+		Settlement.EVENT_DUES:
+			hud.show_message(tr("MESSAGE_DUES").format({ "amount": event.amount }))
+		Settlement.EVENT_FREEDOM_OVER:
+			hud.show_message(tr("MESSAGE_FREEDOM_OVER"))
