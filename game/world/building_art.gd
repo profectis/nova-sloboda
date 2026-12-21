@@ -25,6 +25,7 @@ func draw(canvas: CanvasItem, type: String, corner: Vector2i) -> void:
 		"woodcutter": _draw_woodcutter()
 		"granary": _draw_granary()
 		"church": _draw_church()
+		"chumak_yard": _draw_chumak_yard()
 
 
 func _box(x: int, y: int, width: int, height: int, color: Color) -> void:
@@ -204,6 +205,34 @@ func _draw_granary() -> void:
 	if not _is_winter():
 		_box(22, 25, 4, 4, Palette.mix(Palette.LIME_WHITE, Palette.STRAW, 0.3)) # A sack of grain
 		_box(23, 24, 2, 1, Palette.STRAW)
+
+
+## A shed, a hay stack and an ox cart behind a wattle fence, 3 by 2 tiles.
+func _draw_chumak_yard() -> void:
+	_box(3, 28, 44, 3, SHADOW)
+	_box(1, 12, 46, 17, Palette.mix(_wood(0.38), Palette.SNOW_BLUE, 0.55) if _is_winter() else Palette.mix(_wood(0.38), Palette.STEPPE_GRASS, 0.35))
+	_box(3, 13, 18, 14, Palette.BLACK_EARTH)
+	for row in range(14, 26, 3):
+		_box(4, row, 16, 2, _wood(0.36))
+	_box(7, 17, 10, 10, Palette.BLACK_EARTH) # Open front
+	_box(8, 22, 8, 5, Palette.mix(Palette.STRAW, Palette.BLACK_EARTH, 0.3))
+	_draw_thatch(2, 4, 20, 8)
+	_draw_cart(25, 14)
+	for x: int in [0, 39]:
+		_draw_fence(x, 24, 8, false)
+
+
+## An empty ox cart with a long pole.
+func _draw_cart(x: int, y: int) -> void:
+	_box(x, y + 2, 16, 5, Palette.BLACK_EARTH)
+	_box(x + 1, y + 3, 14, 3, _wood(0.5))
+	_box(x + 1, y + 1, 14, 2, Palette.LIME_WHITE)
+	_box(x + 3, y, 10, 1, Palette.LIME_WHITE)
+	_box(x + 16, y + 6, 5, 1, _wood(0.4))
+	for wheel: int in [x + 1, x + 10]:
+		_box(wheel, y + 6, 5, 5, Palette.BLACK_EARTH)
+		_box(wheel + 1, y + 7, 3, 3, _wood(0.45))
+		_box(wheel + 2, y + 8, 1, 1, Palette.STRAW)
 
 
 ## Wooden church with three domes, 3 by 3 tiles.

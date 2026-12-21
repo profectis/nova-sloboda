@@ -1,0 +1,13 @@
+{
+	"building": "chumak_yard",
+	"cart_load": { "grain": 20 },
+	"cart_brings": { "salt": 4, "silver": 4 },
+	"most_carts": 3,
+	"days": 28,
+	"seasons": ["spring", "summer", "autumn"],
+	"risk_percent": 8,
+	"risk_percent_per_cart": 6,
+	"escort_cost": { "silver": 2 },
+	"escort_risk_percent": -60,
+	"loss_percent": 60
+}

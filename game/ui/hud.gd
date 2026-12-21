@@ -6,6 +6,7 @@ signal speed_chosen(speed: int)
 signal tool_chosen(id: String)
 signal end_freedom_chosen
 signal menu_chosen
+signal valka_chosen
 
 const BuildingPicture := preload("res://game/ui/building_picture.gd")
 const Contentment := preload("res://core/contentment.gd")
@@ -13,6 +14,7 @@ const Dialog := preload("res://game/ui/dialog.gd")
 const Icons := preload("res://game/ui/icons.gd")
 const Palette := preload("res://game/world/palette.gd")
 const Settlement := preload("res://core/settlement.gd")
+const Chapter := preload("res://game/chapter.gd")
 const UiTheme := preload("res://game/ui/ui_theme.gd")
 
 const DEMOLISH := "demolish" ## Tool besides the building types
@@ -39,6 +41,9 @@ var _newcomers := Label.new()
 var _freedom := Label.new()
 var _freedom_info := Label.new()
 var _end_freedom: Button
+var _valka_part := VBoxContainer.new() ## Only with a chumak yard
+var _valka := Label.new()
+var _send_valka: Button
 var _messages := VBoxContainer.new()
 var _tool_buttons := {}
 var _tool_contents := {}
@@ -78,7 +83,9 @@ func show_panels(are_visible: bool) -> void:
 	_panels.visible = are_visible
 
 
-func refresh(settlement: Settlement) -> void:
+func refresh(chapter: Chapter) -> void:
+	var settlement := chapter.settlement
+	_refresh_valka(chapter)
 	for id: String in _goods:
 		var amount := settlement.stores.amount(id)
 		var needs_room := not settlement.stores.needs_no_room(id)
@@ -99,6 +106,16 @@ func refresh(settlement: Settlement) -> void:
 		_freedom.text = tr("FREEDOM_UNTIL").format({ "year": settlement.free_until_year })
 	else:
 		_freedom.text = tr("FREEDOM_DUES").format({ "amount": settlement.yearly_dues() })
+
+
+func _refresh_valka(chapter: Chapter) -> void:
+	var reason := chapter.valka.check_send(1, false)
+	_valka_part.visible = reason != Chapter.Valka.NO_YARD
+	_send_valka.visible = reason in [Chapter.Valka.OK, Chapter.Valka.COST]
+	if chapter.valka.is_away():
+		_valka.text = tr_n("VALKA_AWAY", "VALKA_AWAY_PLURAL", chapter.valka.days_left).format({ "days": chapter.valka.days_left })
+	else:
+		_valka.text = tr("VALKA_WINTER" if reason == Chapter.Valka.WINTER else "VALKA_READY")
 
 
 func show_speed(speed: int) -> void:
@@ -149,6 +166,12 @@ func tool_info(id: String) -> String:
 			"harvest": building.harvest.values().max(), "produces": building.produces.values().max() })
 
 
+## Number keys for the first ten buildings.
+func key_name(id: String) -> String:
+	var number := _buildings.keys().find(id) + 1
+	return "X" if id == DEMOLISH else str(number % 10) if number <= 10 else ""
+
+
 ## Explains the freedom from dues, and points out when it stands in the way of a church.
 func freedom_info(settlement: Settlement) -> String:
 	if settlement.contentment_points()[Contentment.COMMUNITY] < 0:
@@ -176,9 +199,8 @@ func effects_text(choice: Dictionary, protection: int) -> String:
 	var parts := PackedStringArray()
 	if choice.threat > 0:
 		parts.append(tr("EFFECT_THREAT").format({ "protection": protection, "threat": choice.threat }))
-	for goods: Array in [[choice.cost, "-"], [choice.gain, "+"]]:
-		for id: String in goods[0]:
-			parts.append("%s%d %s" % [goods[1], goods[0][id], tr(_resources[id].name)])
+	if choice.cost or choice.gain:
+		parts.append(change_text(choice.cost, choice.gain))
 	for field: String in ["contentment", "standing", "families"]:
 		if choice[field] != 0:
 			parts.append("%+d " % choice[field] + tr("EFFECT_" + field.to_upper()))
@@ -186,6 +208,14 @@ func effects_text(choice: Dictionary, protection: int) -> String:
 		parts.append("-%d %% %s" % [choice.loses_percent, tr("EFFECT_GOODS")])
 	if choice.threat == 0 and not choice.burns.is_empty():
 		parts.append(tr("EFFECT_BURNS").format({ "name": tr(_buildings[choice.burns].name) }))
+	return ", ".join(parts)
+
+
+func change_text(cost: Dictionary, gain: Dictionary) -> String:
+	var parts := PackedStringArray()
+	for goods: Array in [[cost, "-"], [gain, "+"]]:
+		for id: String in goods[0]:
+			parts.append("%s%d %s" % [goods[1], goods[0][id], tr(_resources[id].name)])
 	return ", ".join(parts)
 
 
@@ -285,6 +315,11 @@ func _build_state(root: Control) -> void:
 	column.add_child(_wrapping(_freedom_info, ""))
 	_end_freedom = _button(tr("FREEDOM_END"), func() -> void: end_freedom_chosen.emit())
 	column.add_child(_end_freedom)
+	column.add_child(_valka_part)
+	_valka_part.add_child(HSeparator.new())
+	_valka_part.add_child(_wrapping(_valka, ""))
+	_send_valka = _button(tr("VALKA_SEND"), func() -> void: valka_chosen.emit())
+	_valka_part.add_child(_send_valka)
 
 
 func _build_messages(root: Control) -> void:
@@ -317,11 +352,11 @@ func _build_tools(root: Control) -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(row)
 	for id: String in _buildings.keys() + [DEMOLISH]:
-		row.add_child(_build_tool(id, _tool_buttons.size() + 1))
+		row.add_child(_build_tool(id, key_name(id)))
 
 
 ## A button with a picture, its number key and what the building costs.
-func _build_tool(id: String, number: int) -> Control:
+func _build_tool(id: String, key_text: String) -> Control:
 	var tool := MarginContainer.new() # Lays the content over the button
 	var button := _button("", func() -> void: tool_chosen.emit(id), true)
 	button.mouse_entered.connect(func() -> void:
@@ -359,7 +394,7 @@ func _build_tool(id: String, number: int) -> Control:
 			costs.add_child(amount)
 	column.add_child(costs)
 	var key := Label.new()
-	key.text = str(number)
+	key.text = key_text
 	key.theme_type_variation = UiTheme.SMALL_PRINT
 	key.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	content.add_child(key)

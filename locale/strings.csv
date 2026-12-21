@@ -1,5 +1,7 @@
 keys,?plural,en,uk
 ?pluralrule,,nplurals=2; plural=(n != 1);,nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);
+BUILDING_CHUMAK_YARD_INFO,,Needs one family. Sends ox carts south with grain. They bring back salt and silver.,[MT] Потребує однієї родини. Посилає волів із зерном на південь. Назад вони везуть сіль і срібло.
+BUILDING_CHUMAK_YARD_NAME,,Chumak yard,[MT] Чумацький двір
 BUILDING_CHURCH_INFO,,"The heart of a larger sloboda. Makes families content, one is enough.",
 BUILDING_CHURCH_NAME,,Church,
 BUILDING_FIELD_INFO,,"Needs one family. Sown in spring, brings {harvest} grain in summer. Feeds two families.",
@@ -28,6 +30,16 @@ CARD_EASTER_B,,Each family for itself,[MT] Кожна родина собі
 CARD_EASTER_B_RESULT,,The eggs are beautiful all the same.,[MT] Писанки однаково гарні.
 CARD_EASTER_TEXT,,"Onion skins, beeswax and a steady hand. Every family has its own pattern, and every family thinks that the others copied it.","[MT] Цибулиння, бджолиний віск і тверда рука. У кожної родини свій візерунок, і кожна думає, що решта його підгледіли."
 CARD_EASTER_TITLE,,Easter eggs,[MT] Писанки
+CARD_FAIR_A,,Sell grain,[MT] Продати зерно
+CARD_FAIR_A_RESULT,,The grain is weighed twice and paid once.,"[MT] Зерно зважують двічі, а платять раз."
+CARD_FAIR_B,,Sell salt,[MT] Продати сіль
+CARD_FAIR_B_RESULT,,Clean white salt from the south. It is gone by noon.,[MT] Чиста біла сіль із півдня. До полудня її вже немає.
+CARD_FAIR_C,,Buy timber,[MT] Купити деревину
+CARD_FAIR_C_RESULT,,Good straight beams for the next khata.,[MT] Добрі рівні балки на наступну хату.
+CARD_FAIR_D,,"Just look, and dance",[MT] Просто подивитися й потанцювати
+CARD_FAIR_D_RESULT,,The rooster counts to three.,[MT] Півень рахує до трьох.
+CARD_FAIR_TEXT,,"Carts stand wheel to wheel. There are pots from Opishnia, ribbons, horses and a man who swears that his rooster can count. What do we do with our goods?","[MT] Вози стоять колесо до колеса. Є горщики з Опішні, стрічки, коні й чоловік, який присягається, що його півень уміє рахувати. Що робимо з нашим добром?"
+CARD_FAIR_TITLE,,The autumn fair,[MT] Осінній ярмарок
 CARD_FLOOD_A,,Build a dam of logs and earth,[MT] Насипати гатку з колод і землі
 CARD_FLOOD_A_RESULT,,The dam holds.,[MT] Гатка тримається.
 CARD_FLOOD_B,,Carry the sacks uphill,[MT] Носити мішки на пагорб
@@ -70,6 +82,12 @@ CARD_RUNAWAY_OX_B,,An ox is an ox,[MT] Віл є віл
 CARD_RUNAWAY_OX_B_RESULT,,Panas grumbles for weeks.,[MT] Панас бурчить кілька тижнів.
 CARD_RUNAWAY_OX_TEXT,,The ox Siryi has broken his rope and stands in the middle of Panas's rye. He is chewing and does not look sorry.,[MT] Віл Сірий обірвав мотузку й стоїть посеред Панасового жита. Жує собі й зовсім не кається.
 CARD_RUNAWAY_OX_TITLE,,The runaway ox,[MT] Віл-утікач
+CARD_STAR_ROAD_A,,Stay and listen,[MT] Лишитися й послухати
+CARD_STAR_ROAD_A_RESULT,,Three boys want to become chumaks now.,[MT] Тепер троє хлопців хочуть стати чумаками.
+CARD_STAR_ROAD_B,,Ask him for his old salt sack,[MT] Попросити в нього стару торбу солі
+CARD_STAR_ROAD_B_RESULT,,There is more in it than he remembered.,"[MT] У ній більше, ніж він памʼятав."
+CARD_STAR_ROAD_TEXT,,"Old Ostap has gone to the south thirty times. At night he shows the children the bright band above the roofs. The chumaks spilled salt there, he says, so that nobody would ever lose the way home.","[MT] Старий Остап тридцять разів ходив на південь. Уночі він показує дітям ясну смугу над дахами. То чумаки розсипали там сіль, каже він, щоб ніхто ніколи не загубив дороги додому."
+CARD_STAR_ROAD_TITLE,,The road in the sky,[MT] Дорога на небі
 CARD_STORKS_A,,Put up a pole with an old cartwheel,[MT] Поставити стовп зі старим колесом
 CARD_STORKS_A_RESULT,,The storks move after three days. Nobody knows who told them.,"[MT] За три дні лелеки перебираються. Хто їм сказав, ніхто не знає."
 CARD_STORKS_B,,Leave them where they are,"[MT] Лишити їх, де є"
@@ -95,6 +113,13 @@ CARD_WEDDING_B,,A quiet wedding among friends,[MT] Тихе весілля се�
 CARD_WEDDING_B_RESULT,,"A small table, and warm words.",[MT] Невеликий стіл і теплі слова.
 CARD_WEDDING_TEXT,,"Marusia and Ivas want to marry before the first snow. The women are already talking about the korovai, and somebody has gone to look for kalyna branches.","[MT] Маруся та Івась хочуть побратися до першого снігу. Жінки вже гомонять про коровай, а хтось пішов шукати гілки калини."
 CARD_WEDDING_TITLE,,A wedding,[MT] Весілля
+CARD_WHEEL_A,,Build him a new wheel,[MT] Зробити йому нове колесо
+CARD_WHEEL_A_RESULT,,"He pays with salt, as chumaks do.","[MT] Він платить сіллю, як то в чумаків заведено."
+CARD_WHEEL_B,,Invite him to supper,[MT] Запросити його на вечерю
+CARD_WHEEL_B_RESULT,,He knows news from as far as Perekop.,[MT] Він знає новини аж із Перекопу.
+CARD_WHEEL_C,,Show him the way to the next smith,[MT] Показати дорогу до найближчого коваля
+CARD_WHEEL_TEXT,,"A strange valka stops on the road. Six oxen, one broken wheel, and a chumak who has run out of curses.","[MT] На дорозі стає чужа валка. Шість волів, одне зламане колесо й чумак, у якого скінчилися лайки."
+CARD_WHEEL_TITLE,,A broken wheel,[MT] Зламане колесо
 CARD_WOLVES_A,,Keep fires burning at night,[MT] Палити вночі вогнища
 CARD_WOLVES_A_RESULT,,After a week the tracks lead away.,[MT] За тиждень сліди ведуть геть.
 CARD_WOLVES_B,,Take the animals into the khaty,[MT] Забрати худобу до хат
@@ -125,7 +150,7 @@ END_LEFT_HUNGER,,Left because of hunger: {count},
 END_PLAY_ON,,Keep building,
 END_THRIVING_TITLE,,A thriving sloboda,
 FREEDOM_ABOUT,,"New settlers pay no dues at first. That attracts more families, but brings no silver.",
-FREEDOM_ADVICE,,"The families want a church. It costs {cost} silver, and silver only comes from dues.",
+FREEDOM_ADVICE,,The families want a church. It costs {cost} silver. Silver comes from dues and from the chumaks.,[MT] Родини хочуть церкву. Вона коштує {cost} срібла. Срібло дають податки й чумаки.
 FREEDOM_CONFIRM_FINAL,,"This cannot be undone. If you wait, the freedom ends by itself in spring {year}.",
 FREEDOM_CONFIRM_GAIN,,"You gain: {amount} silver every autumn, more with every new family. You need it for a church.",
 FREEDOM_CONFIRM_LOSS,,"You lose: at most {with_dues} instead of {in_freedom} newcomers per season, and some contentment.",
@@ -193,6 +218,9 @@ MESSAGE_LOST,,Lost: {goods},[MT] Втрачено: {goods}
 MESSAGE_SAVED,,Game saved.,
 MESSAGE_SAVE_FAILED,,The game could not be saved.,
 MESSAGE_START,,Spring has come. Prepare for the winter: homes for everyone and enough grain and wood. Press Space to begin.,
+MESSAGE_VALKA_BACK,,The valka is back: {goods}.,[MT] Валка повернулася: {goods}.
+MESSAGE_VALKA_ROBBED,,Robbers have stopped the valka. It only brings {goods}.,[MT] Розбійники перестріли валку. Вона везе лише {goods}.
+MESSAGE_VALKA_SENT,,The valka sets off. Good luck on the road!,[MT] Валка рушає. Щасливої дороги!
 MESSAGE_WARNING_COLD,,The khaty are cold. Without wood families will leave.,
 MESSAGE_WARNING_HOMELESS,,It is winter and families have no home. They will leave soon.,
 MESSAGE_WARNING_HUNGER,,There is not enough grain. Families will leave soon.,
@@ -237,3 +265,19 @@ SEASON_AUTUMN,,Autumn,
 SEASON_SPRING,,Spring,
 SEASON_SUMMER,,Summer,
 SEASON_WINTER,,Winter,
+VALKA_AWAY,VALKA_AWAY_PLURAL,The valka is back in {days} day,[MT] Валка повернеться за {days} день
+,,The valka is back in {days} days,[MT] Валка повернеться за {days} дні
+,,,[MT] Валка повернеться за {days} днів
+VALKA_CARTS,VALKA_CARTS_PLURAL,{count} cart,[MT] {count} віз
+,,{count} carts,[MT] {count} вози
+,,,[MT] {count} возів
+VALKA_ESCORT_NO,,Go without an escort,[MT] Їхати без охорони
+VALKA_ESCORT_TEXT,,"If robbers come, {percent} % of the goods are lost.","[MT] Якщо нападуть розбійники, пропаде {percent} % добра."
+VALKA_ESCORT_TITLE,,Does somebody ride along?,[MT] Чи поїде хтось поруч?
+VALKA_ESCORT_YES,,Hire two riders,[MT] Найняти двох вершників
+VALKA_READY,,The ox carts are ready,[MT] Воли й вози готові
+VALKA_RISK,,risk {percent} %,[MT] ризик {percent} %
+VALKA_SEND,,Send a valka …,[MT] Вирядити валку …
+VALKA_TEXT,,The ox carts take grain to the salt lakes of the Crimea and are back in {days} days. More carts are more tempting for robbers.,"[MT] Воли везуть зерно до соляних озер Криму й повертаються за {days} днів. Що більше возів, то привабливіше для розбійників."
+VALKA_TITLE,,Send a valka to the south,[MT] Вирядити валку на південь
+VALKA_WINTER,,The ox carts wait for spring,[MT] Вози чекають на весну

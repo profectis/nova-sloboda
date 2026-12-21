@@ -6,6 +6,7 @@ const Calendar := preload("res://core/calendar.gd")
 const DataReader := preload("res://core/data_reader.gd")
 const GameData := preload("res://game/game_data.gd")
 const Settlement := preload("res://core/settlement.gd")
+const Valka := preload("res://game/valka.gd")
 const Story := preload("res://game/story.gd")
 
 const SAVE_SCHEMA := {
@@ -15,11 +16,13 @@ const SAVE_SCHEMA := {
 	"left": { "type": DataReader.AMOUNTS },
 	"random": { "type": DataReader.TEXT, "default": "1" }, ## JSON cannot hold such large numbers
 	"story": { "type": DataReader.RECORD, "schema": Story.SAVE_SCHEMA, "default": {} }, ## Empty in old saves
+	"valka": { "type": DataReader.RECORD, "schema": Valka.SAVE_SCHEMA, "default": {} },
 	"settlement": { "type": DataReader.RECORD, "schema": Settlement.SAVE_SCHEMA },
 }
 
 var settlement: Settlement
 var story: Story
+var valka: Valka
 var place: Dictionary
 ## The player went on after the last year.
 var plays_on := false
@@ -45,10 +48,12 @@ func _init(data: GameData, place_id: String, luck := 1) -> void:
 	for building: Dictionary in place.buildings:
 		settlement.add_building(building.type, Vector2i(building.x, building.y))
 	story = Story.new(data, place_id, settlement, _random)
+	valka = Valka.new(data.trade, settlement, _random)
 
 
 func advance_day() -> Array[Dictionary]:
 	var events := settlement.advance_day()
+	events.append_array(valka.advance_day())
 	events.append_array(story.advance_day())
 	for event in events:
 		if event.kind == Settlement.EVENT_ARRIVED:
@@ -74,7 +79,7 @@ func is_over() -> bool:
 
 func to_save() -> Dictionary:
 	return { "place": _place_id, "plays_on": plays_on, "arrived": arrived, "left": left.duplicate(),
-			"random": str(_random.state), "story": story.to_save(),
+			"random": str(_random.state), "story": story.to_save(), "valka": valka.to_save(),
 			"settlement": settlement.to_save() }
 
 
@@ -93,4 +98,6 @@ static func from_save(data: GameData, save: Dictionary) -> RefCounted:
 	if not save.story.is_empty():
 		chapter._random.state = int(save.random)
 		chapter.story.restore(save.story)
+	if not save.valka.is_empty():
+		chapter.valka.restore(save.valka)
 	return chapter

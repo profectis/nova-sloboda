@@ -1,0 +1,29 @@
+{
+	"fair": {
+		"title": "CARD_FAIR_TITLE", "text": "CARD_FAIR_TEXT",
+		"seasons": ["autumn"], "building": "chumak_yard", "certain": true, "pause_years": 1,
+		"choices": [
+			{ "text": "CARD_FAIR_A", "result": "CARD_FAIR_A_RESULT", "cost": { "grain": 40 }, "gain": { "silver": 9 } },
+			{ "text": "CARD_FAIR_B", "result": "CARD_FAIR_B_RESULT", "cost": { "salt": 8 }, "gain": { "silver": 10 } },
+			{ "text": "CARD_FAIR_C", "result": "CARD_FAIR_C_RESULT", "cost": { "silver": 3 }, "gain": { "wood": 24 } },
+			{ "text": "CARD_FAIR_D", "result": "CARD_FAIR_D_RESULT", "contentment": 4, "days": 30 }
+		]
+	},
+	"star_road": {
+		"title": "CARD_STAR_ROAD_TITLE", "text": "CARD_STAR_ROAD_TEXT",
+		"building": "chumak_yard", "seasons": ["summer", "autumn"],
+		"choices": [
+			{ "text": "CARD_STAR_ROAD_A", "result": "CARD_STAR_ROAD_A_RESULT", "contentment": 6, "days": 40 },
+			{ "text": "CARD_STAR_ROAD_B", "result": "CARD_STAR_ROAD_B_RESULT", "gain": { "salt": 3 } }
+		]
+	},
+	"wheel": {
+		"title": "CARD_WHEEL_TITLE", "text": "CARD_WHEEL_TEXT",
+		"building": "chumak_yard", "pause_years": 3,
+		"choices": [
+			{ "text": "CARD_WHEEL_A", "result": "CARD_WHEEL_A_RESULT", "cost": { "wood": 5 }, "gain": { "salt": 4 } },
+			{ "text": "CARD_WHEEL_B", "result": "CARD_WHEEL_B_RESULT", "cost": { "grain": 4 }, "contentment": 4, "days": 25 },
+			{ "text": "CARD_WHEEL_C" }
+		]
+	}
+}

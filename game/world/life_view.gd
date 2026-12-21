@@ -139,8 +139,12 @@ func _draw_cart(cart: Walker) -> void:
 	_draw_ox(at + Vector2i(-9 if left else 9, 0), left, cart.is_walking() and int(_life.time * 4.0) % 2 == 0, false)
 	_side(at, left, -2, -5, 6, 1, _brown)
 	_side(at, left, -14, -8, 13, 4, _brown)
-	_side(at, left, -13, -11, 6, 3, Palette.STRAW)
-	_side(at, left, -7, -10, 5, 2, Palette.KALYNA_RED)
+	if cart.is_chumak:
+		_side(at, left, -13, -11, 11, 3, Palette.LIME_WHITE)
+		_side(at, left, -11, -12, 7, 1, Palette.LIME_WHITE)
+	else:
+		_side(at, left, -13, -11, 6, 3, Palette.STRAW)
+		_side(at, left, -7, -10, 5, 2, Palette.KALYNA_RED)
 	for x: int in [-13, -6]:
 		_side(at, left, x, -5, 5, 5, Palette.BLACK_EARTH)
 		_side(at, left, x + 1, -4, 3, 3, _brown)

@@ -1,0 +1,13 @@
+{
+	"building": "hut",
+	"cart_load": { "wood": 20 },
+	"cart_brings": { "wood": 4 },
+	"most_carts": 3,
+	"days": 28,
+	"seasons": ["spring", "summer", "autumn"],
+	"risk_percent": 8,
+	"risk_percent_per_cart": 6,
+	"escort_cost": { "wood": 2 },
+	"escort_risk_percent": -60,
+	"loss_percent": 60
+}

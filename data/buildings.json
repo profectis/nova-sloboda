@@ -37,5 +37,13 @@
 		"cost": { "wood": 40, "silver": 20 },
 		"limit": 1,
 		"community": 1
+	},
+	"chumak_yard": {
+		"name": "BUILDING_CHUMAK_YARD_NAME",
+		"info": "BUILDING_CHUMAK_YARD_INFO",
+		"width": 3, "height": 2,
+		"cost": { "wood": 20 },
+		"workers": 1,
+		"limit": 1
 	}
 }

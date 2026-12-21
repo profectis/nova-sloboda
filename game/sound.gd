@@ -67,6 +67,12 @@ func _ready() -> void:
 		_nature[id].play()
 
 
+## Otherwise their playbacks would outlive the game.
+func _exit_tree() -> void:
+	for player: AudioStreamPlayer in find_children("*", "AudioStreamPlayer", true, false):
+		player.stop()
+
+
 func play(id: String) -> void:
 	if has_sounds:
 		played[id] = played.get(id, 0) + 1

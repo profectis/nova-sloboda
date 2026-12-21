@@ -6,6 +6,7 @@ var path: PackedVector2Array = []
 var wait := 0.0 ## Seconds to stand still before anything else happens
 var speed := 13.0 ## World pixels per second
 var faces_left := false
+var is_chumak := false ## A cart of the settlement's own caravan
 
 
 func is_walking() -> bool:

@@ -116,6 +116,25 @@ func test_sounds_follow_the_settings() -> void:
 	check_eq([_main.sound.has_music, _main.sound.has_sounds], [false, false], "settings after a restart")
 
 
+func test_valka_leaves_and_comes_back() -> void:
+	var settlement := _main.chapter.settlement
+	check_eq(_main.hud._valka_part.visible, false, "without a yard")
+	settlement.stores.add("wood", 20)
+	_main.choose_tool("chumak_yard")
+	check_eq(_main.build_at(Vector2i(20, 14)), Placement.OK, "yard")
+	_main.hud.valka_chosen.emit()
+	_choose_starting_with("2 carts")
+	_choose_starting_with(_main.tr("VALKA_ESCORT_NO"))
+	check_eq(_main.chapter.valka.carts, 2, "carts on the road")
+	check_eq(settlement.stores.amount("grain"), 30, "grain left")
+	for second in 100:
+		_main.life.advance(1.0)
+	check_eq(_main.life.carts.size(), 0, "carts are out of sight")
+	_run_days(28)
+	check_eq(_main.chapter.valka.is_away(), false, "back")
+	check(settlement.stores.amount("salt") >= 3, "salt: %d" % settlement.stores.amount("salt"))
+
+
 func test_untouched_game_does_not_replace_the_autosave() -> void:
 	_main.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 	check_eq(DirAccess.get_files_at(_temp.get_current_dir()), PackedStringArray(), "files")
@@ -149,6 +168,7 @@ func test_every_shown_text_exists() -> void:
 
 func test_plural_forms() -> void:
 	check_eq(_main.tr_n("MESSAGE_ARRIVED", "MESSAGE_ARRIVED_PLURAL", 1), "{count} family has moved in.", "one")
+	check_eq(_main.tr_n("VALKA_CARTS", "VALKA_CARTS_PLURAL", 3), "{count} carts", "three with three rows")
 	check_eq(_main.tr_n("MESSAGE_ARRIVED", "MESSAGE_ARRIVED_PLURAL", 2), "{count} families have moved in.", "two")
 
 
@@ -179,6 +199,15 @@ func _first_free_button() -> Button:
 		if not button.disabled:
 			return button
 	return null
+
+
+func _choose_starting_with(text: String) -> void:
+	for button: Button in _main.hud.dialog.find_children("*", "Button", true, false):
+		if button.text.begins_with(text):
+			check(not button.disabled, "possible: " + text)
+			button.pressed.emit()
+			return
+	check(false, "dialog has an option that starts with " + text)
 
 
 ## Presses the button with this text in the open dialog.

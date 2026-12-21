@@ -75,6 +75,7 @@ func _ready() -> void:
 	hud.tool_chosen.connect(func(id: String) -> void: choose_tool("" if id == _chosen else id))
 	hud.end_freedom_chosen.connect(_ask_to_end_freedom)
 	hud.menu_chosen.connect(open_menu)
+	hud.valka_chosen.connect(_ask_for_valka)
 	hud.dialog.closed.connect(_on_dialog_closed)
 	start_new_game()
 	_open_title()
@@ -244,6 +245,37 @@ func _open_end() -> void:
 	}, false)
 
 
+func _ask_for_valka() -> void:
+	var options := {}
+	for count in range(1, _data.trade.most_carts + 1):
+		var text := tr_n("VALKA_CARTS", "VALKA_CARTS_PLURAL", count).format({ "count": count }) + "\n%s, %s" % [
+				hud.change_text(chapter.valka.cost(count, false), chapter.valka.brings(count)), _risk_text(count, false)]
+		options[text] = _ask_for_escort.bind(count) if chapter.valka.check_send(count, false) == chapter.valka.OK else Callable()
+	options[tr("HUD_CANCEL")] = func() -> void: pass
+	_open_dialog(tr("VALKA_TITLE"), tr("VALKA_TEXT").format({ "days": _data.trade.days }), options)
+
+
+func _ask_for_escort(count: int) -> void:
+	var with_escort := "%s\n%s, %s" % [tr("VALKA_ESCORT_YES"), hud.change_text(_data.trade.escort_cost, {}), _risk_text(count, true)]
+	_open_dialog(tr("VALKA_ESCORT_TITLE"), tr("VALKA_ESCORT_TEXT").format({ "percent": _data.trade.loss_percent }), {
+		with_escort: _send_valka.bind(count, true) if chapter.valka.check_send(count, true) == chapter.valka.OK else Callable(),
+		tr("VALKA_ESCORT_NO") + "\n" + _risk_text(count, false): _send_valka.bind(count, false),
+		tr("HUD_CANCEL"): func() -> void: pass,
+	})
+
+
+func _risk_text(count: int, has_escort: bool) -> String:
+	return tr("VALKA_RISK").format({ "percent": chapter.valka.risk_percent(count, has_escort) })
+
+
+func _send_valka(count: int, has_escort: bool) -> void:
+	if chapter.valka.send(count, has_escort) == chapter.valka.OK:
+		sound.play("valka")
+		life.move_valka(count, true)
+		hud.show_message(tr("MESSAGE_VALKA_SENT"))
+		_refresh()
+
+
 func _play_on() -> void:
 	chapter.plays_on = true
 	_open_card()
@@ -375,7 +407,6 @@ func _on_mouse_button(event: InputEventMouseButton) -> void:
 
 
 func _on_key(key: Key) -> void:
-	var tools := _data.buildings.keys() + [Hud.DEMOLISH]
 	if key == KEY_SPACE:
 		set_speed(_speed_before_pause if clock.speed == 0 else 0)
 	elif key == KEY_ESCAPE:
@@ -383,9 +414,10 @@ func _on_key(key: Key) -> void:
 			open_menu()
 		else:
 			choose_tool("")
-	elif key >= KEY_1 and key < KEY_1 + tools.size():
-		var id: String = tools[key - KEY_1]
-		choose_tool("" if id == _chosen else id)
+	else:
+		for id: String in _data.buildings.keys() + [Hud.DEMOLISH]:
+			if hud.key_name(id) == OS.get_keycode_string(key) and (id == Hud.DEMOLISH or chapter.settlement.is_permitted(id)):
+				choose_tool("" if id == _chosen else id)
 
 
 func _is_down(key: Key, other: Key) -> bool:
@@ -448,7 +480,7 @@ func _refresh() -> void:
 	life.update()
 	_map_view.season = chapter.settlement.calendar.season
 	_update_preview()
-	hud.refresh(chapter.settlement)
+	hud.refresh(chapter)
 
 
 func _report(event: Dictionary) -> void:
@@ -470,5 +502,10 @@ func _report(event: Dictionary) -> void:
 			hud.show_message(tr("MESSAGE_DUES").format({ "amount": event.amount }))
 		Settlement.EVENT_FREEDOM_OVER:
 			hud.show_message(tr("MESSAGE_FREEDOM_OVER"))
+		Chapter.Valka.EVENT_BACK:
+			sound.play("valka")
+			life.move_valka(event.carts, false)
+			hud.show_message(tr("MESSAGE_VALKA_ROBBED" if event.is_robbed else "MESSAGE_VALKA_BACK").format(
+					{ "goods": hud.goods_text(event.goods) }), event.is_robbed)
 		Story.EVENT_GUEST_LEFT, Story.EVENT_GUEST_STAYED:
 			hud.show_message(tr("MESSAGE_" + event.kind.to_upper()).format({ "name": tr(_data.guests[event.guest].name) }))

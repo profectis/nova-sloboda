@@ -13,6 +13,7 @@ const BUILDINGS_FILE := "buildings.json"
 const START_PLACES_FILE := "start_places.json"
 const TERRAIN_FILE := "terrain.json"
 const MAP_FILE := "maps/%s.json"
+const TRADE_FILE := "balance/trade.json"
 const STORY_FILE := "balance/story.json"
 const GUESTS_FILE := "guests.json"
 const CARDS_FOLDER := "events"
@@ -75,6 +76,19 @@ const STORY_SCHEMA := {
 	"help_standing": { "type": DataReader.WHOLE_NUMBER, "min": 0 }, ## From here on the Sich helps to defend
 	"help_defence": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"stay_standing": { "type": DataReader.WHOLE_NUMBER, "min": 0 }, ## From here on guests settle down
+}
+const TRADE_SCHEMA := {
+	"building": { "type": DataReader.TEXT },
+	"cart_load": { "type": DataReader.AMOUNTS }, ## Per cart, like the next one
+	"cart_brings": { "type": DataReader.AMOUNTS },
+	"most_carts": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
+	"days": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
+	"seasons": { "type": DataReader.TEXTS },
+	"risk_percent": { "type": DataReader.WHOLE_NUMBER, "min": 0 }, ## With one cart
+	"risk_percent_per_cart": { "type": DataReader.WHOLE_NUMBER, "min": 0 }, ## More for each further cart
+	"escort_cost": { "type": DataReader.AMOUNTS },
+	"escort_risk_percent": { "type": DataReader.WHOLE_NUMBER, "min": -100 }, ## Change of the risk
+	"loss_percent": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 }
 const TUNE_SCHEMA := { ## See tune.gd
 	"beats_per_minute": { "type": DataReader.NUMBER, "above": 0 },
@@ -172,6 +186,7 @@ var buildings := {}
 var start_places := {}
 var terrain := {}
 var maps := {} ## TileGrid by start place
+var trade := {}
 var story := {} ## Rules for cards and guests
 var guests := {}
 var music := {} ## One tune for each season
@@ -189,6 +204,11 @@ func load_all(folder := "res://data") -> void:
 	buildings = reader.read_table(folder.path_join(BUILDINGS_FILE), BUILDING_SCHEMA)
 	start_places = reader.read_table(folder.path_join(START_PLACES_FILE), START_PLACE_SCHEMA)
 	terrain = reader.read_table(folder.path_join(TERRAIN_FILE), TERRAIN_SCHEMA)
+	trade = reader.read_record(folder.path_join(TRADE_FILE), TRADE_SCHEMA)
+	for field: String in ["cart_load", "cart_brings", "escort_cost"]:
+		_check_resource_ids(reader, { "trade": trade }, field, folder.path_join(TRADE_FILE))
+	if not buildings.has(trade.get("building", "")):
+		reader.add_error(folder.path_join(TRADE_FILE), "building", "is not from " + BUILDINGS_FILE)
 	story = reader.read_record(folder.path_join(STORY_FILE), STORY_SCHEMA)
 	guests = reader.read_table(folder.path_join(GUESTS_FILE), GUEST_SCHEMA)
 	music = reader.read_table(folder.path_join(MUSIC_FILE), TUNE_SCHEMA)

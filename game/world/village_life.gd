@@ -92,11 +92,30 @@ func advance(delta: float) -> void:
 			_choose_errand(person)
 	for cart in carts.duplicate():
 		if cart.step(delta):
-			if cart.position == _middle_of(_road_ends[0]):
+			if cart.is_chumak and cart.position != _middle_of(_road_ends[0]):
+				carts.erase(cart) # Back in the yard
+			elif cart.position == _middle_of(_road_ends[0]):
 				carts.erase(cart)
 			else:
 				cart.path = _path(cart.position, _middle_of(_road_ends[0]))
 				cart.wait = UNLOADING
+
+
+## The caravan leaves the yard, or comes back to it.
+func move_valka(count: int, is_leaving: bool) -> void:
+	var yard := _middle_of(_road_ends[0]) + Vector2.LEFT * 2
+	for building in _settlement.buildings:
+		if building.type == "chumak_yard":
+			yard = _door(building)
+	var road := _middle_of(_road_ends[0])
+	for i in count:
+		var cart := Walker.new()
+		cart.is_chumak = true
+		cart.speed = CART_SPEED
+		cart.position = yard if is_leaving else road + Vector2.LEFT
+		cart.path = _path(cart.position, road if is_leaving else yard)
+		cart.wait = i * 3.0
+		carts.append(cart)
 
 
 func season() -> String:
@@ -154,6 +173,8 @@ func _home_of(person: Villager) -> Vector2:
 
 func _work_spot(building: Dictionary) -> Vector2:
 	var definition: Dictionary = _definitions[building.type]
+	if not _is_open(building.type) and definition.near_terrain.is_empty():
+		return _door(building) + Vector2(_random.randi_range(-9, 9), _random.randi_range(1, 4))
 	if definition.near_terrain.is_empty():
 		return _spot_in(Rect2(building.area.position * TILE, building.area.size * TILE).grow_individual(-4, -10, -4, -3))
 	var area: Rect2i = building.area.grow(definition.near_radius)
@@ -169,7 +190,7 @@ func _work_spot(building: Dictionary) -> Vector2:
 
 func _visit_spot(person: Villager) -> Vector2:
 	var places := _settlement.buildings.filter(func(building: Dictionary) -> bool:
-		return not _is_open(building.type) and _homes.find(building) != person.family)
+		return not _is_open(building.type) and _definitions[building.type].defence == 0 and _homes.find(building) != person.family)
 	if places.is_empty():
 		return _spot_in(Rect2(_camp * TILE, Vector2.ONE * TILE).grow(TILE))
 	var place: Dictionary = places[_random.randi_range(0, places.size() - 1)]
