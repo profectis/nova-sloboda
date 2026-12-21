@@ -49,12 +49,8 @@ func advance_day() -> Array[Dictionary]:
 	return events
 
 
-func is_abandoned() -> bool:
-	return settlement.families == 0
-
-
 func is_over() -> bool:
-	return is_abandoned() or (not plays_on and settlement.calendar.year >= place.start_year + place.years)
+	return not plays_on and settlement.calendar.year >= place.start_year + place.years
 
 
 func to_save() -> Dictionary:

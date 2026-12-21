@@ -9,8 +9,8 @@ const TileGrid := preload("res://core/tile_grid.gd")
 
 const RULES := {
 	"food": "grain", "food_per_family": 10, "fuel": "wood", "fuel_per_home": 10,
-	"base_storage": 100, "harvest_day": 5, "trouble_check_days": 2, "unlimited": ["silver"],
-	"currency": "silver", "dues_per_family": 3, "newcomers_in_freedom": 2, "newcomers_with_dues": 1,
+	"base_storage": 100, "harvest_day": 5, "trouble_check_days": 2, "loyal_families": 1, "unlimited": ["silver"],
+	"currency": "silver", "dues_per_family": 3, "newcomers_in_freedom": 2, "newcomers_with_dues": 1, "newcomers_bring": { "grain": 4 },
 	"contentment_for_newcomers": 40, "contentment_for_all_newcomers": 60,
 	"contentment": {
 		"start": 50, "base": 30, "home_met": 10, "home_missing": 15, "food_met": 10, "food_missing": 30,
@@ -134,19 +134,18 @@ func test_homes_use_wood_only_in_winter() -> void:
 
 
 func test_families_leave_cold_homes() -> void:
-	var settlement := _settlement(1, 100, 5)
-	settlement.build("home", Vector2i(0, 2))
-	_run(settlement, 40)
-	check_eq(settlement.families, 0, "families")
+	var settlement := _settlement(3, 100, 15)
+	for x in 3:
+		settlement.build("home", Vector2i(x, 2))
+	_run(settlement, 39)
+	check_eq(settlement.families, 1, "families")
 
 
-func test_families_leave_when_hungry_in_any_season() -> void:
-	var settlement := _settlement(2, 0, 0)
-	var events := _run(settlement, 6)
-	check_eq(settlement.families, 0, "families")
+func test_families_leave_when_hungry_in_any_season_but_never_all() -> void:
+	var settlement := _settlement(3, 0, 0)
+	var events := _run(settlement, 20)
 	check_eq(_of_kind(events, Settlement.EVENT_FAMILY_LEFT).size(), 2, "events")
-	_run(settlement, 4)
-	check_eq(settlement.families, 0, "never below 0")
+	check_eq(settlement.families, 1, "the loyal family stays")
 
 
 func test_forecast_matches_what_really_happens() -> void:
@@ -187,6 +186,15 @@ func test_newcomers_need_a_free_home() -> void:
 			[{ "kind": "arrived", "count": 2 }] as Array[Dictionary], "event")
 	_run(settlement, 10)
 	check_eq(settlement.families, 3, "nobody arrives in winter")
+
+
+func test_newcomers_bring_provisions() -> void:
+	var settlement := _settlement(1, 40, 100)
+	for x in 3:
+		settlement.build("home", Vector2i(x, 2))
+	_run(settlement, 10)
+	check_eq(settlement.families, 3, "families in summer")
+	check_eq(settlement.stores.amount("grain"), 40 - 10 + 2 * 4, "grain")
 
 
 func test_fewer_newcomers_when_discontent_or_with_dues() -> void:

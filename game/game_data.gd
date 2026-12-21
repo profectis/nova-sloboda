@@ -26,9 +26,11 @@ const ECONOMY_SCHEMA := {
 	"base_storage": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"harvest_day": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
 	"trouble_check_days": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
+	"loyal_families": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
 	"currency": { "type": DataReader.TEXT },
 	"dues_per_family": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"newcomers_in_freedom": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"newcomers_bring": { "type": DataReader.AMOUNTS }, ## Per family
 	"newcomers_with_dues": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"contentment_for_newcomers": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
 	"contentment_for_all_newcomers": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
@@ -120,6 +122,7 @@ func load_all(folder := "res://data") -> void:
 			if economy.has(field) and not resources.has(economy[field]):
 				reader.add_error(folder.path_join(ECONOMY_FILE), field, "is not a resource from " + RESOURCES_FILE)
 		_check_resource_ids(reader, start_places, "stock", folder.path_join(START_PLACES_FILE))
+		_check_resource_ids(reader, { "economy": economy }, "newcomers_bring", folder.path_join(ECONOMY_FILE))
 	for id: String in buildings:
 		var near: String = buildings[id].get("near_terrain", "")
 		if not near.is_empty() and not terrain.has(near):

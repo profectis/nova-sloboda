@@ -8,8 +8,10 @@
 	"base_storage": 70,
 	"harvest_day": 20,
 	"trouble_check_days": 5,
+	"loyal_families": 2,
 	"newcomers_in_freedom": 2,
 	"newcomers_with_dues": 1,
+	"newcomers_bring": { "wood": 1 },
 	"contentment_for_newcomers": 40,
 	"contentment_for_all_newcomers": 60
 }

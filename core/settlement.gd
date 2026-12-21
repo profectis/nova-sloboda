@@ -208,10 +208,8 @@ func contentment_target() -> int:
 
 
 ## How many families would come at the start of a season if there were homes for them.
-## Nobody moves to an abandoned place or where people are hungry or cold.
+## Nobody moves to a place where people are hungry or cold.
 func willing_newcomers() -> int:
-	if families == 0:
-		return 0
 	if contentment < _rules.contentment_for_newcomers or _is_troubled(HUNGER) or _is_troubled(COLD):
 		return 0
 	var most: int = _rules.newcomers_in_freedom if is_free() else _rules.newcomers_with_dues
@@ -338,6 +336,8 @@ func _start_season(events: Array[Dictionary]) -> void:
 		var arriving := mini(willing_newcomers(), free_homes())
 		if arriving > 0:
 			families += arriving
+			for resource: String in _rules.newcomers_bring:
+				stores.add(resource, arriving * _rules.newcomers_bring[resource])
 			events.append({ "kind": EVENT_ARRIVED, "count": arriving })
 
 
@@ -382,6 +382,7 @@ func _eat_and_heat() -> void:
 
 
 ## The first check with a trouble only warns. Each further one in a row costs a family.
+## A few loyal families never leave, so that a new start is always possible.
 func _check_troubles(events: Array[Dictionary]) -> void:
 	for trouble in TROUBLES:
 		if not _trouble_seen.get(trouble, false):
@@ -391,7 +392,7 @@ func _check_troubles(events: Array[Dictionary]) -> void:
 		_trouble_checks[trouble] = _trouble_checks.get(trouble, 0) + 1
 		if _trouble_checks[trouble] == 1:
 			events.append({ "kind": EVENT_WARNING, "trouble": trouble })
-		elif families > 0:
+		elif families > _rules.loyal_families:
 			families -= 1
 			events.append({ "kind": EVENT_FAMILY_LEFT, "trouble": trouble })
 

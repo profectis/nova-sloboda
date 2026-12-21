@@ -1,9 +1,11 @@
 extends SceneTree
-## Plays the first year of Dykanka with every plan of the scripted player and prints the results.
+## Plays the first year of Dykanka with fixed plans and all ten years with several styles,
+## and prints the results.
 ## Use it after changing values in data/:
 ##   godot --headless --path . --script res://tools/simulate.gd
 
 const GameData := preload("res://game/game_data.gd")
+const SteadyPlayer := preload("res://tests/support/steady_player.gd")
 const ScriptedPlayer := preload("res://tests/support/scripted_player.gd")
 
 
@@ -26,4 +28,13 @@ func _process(_delta: float) -> bool:
 				problems.append("%d grain spoiled" % event.spoiled.grain)
 		print("%-15s %8d %6d %5d   %s" % [plan, settlement.families, settlement.stores.amount("grain"),
 				settlement.stores.amount("wood"), ", ".join(problems)])
+
+	print("\n%-20s %s" % ["ten years", "families / contentment / silver in each spring"])
+	for style: String in SteadyPlayer.STYLES:
+		var player := SteadyPlayer.new(data, SteadyPlayer.STYLES[style])
+		player.play()
+		var years := PackedStringArray()
+		for year in player.years:
+			years.append("%2d/%2d/%d" % [year.families, year.contentment, year.silver])
+		print("%-20s %s   left: %s" % [style, "  ".join(years), player.chapter.left])
 	return true
