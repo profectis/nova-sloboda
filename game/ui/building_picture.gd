@@ -20,6 +20,6 @@ func _init(type: String, building_size: Vector2i) -> void:
 
 func _draw() -> void:
 	var drawn := Vector2(_building_size * 16 * SCALE)
-	var top := 14.0 if drawn.y > SIZE.y else SIZE.y - drawn.y # Room for the cross on the church
+	var top := 14.0 if drawn.y > SIZE.y else (SIZE.y - drawn.y) / (1.0 if drawn.y > 40.0 else 2.0) # Room for the cross on the church
 	draw_set_transform(Vector2(roundf((SIZE.x - drawn.x) / 2.0), top), 0.0, Vector2.ONE * SCALE)
 	BuildingArt.new().draw(self, _type, Vector2i.ZERO)

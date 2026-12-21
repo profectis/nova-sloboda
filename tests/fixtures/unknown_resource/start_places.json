@@ -1,1 +1,1 @@
-{ "village": { "name": "X", "intro": "INTRO", "start_year": 1658, "years": 10, "free_years": 8, "camp_x": 0, "camp_y": 0, "families": 1, "stock": { "gold": 1 }, "buildings": [] } }
+{ "village": { "name": "X", "intro": "INTRO", "difficulty": "easy", "start_year": 1658, "years": 10, "free_years": 8, "camp_x": 0, "camp_y": 0, "families": 1, "stock": { "gold": 1 }, "buildings": [] } }

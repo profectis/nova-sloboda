@@ -45,6 +45,35 @@ func test_the_chapter_ends_and_the_player_can_go_on() -> void:
 	check(not _main.hud.dialog.visible, "the result does not come back")
 
 
+func test_the_sich_ends_in_1775() -> void:
+	_main.open_menu()
+	_choose("MENU_NEW")
+	_begin("khortytsia")
+	check_eq(_main.chapter.place_id, "khortytsia", "place")
+	check(_main.chapter.settlement.is_permitted("sich"), "a Sich can be built")
+	_run_days(1200)
+	check_eq(_main.hud.dialog.option_texts(), PackedStringArray([_main.tr("ENDING_NEXT")]), "nobody can play on")
+	_choose("ENDING_NEXT")
+	_choose("ENDING_NEXT")
+	_choose("END_OTHER_PLACE")
+	check(_main.hud.region.visible, "other places are offered")
+	_main.hud.region.cancel()
+	check(_main.hud.dialog.visible, "back to the result")
+
+
+func test_the_way_back_from_the_region_map() -> void:
+	_main.start_new_game()
+	_main._choose_place()
+	_main.hud.region.cancel()
+	check(_main._is_title_open and _main.hud.dialog.visible, "title without a game")
+	_begin("poltava")
+	_run_days(3)
+	_main._choose_place()
+	_main.hud.region.cancel()
+	check(not _main.hud.dialog.visible, "the game goes on")
+	check_eq(_main.chapter.place_id, "poltava", "place")
+
+
 func test_new_game_starts_from_the_beginning() -> void:
 	_run_days(10)
 	_main.start_new_game()
@@ -175,7 +204,15 @@ func test_plural_forms() -> void:
 func _open_game() -> void:
 	_open_title()
 	check_eq(_main.hud.dialog.option_texts().size(), 2, "options without a saved game")
+	_begin("dykanka")
+
+
+func _begin(place: String) -> void:
 	_choose("MENU_NEW")
+	check(_main.hud.region.visible, "region map is open")
+	_main.hud.region.select(place)
+	_main.hud.region.hide()
+	_main.hud.region.place_chosen.emit(_main.hud.region.chosen)
 	_choose("INTRO_BEGIN")
 
 

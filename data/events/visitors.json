@@ -1,0 +1,73 @@
+{
+	"visit_veteran": {
+		"title": "CARD_VISIT_VETERAN_TITLE", "text": "CARD_VISIT_VETERAN_TEXT",
+		"places": ["dykanka", "khortytsia"], "building": "korchma", "min_families": 10, "game_year": 2, "brings_guest": true, "pause_years": 2, "weight": 1.5,
+		"choices": [
+			{ "text": "CARD_VISIT_VETERAN_A", "result": "CARD_VISIT_VETERAN_A_RESULT", "cost": { "grain": 12 }, "guest": "veteran", "standing": 2 },
+			{ "text": "CARD_VISIT_VETERAN_B", "cost": { "grain": 3 }, "standing": 1 },
+			{ "text": "CARD_VISIT_VETERAN_C", "standing": -1 }
+		]
+	},
+	"visit_kobzar": {
+		"title": "CARD_VISIT_KOBZAR_TITLE", "text": "CARD_VISIT_KOBZAR_TEXT",
+		"places": ["dykanka", "khortytsia"], "building": "korchma", "min_families": 10, "game_year": 2, "brings_guest": true, "pause_years": 2, "weight": 1.5,
+		"choices": [
+			{ "text": "CARD_VISIT_KOBZAR_A", "result": "CARD_VISIT_KOBZAR_A_RESULT", "cost": { "grain": 8 }, "guest": "kobzar", "standing": 2, "contentment": 8, "days": 30 },
+			{ "text": "CARD_VISIT_KOBZAR_B", "cost": { "grain": 3 }, "standing": 1 },
+			{ "text": "CARD_VISIT_KOBZAR_C", "standing": -1 }
+		]
+	},
+	"visit_smith": {
+		"title": "CARD_VISIT_SMITH_TITLE", "text": "CARD_VISIT_SMITH_TEXT",
+		"places": ["dykanka", "khortytsia"], "building": "korchma", "min_families": 10, "game_year": 2, "brings_guest": true, "pause_years": 2, "weight": 1.5,
+		"choices": [
+			{ "text": "CARD_VISIT_SMITH_A", "result": "CARD_VISIT_SMITH_A_RESULT", "cost": { "grain": 10, "salt": 1 }, "guest": "smith", "standing": 2 },
+			{ "text": "CARD_VISIT_SMITH_B", "cost": { "grain": 3 }, "standing": 1 },
+			{ "text": "CARD_VISIT_SMITH_C", "standing": -1 }
+		]
+	},
+	"visit_guide": {
+		"title": "CARD_VISIT_GUIDE_TITLE", "text": "CARD_VISIT_GUIDE_TEXT",
+		"places": ["dykanka", "khortytsia"], "building": "korchma", "min_families": 10, "game_year": 2, "brings_guest": true, "pause_years": 2, "weight": 1.5,
+		"choices": [
+			{ "text": "CARD_VISIT_GUIDE_A", "result": "CARD_VISIT_GUIDE_A_RESULT", "cost": { "grain": 10 }, "guest": "guide", "standing": 2 },
+			{ "text": "CARD_VISIT_GUIDE_B", "cost": { "grain": 3 }, "standing": 1 },
+			{ "text": "CARD_VISIT_GUIDE_C", "standing": -1 }
+		]
+	},
+	"visit_horse_breeder": {
+		"title": "CARD_VISIT_HORSE_BREEDER_TITLE", "text": "CARD_VISIT_HORSE_BREEDER_TEXT",
+		"places": ["dykanka", "khortytsia"], "building": "korchma", "min_families": 10, "game_year": 2, "brings_guest": true, "pause_years": 2, "weight": 1.5,
+		"choices": [
+			{ "text": "CARD_VISIT_HORSE_BREEDER_A", "result": "CARD_VISIT_HORSE_BREEDER_A_RESULT", "cost": { "grain": 14 }, "guest": "horse_breeder", "standing": 2 },
+			{ "text": "CARD_VISIT_HORSE_BREEDER_B", "cost": { "grain": 3 }, "standing": 1 },
+			{ "text": "CARD_VISIT_HORSE_BREEDER_C", "standing": -1 }
+		]
+	},
+	"visit_scribe": {
+		"title": "CARD_VISIT_SCRIBE_TITLE", "text": "CARD_VISIT_SCRIBE_TEXT",
+		"places": ["dykanka", "khortytsia"], "building": "korchma", "min_families": 10, "game_year": 2, "brings_guest": true, "pause_years": 2, "weight": 1.5,
+		"choices": [
+			{ "text": "CARD_VISIT_SCRIBE_A", "result": "CARD_VISIT_SCRIBE_A_RESULT", "cost": { "grain": 10 }, "guest": "scribe", "standing": 2 },
+			{ "text": "CARD_VISIT_SCRIBE_B", "cost": { "grain": 3 }, "standing": 1 },
+			{ "text": "CARD_VISIT_SCRIBE_C", "standing": -1 }
+		]
+	},
+	"secret_guest": {
+		"title": "CARD_SECRET_GUEST_TITLE", "text": "CARD_SECRET_GUEST_TEXT",
+		"places": ["poltava"], "building": "korchma", "min_families": 10, "game_year": 2, "brings_guest": true, "pause_years": 3,
+		"choices": [
+			{ "text": "CARD_SECRET_GUEST_A", "result": "CARD_SECRET_GUEST_A_RESULT", "cost": { "grain": 12 }, "guest": "veteran", "standing": 3 },
+			{ "text": "CARD_SECRET_GUEST_B", "result": "CARD_SECRET_GUEST_B_RESULT", "cost": { "grain": 10 }, "guest": "scribe", "standing": 2 },
+			{ "text": "CARD_SECRET_GUEST_C", "standing": -1 }
+		]
+	},
+	"rada": {
+		"title": "CARD_RADA_TITLE", "text": "CARD_RADA_TEXT",
+		"places": ["khortytsia"], "building": "sich", "certain": true, "pause_years": 3,
+		"choices": [
+			{ "text": "CARD_RADA_A", "result": "CARD_RADA_A_RESULT", "standing": 4 },
+			{ "text": "CARD_RADA_B", "result": "CARD_RADA_B_RESULT", "contentment": 8, "days": 60 }
+		]
+	}
+}

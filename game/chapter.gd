@@ -20,6 +20,7 @@ const SAVE_SCHEMA := {
 	"settlement": { "type": DataReader.RECORD, "schema": Settlement.SAVE_SCHEMA },
 }
 
+var place_id: String
 var settlement: Settlement
 var story: Story
 var valka: Valka
@@ -30,18 +31,18 @@ var plays_on := false
 var arrived := 0
 var left := {}
 
-var _place_id: String
 var _random := RandomNumberGenerator.new()
 
 
 ## The same `luck` always brings the same chances.
-func _init(data: GameData, place_id: String, luck := 1) -> void:
+func _init(data: GameData, new_place_id: String, luck := 1) -> void:
 	_random.seed = luck
-	_place_id = place_id
+	place_id = new_place_id
 	place = data.start_places[place_id]
 	settlement = Settlement.new(Calendar.new(place.start_year, data.time.days_per_season),
 			data.maps[place_id], data.buildings, data.economy)
 	settlement.families = place.families
+	settlement.permits.assign(place.permits)
 	settlement.free_until_year = place.start_year + place.free_years
 	for resource: String in place.stock:
 		settlement.stores.add(resource, place.stock[resource])
@@ -78,7 +79,7 @@ func is_over() -> bool:
 
 
 func to_save() -> Dictionary:
-	return { "place": _place_id, "plays_on": plays_on, "arrived": arrived, "left": left.duplicate(),
+	return { "place": place_id, "plays_on": plays_on, "arrived": arrived, "left": left.duplicate(),
 			"random": str(_random.state), "story": story.to_save(), "valka": valka.to_save(),
 			"settlement": settlement.to_save() }
 
@@ -95,6 +96,9 @@ static func from_save(data: GameData, save: Dictionary) -> RefCounted:
 	chapter.arrived = save.arrived
 	chapter.left = save.left
 	chapter.settlement.restore(save.settlement)
+	for permit: String in chapter.place.permits:
+		if not permit in chapter.settlement.permits:
+			chapter.settlement.permits.append(permit)
 	if not save.story.is_empty():
 		chapter._random.state = int(save.random)
 		chapter.story.restore(save.story)

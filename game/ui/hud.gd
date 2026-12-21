@@ -11,10 +11,12 @@ signal valka_chosen
 const BuildingPicture := preload("res://game/ui/building_picture.gd")
 const Contentment := preload("res://core/contentment.gd")
 const Dialog := preload("res://game/ui/dialog.gd")
+const GameData := preload("res://game/game_data.gd")
 const Icons := preload("res://game/ui/icons.gd")
 const Palette := preload("res://game/world/palette.gd")
 const Settlement := preload("res://core/settlement.gd")
 const Chapter := preload("res://game/chapter.gd")
+const RegionScreen := preload("res://game/ui/region_screen.gd")
 const UiTheme := preload("res://game/ui/ui_theme.gd")
 
 const DEMOLISH := "demolish" ## Tool besides the building types
@@ -26,6 +28,7 @@ const TOP := 74 ## Where the side panels begin
 const OUTLOOK_ICONS := { "homeless": "home", "cold": "wood", "hunger": "grain" }
 
 var dialog := Dialog.new()
+var region := RegionScreen.new()
 
 var _resources: Dictionary
 var _buildings: Dictionary
@@ -41,6 +44,12 @@ var _newcomers := Label.new()
 var _freedom := Label.new()
 var _freedom_info := Label.new()
 var _end_freedom: Button
+var _protection := Label.new()
+var _standing := Label.new()
+var _guest := Label.new()
+var _guests: Dictionary
+var _tool_costs := {} ## Labels by building and resource
+var _families_per_defender := 1
 var _valka_part := VBoxContainer.new() ## Only with a chumak yard
 var _valka := Label.new()
 var _send_valka: Button
@@ -53,9 +62,11 @@ var _hint := Label.new()
 var _hint_panel := PanelContainer.new()
 
 
-func setup(resources: Dictionary, buildings: Dictionary) -> void:
-	_resources = resources
-	_buildings = buildings
+func setup(data: GameData) -> void:
+	_resources = data.resources
+	_buildings = data.buildings
+	_guests = data.guests
+	_families_per_defender = data.economy.families_per_defender
 	var root := Control.new()
 	root.theme = UiTheme.create()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -68,6 +79,8 @@ func setup(resources: Dictionary, buildings: Dictionary) -> void:
 	_build_state(_panels)
 	_build_messages(_panels)
 	_build_tools(_panels)
+	root.add_child(region)
+	region.setup(data)
 	root.add_child(dialog)
 
 
@@ -86,6 +99,7 @@ func show_panels(are_visible: bool) -> void:
 func refresh(chapter: Chapter) -> void:
 	var settlement := chapter.settlement
 	_refresh_valka(chapter)
+	_refresh_protection(chapter)
 	for id: String in _goods:
 		var amount := settlement.stores.amount(id)
 		var needs_room := not settlement.stores.needs_no_room(id)
@@ -95,7 +109,11 @@ func refresh(chapter: Chapter) -> void:
 	_families.text = tr("HUD_NUMBER").format({ "amount": settlement.families })
 	_families.get_parent().tooltip_text = tr("HUD_FAMILIES").format({ "count": settlement.families })
 	for id: String in _tool_contents:
-		_tool_contents[id].modulate.a = 1.0 if settlement.stores.can_pay(_buildings[id].cost) else 0.45
+		var cost := settlement.cost_of(id)
+		_tool_buttons[id].get_parent().visible = settlement.is_permitted(id)
+		_tool_contents[id].modulate.a = 1.0 if settlement.stores.can_pay(cost) else 0.45
+		for resource: String in cost:
+			_tool_costs[id][resource].text = tr("HUD_NUMBER").format({ "amount": cost[resource] })
 	_date.text = date_text(settlement)
 	_refresh_outlook(settlement)
 	_refresh_contentment(settlement)
@@ -106,6 +124,18 @@ func refresh(chapter: Chapter) -> void:
 		_freedom.text = tr("FREEDOM_UNTIL").format({ "year": settlement.free_until_year })
 	else:
 		_freedom.text = tr("FREEDOM_DUES").format({ "amount": settlement.yearly_dues() })
+
+
+func _refresh_protection(chapter: Chapter) -> void:
+	var story := chapter.story
+	_protection.text = tr("OUTLOOK_PROTECTION").format({ "count": story.protection() })
+	_protection.get_parent().tooltip_text = tr("PROTECTION_ABOUT").format({ "count": _families_per_defender })
+	_standing.get_parent().visible = story.standing > 0
+	_standing.text = tr("OUTLOOK_HELP" if story.has_help() else "OUTLOOK_STANDING").format({ "count": story.standing })
+	_guest.get_parent().visible = not story.guest.is_empty()
+	if not story.guest.is_empty():
+		var guest: Dictionary = _guests[story.guest]
+		_guest.text = tr("OUTLOOK_GUEST").format({ "name": tr(guest.name), "info": tr(guest.info) })
 
 
 func _refresh_valka(chapter: Chapter) -> void:
@@ -163,7 +193,7 @@ func tool_info(id: String) -> String:
 		return tr("DEMOLISH_HINT")
 	var building: Dictionary = _buildings[id]
 	return tr("HUD_TOOL").format({ "name": tr(building.name), "info": tr(building.info) }).format({ "storage": building.storage,
-			"harvest": building.harvest.values().max(), "produces": building.produces.values().max() })
+			"harvest": building.harvest.values().max(), "produces": building.produces.values().max(), "defence": building.defence })
 
 
 ## Number keys for the first ten buildings.
@@ -315,6 +345,11 @@ func _build_state(root: Control) -> void:
 	column.add_child(_wrapping(_freedom_info, ""))
 	_end_freedom = _button(tr("FREEDOM_END"), func() -> void: end_freedom_chosen.emit())
 	column.add_child(_end_freedom)
+	column.add_child(HSeparator.new())
+	for row: Array in [["protection", _protection], ["standing", _standing], ["guest", _guest]]:
+		_wrapping(row[1], "")
+		row[1].size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		column.add_child(_with_icon(row[0], row[1]))
 	column.add_child(_valka_part)
 	_valka_part.add_child(HSeparator.new())
 	_valka_part.add_child(_wrapping(_valka, ""))
@@ -387,11 +422,13 @@ func _build_tool(id: String, key_text: String) -> Control:
 		var building: Dictionary = _buildings[id]
 		column.add_child(BuildingPicture.new(id, Vector2i(building.width, building.height)))
 		_tool_contents[id] = column
+		_tool_costs[id] = {}
 		for resource: String in building.cost:
 			var amount := Label.new()
 			amount.text = tr("HUD_NUMBER").format({ "amount": building.cost[resource] })
 			costs.add_child(_icon(resource))
 			costs.add_child(amount)
+			_tool_costs[id][resource] = amount
 	column.add_child(costs)
 	var key := Label.new()
 	key.text = key_text

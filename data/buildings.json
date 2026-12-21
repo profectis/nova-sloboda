@@ -45,5 +45,48 @@
 		"cost": { "wood": 20 },
 		"workers": 1,
 		"limit": 1
+	},
+	"korchma": {
+		"name": "BUILDING_KORCHMA_NAME",
+		"info": "BUILDING_KORCHMA_INFO",
+		"width": 3, "height": 2,
+		"cost": { "wood": 24, "silver": 4 },
+		"limit": 1
+	},
+	"palisade": {
+		"name": "BUILDING_PALISADE_NAME",
+		"info": "BUILDING_PALISADE_INFO",
+		"width": 1, "height": 1,
+		"cost": { "wood": 3 },
+		"defence": 1,
+		"limit": 12
+	},
+	"watchtower": {
+		"name": "BUILDING_WATCHTOWER_NAME",
+		"info": "BUILDING_WATCHTOWER_INFO",
+		"width": 2, "height": 2,
+		"cost": { "wood": 16, "silver": 5 },
+		"defence": 4,
+		"limit": 2
+	},
+	"zymivnyk": {
+		"name": "BUILDING_ZYMIVNYK_NAME",
+		"info": "BUILDING_ZYMIVNYK_INFO",
+		"width": 3, "height": 2,
+		"cost": { "wood": 26 },
+		"housing": 1,
+		"workers": 1,
+		"produces": { "grain": 10 },
+		"limit": 3,
+		"permit": "livestock"
+	},
+	"sich": {
+		"name": "BUILDING_SICH_NAME",
+		"info": "BUILDING_SICH_INFO",
+		"width": 4, "height": 3,
+		"cost": { "wood": 60, "silver": 30 },
+		"defence": 8,
+		"limit": 1,
+		"permit": "sich"
 	}
 }

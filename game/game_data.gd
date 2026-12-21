@@ -17,6 +17,7 @@ const TRADE_FILE := "balance/trade.json"
 const STORY_FILE := "balance/story.json"
 const GUESTS_FILE := "guests.json"
 const CARDS_FOLDER := "events"
+const REGION_FILE := "region.json"
 const MUSIC_FILE := "music.json"
 
 const TIME_SCHEMA := {
@@ -136,6 +137,22 @@ const CARD_SCHEMA := {
 	"weight": { "type": DataReader.NUMBER, "above": 0, "default": 1.0 },
 	"choices": { "type": DataReader.RECORDS, "schema": CHOICE_SCHEMA },
 }
+## The picture of the lands around the start places, in the format of a map with labels.
+const REGION_SCHEMA := {
+	"legend": { "type": DataReader.TEXT_BY_ID },
+	"rows": { "type": DataReader.TEXTS },
+	"labels": { "type": DataReader.RECORDS, "schema": {
+		"text": { "type": DataReader.TEXT },
+		"kind": { "type": DataReader.TEXT },
+		"x": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+		"y": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	} },
+	"start_places": { "type": DataReader.RECORDS, "schema": {
+		"id": { "type": DataReader.TEXT },
+		"x": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+		"y": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	} },
+}
 const RESOURCE_SCHEMA := {
 	"name": { "type": DataReader.TEXT },
 	"needs_storage": { "type": DataReader.FLAG, "default": true },
@@ -165,6 +182,9 @@ const TERRAIN_SCHEMA := {
 const START_PLACE_SCHEMA := {
 	"name": { "type": DataReader.TEXT },
 	"intro": { "type": DataReader.TEXT },
+	"ending": { "type": DataReader.TEXT, "default": "" }, ## The chapter really ends with this text, without playing on
+	"difficulty": { "type": DataReader.TEXT },
+	"permits": { "type": DataReader.TEXTS, "default": [] }, ## Buildings that only exist here
 	"start_year": { "type": DataReader.WHOLE_NUMBER, "min": 1648 },
 	"years": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
 	"free_years": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
@@ -186,6 +206,7 @@ var buildings := {}
 var start_places := {}
 var terrain := {}
 var maps := {} ## TileGrid by start place
+var region := {}
 var trade := {}
 var story := {} ## Rules for cards and guests
 var guests := {}
@@ -204,6 +225,10 @@ func load_all(folder := "res://data") -> void:
 	buildings = reader.read_table(folder.path_join(BUILDINGS_FILE), BUILDING_SCHEMA)
 	start_places = reader.read_table(folder.path_join(START_PLACES_FILE), START_PLACE_SCHEMA)
 	terrain = reader.read_table(folder.path_join(TERRAIN_FILE), TERRAIN_SCHEMA)
+	region = reader.read_record(folder.path_join(REGION_FILE), REGION_SCHEMA)
+	for place: Dictionary in region.get("start_places", []):
+		if not start_places.has(place.get("id", "")):
+			reader.add_error(folder.path_join(REGION_FILE), "start_places", "has an unknown place: %s" % place.get("id", ""))
 	trade = reader.read_record(folder.path_join(TRADE_FILE), TRADE_SCHEMA)
 	for field: String in ["cart_load", "cart_brings", "escort_cost"]:
 		_check_resource_ids(reader, { "trade": trade }, field, folder.path_join(TRADE_FILE))

@@ -26,6 +26,11 @@ func draw(canvas: CanvasItem, type: String, corner: Vector2i) -> void:
 		"granary": _draw_granary()
 		"church": _draw_church()
 		"chumak_yard": _draw_chumak_yard()
+		"korchma": _draw_korchma()
+		"palisade": _draw_palisade()
+		"watchtower": _draw_watchtower()
+		"zymivnyk": _draw_zymivnyk()
+		"sich": _draw_sich()
 
 
 func _box(x: int, y: int, width: int, height: int, color: Color) -> void:
@@ -233,6 +238,127 @@ func _draw_cart(x: int, y: int) -> void:
 		_box(wheel, y + 6, 5, 5, Palette.BLACK_EARTH)
 		_box(wheel + 1, y + 7, 3, 3, _wood(0.45))
 		_box(wheel + 2, y + 8, 1, 1, Palette.STRAW)
+
+
+## A long inn with a lantern, a bench and barrels, 3 by 2 tiles.
+func _draw_korchma() -> void:
+	var shade := Palette.mix(Palette.LIME_WHITE, Palette.STRAW, 0.22)
+	_box(5, 28, 42, 3, SHADOW)
+	_box(33, 0, 4, 7, Palette.BLACK_EARTH)
+	_box(34, 1, 2, 5, Palette.LIME_WHITE)
+	_box(3, 14, 42, 16, Palette.BLACK_EARTH)
+	_box(4, 15, 40, 11, Palette.LIME_WHITE)
+	_box(4, 15, 40, 2, shade)
+	_box(4, 26, 40, 3, Palette.DNIPRO_BLUE)
+	_box(19, 17, 9, 12, Palette.BLACK_EARTH)
+	_box(20, 18, 7, 11, _wood(0.3))
+	_box(23, 18, 1, 11, Palette.BLACK_EARTH)
+	for x: int in [7, 33]:
+		_box(x, 18, 8, 6, Palette.KALYNA_RED)
+		_box(x + 1, 18, 6, 6, Palette.BLACK_EARTH)
+		_box(x + 2, 19, 4, 4, WINDOW_LIGHT if is_lit else Palette.mix(Palette.DNIPRO_BLUE, Palette.SNOW_BLUE, 0.35))
+		_box(x + 4, 19, 1, 4, Palette.BLACK_EARTH)
+	_draw_thatch(1, 4, 46, 9)
+	_box(29, 15, 1, 3, Palette.BLACK_EARTH) # The sign: a jug
+	_box(28, 18, 4, 4, Palette.STRAW)
+	_box(29, 17, 2, 1, Palette.BLACK_EARTH)
+	for x: int in [36, 41]: # Barrels
+		_box(x, 25, 5, 6, Palette.BLACK_EARTH)
+		_box(x + 1, 26, 3, 4, _wood(0.4))
+		_box(x + 1, 28, 3, 1, Palette.BLACK_EARTH)
+
+
+## Four pointed stakes. Neighbouring pieces join into a wall.
+func _draw_palisade() -> void:
+	_box(0, 14, 16, 2, SHADOW)
+	for i in 4:
+		var x := i * 4
+		var top := _pick(i, 2)
+		_box(x, 2 + top, 4, 13 - top, Palette.BLACK_EARTH)
+		_box(x + 1, top + 1, 2, 2, Palette.BLACK_EARTH)
+		_box(x + 1, 3 + top, 2, 11 - top, _wood(0.42))
+		_box(x + 1, 3 + top, 1, 11 - top, _wood(0.55))
+		if _is_winter():
+			_box(x + 1, top + 1, 2, 2, Palette.LIME_WHITE)
+	_box(0, 9, 16, 1, _wood(0.15))
+
+
+## Four legs, a platform with a roof and a basket for the signal fire.
+func _draw_watchtower() -> void:
+	_box(6, 29, 22, 3, SHADOW)
+	for x: int in [7, 22]:
+		_box(x, 13, 3, 18, Palette.BLACK_EARTH)
+		_box(x + 1, 13, 1, 17, _wood(0.4))
+	for i in 11: # Crossed beams
+		_box(10 + i, 17 + i, 2, 1, _wood(0.3))
+		_box(20 - i, 17 + i, 2, 1, _wood(0.3))
+	_box(4, 9, 24, 7, Palette.BLACK_EARTH)
+	for x in range(5, 27, 3):
+		_box(x, 10, 2, 5, _wood(0.42))
+	for x: int in [6, 24]:
+		_box(x, 4, 2, 6, Palette.BLACK_EARTH)
+	for row in 5:
+		_box(13 - row * 2, row, 6 + row * 4, 1, Palette.LIME_WHITE if _is_winter() else Palette.STRAW)
+	_box(5, 5, 22, 1, Palette.BLACK_EARTH)
+	_box(15, 6, 3, 3, WINDOW_LIGHT if is_lit else Palette.BLACK_EARTH)
+	if is_lit:
+		_box(16, 6, 1, 2, Palette.KALYNA_RED)
+
+
+## A low farmhouse, a hay stack and a horse behind the fence, 3 by 2 tiles.
+func _draw_zymivnyk() -> void:
+	_box(3, 28, 44, 3, SHADOW)
+	_box(3, 16, 22, 14, Palette.BLACK_EARTH)
+	_box(4, 17, 20, 9, Palette.LIME_WHITE)
+	_box(4, 26, 20, 3, _wood(0.3))
+	_box(14, 19, 6, 10, Palette.BLACK_EARTH)
+	_box(15, 20, 4, 9, _wood(0.3))
+	_box(6, 19, 6, 5, Palette.BLACK_EARTH)
+	_box(7, 20, 4, 3, WINDOW_LIGHT if is_lit else Palette.mix(Palette.DNIPRO_BLUE, Palette.SNOW_BLUE, 0.35))
+	_draw_thatch(1, 7, 26, 8)
+	for row in 8: # Hay
+		var half := 2 + row / 2 + (1 if row > 2 else 0)
+		_box(41 - half, 8 + row, half * 2, 1, Palette.LIME_WHITE if _is_winter() and row < 3 else Palette.mix(Palette.STRAW, Palette.STEPPE_GRASS, 0.4))
+	var horse := Palette.mix(Palette.KALYNA_RED, Palette.BLACK_EARTH, 0.6)
+	_box(31, 18, 9, 4, horse)
+	_box(39, 14, 3, 5, horse)
+	_box(41, 15, 3, 2, horse)
+	_box(38, 13, 2, 5, Palette.BLACK_EARTH)
+	_box(30, 18, 1, 5, Palette.BLACK_EARTH)
+	for x: int in [31, 33, 37, 39]:
+		_box(x, 22, 1, 5, Palette.BLACK_EARTH)
+	_draw_fence(28, 23, 20, false)
+
+
+## The camp of the Cossacks: a gate tower with a flag between palisades, long huts behind, 4 by 3 tiles.
+func _draw_sich() -> void:
+	_box(3, 45, 60, 3, SHADOW)
+	_box(1, 12, 62, 32, Palette.mix(Palette.SNOW_BLUE, _wood(0.38), 0.3) if _is_winter() else Palette.mix(_wood(0.38), Palette.STEPPE_GRASS, 0.3))
+	for x: int in [4, 38]: # Two huts
+		_box(x + 1, 17, 20, 12, Palette.BLACK_EARTH)
+		for row in range(18, 28, 3):
+			_box(x + 2, row, 18, 2, _wood(0.36))
+		_box(x + 8, 20, 6, 9, Palette.BLACK_EARTH)
+		_draw_thatch(x - 1, 9, 24, 7)
+	for x in range(0, 64, 4):
+		if x < 24 or x >= 40:
+			_box(x, 30 + _pick(x, 2), 4, 16, Palette.BLACK_EARTH)
+			_box(x + 1, 29 + _pick(x, 2), 2, 16, _wood(0.42))
+			_box(x + 1, 29 + _pick(x, 2), 1, 16, _wood(0.55))
+	_box(0, 38, 64, 1, _wood(0.15))
+	_box(23, 14, 18, 33, Palette.BLACK_EARTH)
+	for row in range(15, 45, 3):
+		_box(24, row, 16, 2, _wood(0.4))
+	_box(27, 30, 10, 17, Palette.BLACK_EARTH)
+	_box(28, 31, 8, 16, _wood(0.22))
+	_box(31, 31, 1, 16, Palette.BLACK_EARTH)
+	_box(29, 19, 6, 5, Palette.BLACK_EARTH)
+	_box(30, 20, 4, 3, WINDOW_LIGHT if is_lit else Palette.DNIPRO_BLUE)
+	for row in 6:
+		_box(30 - row * 2, 8 + row, 4 + row * 4, 1, Palette.LIME_WHITE if _is_winter() else Palette.STRAW)
+	_box(31, 0, 1, 9, Palette.BLACK_EARTH)
+	_box(32, 0, 10, 5, Palette.KALYNA_RED)
+	_box(35, 1, 3, 3, Palette.LIME_WHITE)
 
 
 ## Wooden church with three domes, 3 by 3 tiles.

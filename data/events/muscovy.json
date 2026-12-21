@@ -1,0 +1,188 @@
+{
+	"poltava_1658": {
+		"title": "CARD_POLTAVA_1658_TITLE", "text": "CARD_POLTAVA_1658_TEXT",
+		"places": ["dykanka"], "certain": true, "from_year": 1658, "to_year": 1658, "seasons": ["summer"],
+		"choices": [
+			{ "text": "CARD_POLTAVA_1658_A", "result": "CARD_POLTAVA_1658_A_RESULT", "families": 1, "contentment": 4, "days": 30 },
+			{ "text": "CARD_POLTAVA_1658_B", "result": "CARD_POLTAVA_1658_B_RESULT", "cost": { "grain": 6 }, "contentment": 3, "days": 20 },
+			{ "text": "CARD_POLTAVA_1658_C", "contentment": -2, "days": 20 }
+		]
+	},
+	"konotop": {
+		"title": "CARD_KONOTOP_TITLE", "text": "CARD_KONOTOP_TEXT",
+		"places": ["dykanka"], "certain": true, "from_year": 1659, "to_year": 1659, "seasons": ["summer", "autumn"],
+		"choices": [
+			{ "text": "CARD_KONOTOP_A", "result": "CARD_KONOTOP_A_RESULT", "cost": { "grain": 6 }, "contentment": 6, "days": 30 },
+			{ "text": "CARD_KONOTOP_B", "contentment": 2, "days": 20 }
+		]
+	},
+	"garrison_1665": {
+		"title": "CARD_GARRISON_1665_TITLE", "text": "CARD_GARRISON_1665_TEXT",
+		"places": ["dykanka"], "certain": true, "from_year": 1665, "to_year": 1666, "seasons": ["autumn", "winter"],
+		"choices": [
+			{ "text": "CARD_GARRISON_1665_A", "result": "CARD_GARRISON_1665_A_RESULT", "cost": { "grain": 30 }, "contentment": -3, "days": 40 },
+			{ "text": "CARD_GARRISON_1665_B", "result": "CARD_GARRISON_1665_B_RESULT", "loses_percent": 12, "contentment": -5, "days": 40 }
+		]
+	},
+	"census_1666": {
+		"title": "CARD_CENSUS_1666_TITLE", "text": "CARD_CENSUS_1666_TEXT",
+		"places": ["dykanka"], "certain": true, "from_year": 1666, "to_year": 1667, "seasons": ["spring", "summer", "autumn"],
+		"choices": [
+			{ "text": "CARD_CENSUS_1666_A", "result": "CARD_CENSUS_1666_A_RESULT", "cost": { "silver": 14 } },
+			{ "text": "CARD_CENSUS_1666_B", "result": "CARD_CENSUS_1666_B_RESULT", "cost": { "grain": 45 } },
+			{ "text": "CARD_CENSUS_1666_C", "result": "CARD_CENSUS_1666_C_RESULT", "standing": 2, "contentment": 3, "days": 30, "next": "census_return", "next_days": 40 }
+		]
+	},
+	"census_return": {
+		"title": "CARD_CENSUS_RETURN_TITLE", "text": "CARD_CENSUS_RETURN_TEXT",
+		"is_sequel": true,
+		"choices": [
+			{ "text": "CARD_CENSUS_RETURN_A", "result": "CARD_CENSUS_RETURN_A_RESULT", "defeat": "CARD_CENSUS_RETURN_A_DEFEAT", "threat": 8, "loses_percent": 25, "standing": 3 },
+			{ "text": "CARD_CENSUS_RETURN_B", "result": "CARD_CENSUS_RETURN_B_RESULT", "loses_percent": 15, "contentment": -4, "days": 30 }
+		]
+	},
+	"andrusovo": {
+		"title": "CARD_ANDRUSOVO_TITLE", "text": "CARD_ANDRUSOVO_TEXT",
+		"places": ["dykanka"], "certain": true, "from_year": 1667, "to_year": 1667, "seasons": ["spring", "summer"],
+		"choices": [
+			{ "text": "CARD_ANDRUSOVO_A", "result": "CARD_ANDRUSOVO_A_RESULT", "cost": { "silver": 2 }, "standing": 2, "contentment": 3, "days": 30 },
+			{ "text": "CARD_ANDRUSOVO_B", "contentment": -3, "days": 30 }
+		]
+	},
+	"rising_1668": {
+		"title": "CARD_RISING_1668_TITLE", "text": "CARD_RISING_1668_TEXT",
+		"places": ["dykanka"], "certain": true, "from_year": 1667, "to_year": 1667, "seasons": ["winter"],
+		"choices": [
+			{ "text": "CARD_RISING_1668_A", "result": "CARD_RISING_1668_A_RESULT", "cost": { "grain": 20 }, "standing": 4, "contentment": 6, "days": 40 },
+			{ "text": "CARD_RISING_1668_B", "result": "CARD_RISING_1668_B_RESULT", "contentment": 4, "days": 30 }
+		]
+	},
+	"letter_1721": {
+		"title": "CARD_LETTER_1721_TITLE", "text": "CARD_LETTER_1721_TEXT",
+		"places": ["poltava"], "certain": true, "from_year": 1721, "to_year": 1722, "seasons": ["winter"],
+		"choices": [
+			{ "text": "CARD_LETTER_1721_A", "result": "CARD_LETTER_1721_A_RESULT", "contentment": 3, "days": 30 },
+			{ "text": "CARD_LETTER_1721_B", "result": "CARD_LETTER_1721_B_RESULT", "standing": 1 }
+		]
+	},
+	"canal_1722": {
+		"title": "CARD_CANAL_1722_TITLE", "text": "CARD_CANAL_1722_TEXT",
+		"places": ["poltava"], "certain": true, "from_year": 1722, "to_year": 1723, "seasons": ["spring"], "min_families": 5,
+		"choices": [
+			{ "text": "CARD_CANAL_1722_A", "result": "CARD_CANAL_1722_A_RESULT", "families": -2, "contentment": -4, "days": 60, "next": "canal_return", "next_days": 240 },
+			{ "text": "CARD_CANAL_1722_B", "result": "CARD_CANAL_1722_B_RESULT", "cost": { "silver": 20 } },
+			{ "text": "CARD_CANAL_1722_C", "result": "CARD_CANAL_1722_C_RESULT", "standing": 3, "contentment": -2, "days": 30, "next": "canal_search", "next_days": 30 }
+		]
+	},
+	"canal_return": {
+		"title": "CARD_CANAL_RETURN_TITLE", "text": "CARD_CANAL_RETURN_TEXT",
+		"is_sequel": true,
+		"choices": [
+			{ "text": "CARD_CANAL_RETURN_A", "result": "CARD_CANAL_RETURN_A_RESULT", "families": 1, "contentment": 5, "days": 40 },
+			{ "text": "CARD_CANAL_RETURN_B", "result": "CARD_CANAL_RETURN_B_RESULT", "cost": { "wood": 4 }, "contentment": 3, "days": 40 },
+			{ "text": "CARD_CANAL_RETURN_C", "result": "CARD_CANAL_RETURN_C_RESULT", "contentment": 2, "days": 30 }
+		]
+	},
+	"canal_search": {
+		"title": "CARD_CANAL_SEARCH_TITLE", "text": "CARD_CANAL_SEARCH_TEXT",
+		"is_sequel": true,
+		"choices": [
+			{ "text": "CARD_CANAL_SEARCH_A", "result": "CARD_CANAL_SEARCH_A_RESULT", "defeat": "CARD_CANAL_SEARCH_A_DEFEAT", "threat": 9, "loses_percent": 25, "standing": 3 },
+			{ "text": "CARD_CANAL_SEARCH_B", "result": "CARD_CANAL_SEARCH_B_RESULT", "loses_percent": 15, "contentment": -3, "days": 30 }
+		]
+	},
+	"collegium_1723": {
+		"title": "CARD_COLLEGIUM_1723_TITLE", "text": "CARD_COLLEGIUM_1723_TEXT",
+		"places": ["poltava"], "certain": true, "from_year": 1723, "to_year": 1724, "seasons": ["summer", "autumn"],
+		"choices": [
+			{ "text": "CARD_COLLEGIUM_1723_A", "cost": { "silver": 16 } },
+			{ "text": "CARD_COLLEGIUM_1723_B", "cost": { "grain": 50 } },
+			{ "text": "CARD_COLLEGIUM_1723_C", "result": "CARD_COLLEGIUM_1723_C_RESULT", "standing": 3, "contentment": 4, "days": 40, "next": "polubotok", "next_days": 60 }
+		]
+	},
+	"polubotok": {
+		"title": "CARD_POLUBOTOK_TITLE", "text": "CARD_POLUBOTOK_TEXT",
+		"is_sequel": true,
+		"choices": [
+			{ "text": "CARD_POLUBOTOK_A", "result": "CARD_POLUBOTOK_A_RESULT", "cost": { "silver": 10 } },
+			{ "text": "CARD_POLUBOTOK_B", "result": "CARD_POLUBOTOK_B_RESULT", "loses_percent": 15, "standing": 2 }
+		]
+	},
+	"dragoons": {
+		"title": "CARD_DRAGOONS_TITLE", "text": "CARD_DRAGOONS_TEXT",
+		"places": ["poltava"], "certain": true, "from_year": 1725, "to_year": 1726, "seasons": ["autumn", "winter"],
+		"choices": [
+			{ "text": "CARD_DRAGOONS_A", "result": "CARD_DRAGOONS_A_RESULT", "cost": { "grain": 40 }, "contentment": -3, "days": 40 },
+			{ "text": "CARD_DRAGOONS_B", "result": "CARD_DRAGOONS_B_RESULT", "cost": { "silver": 12 } },
+			{ "text": "CARD_DRAGOONS_C", "result": "CARD_DRAGOONS_C_RESULT", "loses_percent": 15, "contentment": -5, "days": 40 }
+		]
+	},
+	"apostol": {
+		"title": "CARD_APOSTOL_TITLE", "text": "CARD_APOSTOL_TEXT",
+		"places": ["poltava"], "certain": true, "from_year": 1727, "to_year": 1728, "seasons": ["autumn", "winter"],
+		"choices": [
+			{ "text": "CARD_APOSTOL_A", "result": "CARD_APOSTOL_A_RESULT", "cost": { "grain": 15 }, "contentment": 9, "days": 50 },
+			{ "text": "CARD_APOSTOL_B", "contentment": 4, "days": 30 }
+		]
+	},
+	"no_hetman": {
+		"title": "CARD_NO_HETMAN_TITLE", "text": "CARD_NO_HETMAN_TEXT",
+		"places": ["khortytsia"], "certain": true, "from_year": 1765, "to_year": 1766,
+		"choices": [
+			{ "text": "CARD_NO_HETMAN_A", "standing": 2 },
+			{ "text": "CARD_NO_HETMAN_B", "result": "CARD_NO_HETMAN_B_RESULT", "contentment": 3, "days": 30 }
+		]
+	},
+	"surveyors": {
+		"title": "CARD_SURVEYORS_TITLE", "text": "CARD_SURVEYORS_TEXT",
+		"places": ["khortytsia"], "certain": true, "from_year": 1767, "to_year": 1768, "seasons": ["spring", "summer"],
+		"choices": [
+			{ "text": "CARD_SURVEYORS_A", "result": "CARD_SURVEYORS_A_RESULT", "cost": { "silver": 12 }, "standing": 2 },
+			{ "text": "CARD_SURVEYORS_B", "result": "CARD_SURVEYORS_B_RESULT", "defeat": "CARD_SURVEYORS_B_DEFEAT", "threat": 9, "loses_percent": 15, "standing": 3, "contentment": 5, "days": 30 },
+			{ "text": "CARD_SURVEYORS_C", "contentment": -5, "days": 40 }
+		]
+	},
+	"war_1769": {
+		"title": "CARD_WAR_1769_TITLE", "text": "CARD_WAR_1769_TEXT",
+		"places": ["khortytsia"], "certain": true, "from_year": 1769, "to_year": 1769, "min_families": 5,
+		"choices": [
+			{ "text": "CARD_WAR_1769_A", "result": "CARD_WAR_1769_A_RESULT", "families": -2, "standing": 3, "next": "war_return", "next_days": 420 },
+			{ "text": "CARD_WAR_1769_B", "result": "CARD_WAR_1769_B_RESULT", "cost": { "grain": 40, "salt": 4 } },
+			{ "text": "CARD_WAR_1769_C", "standing": -3, "contentment": -3, "days": 30 }
+		]
+	},
+	"war_return": {
+		"title": "CARD_WAR_RETURN_TITLE", "text": "CARD_WAR_RETURN_TEXT",
+		"is_sequel": true,
+		"choices": [
+			{ "text": "CARD_WAR_RETURN_A", "families": 1, "contentment": 5, "days": 40 },
+			{ "text": "CARD_WAR_RETURN_B", "result": "CARD_WAR_RETURN_B_RESULT", "standing": 2 }
+		]
+	},
+	"fortress_1770": {
+		"title": "CARD_FORTRESS_1770_TITLE", "text": "CARD_FORTRESS_1770_TEXT",
+		"places": ["khortytsia"], "certain": true, "from_year": 1770, "to_year": 1771,
+		"choices": [
+			{ "text": "CARD_FORTRESS_1770_A", "result": "CARD_FORTRESS_1770_A_RESULT", "cost": { "wood": 40 } },
+			{ "text": "CARD_FORTRESS_1770_B", "result": "CARD_FORTRESS_1770_B_RESULT", "cost": { "silver": 12 } },
+			{ "text": "CARD_FORTRESS_1770_C", "result": "CARD_FORTRESS_1770_C_RESULT", "loses_percent": 12, "standing": 2, "contentment": -3, "days": 40 }
+		]
+	},
+	"kalnyshevsky": {
+		"title": "CARD_KALNYSHEVSKY_TITLE", "text": "CARD_KALNYSHEVSKY_TEXT",
+		"places": ["khortytsia"], "certain": true, "from_year": 1772, "to_year": 1773,
+		"choices": [
+			{ "text": "CARD_KALNYSHEVSKY_A", "result": "CARD_KALNYSHEVSKY_A_RESULT", "cost": { "silver": 15 }, "standing": 4 },
+			{ "text": "CARD_KALNYSHEVSKY_B", "result": "CARD_KALNYSHEVSKY_B_RESULT", "contentment": 2, "days": 30 }
+		]
+	},
+	"last_winter": {
+		"title": "CARD_LAST_WINTER_TITLE", "text": "CARD_LAST_WINTER_TEXT",
+		"places": ["khortytsia"], "certain": true, "from_year": 1774, "to_year": 1774, "seasons": ["winter"],
+		"choices": [
+			{ "text": "CARD_LAST_WINTER_A", "result": "CARD_LAST_WINTER_A_RESULT", "cost": { "wood": 6 }, "standing": 3 },
+			{ "text": "CARD_LAST_WINTER_B", "result": "CARD_LAST_WINTER_B_RESULT", "cost": { "grain": 15 }, "contentment": 8, "days": 60 },
+			{ "text": "CARD_LAST_WINTER_C", "contentment": 2, "days": 30 }
+		]
+	}
+}

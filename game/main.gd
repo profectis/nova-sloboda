@@ -18,7 +18,7 @@ const Story := preload("res://game/story.gd")
 const UiTheme := preload("res://game/ui/ui_theme.gd")
 const VillageLife := preload("res://game/world/village_life.gd")
 
-const PLACE := "dykanka"
+const FIRST_PLACE := "dykanka" ## Behind the title before the first game
 const TILE := 16
 const ZOOMS: Array[int] = [3, 4]
 const SCROLL_SPEED := 160.0 ## World pixels per second
@@ -70,13 +70,15 @@ func _ready() -> void:
 	add_child(_light_view)
 	hud.layer = _light_view.layer + 1
 	add_child(hud)
-	hud.setup(_data.resources, _data.buildings)
+	hud.setup(_data)
 	hud.speed_chosen.connect(set_speed)
 	hud.tool_chosen.connect(func(id: String) -> void: choose_tool("" if id == _chosen else id))
 	hud.end_freedom_chosen.connect(_ask_to_end_freedom)
 	hud.menu_chosen.connect(open_menu)
 	hud.valka_chosen.connect(_ask_for_valka)
 	hud.dialog.closed.connect(_on_dialog_closed)
+	hud.region.place_chosen.connect(_begin_new_game)
+	hud.region.closed.connect(_on_region_closed)
 	start_new_game()
 	_open_title()
 
@@ -86,8 +88,8 @@ func _notification(what: int) -> void:
 		_autosave()
 
 
-func start_new_game() -> void:
-	_start(Chapter.new(_data, PLACE))
+func start_new_game(place := FIRST_PLACE) -> void:
+	_start(Chapter.new(_data, place, randi()))
 	hud.show_message(tr("MESSAGE_START"))
 
 
@@ -208,7 +210,7 @@ func _open_title() -> void:
 	if saved:
 		_start(saved)
 		options[tr("MENU_CONTINUE").format({ "date": hud.date_text(saved.settlement) })] = load_game.bind(slot)
-	options[tr("MENU_NEW")] = _begin_new_game
+	options[tr("MENU_NEW")] = _choose_place
 	options[tr("MENU_QUIT_TITLE")] = get_tree().quit
 	_open_dialog(tr("GAME_TITLE"), tr("GAME_SUBTITLE"), options, false, UiTheme.TITLE_SIZE)
 	_is_title_open = true
@@ -221,8 +223,22 @@ func _on_dialog_closed() -> void:
 	set_speed(_speed_before_dialog)
 
 
-func _begin_new_game() -> void:
-	start_new_game()
+## The region map covers everything. The time stands still.
+func _choose_place() -> void:
+	set_speed(0)
+	hud.region.open()
+
+
+## Without a game that has begun, the way back leads to the title.
+func _on_region_closed() -> void:
+	if chapter.is_over():
+		_open_end()
+	elif chapter.settlement.calendar.elapsed_days == 0:
+		_open_title()
+
+
+func _begin_new_game(place: String) -> void:
+	start_new_game(place)
 	var text := tr(chapter.place.intro).format({ "year": chapter.place.start_year,
 			"families": chapter.place.families, "free_years": chapter.place.free_years })
 	_open_dialog(tr(chapter.place.name), text + "\n\n" + tr("HUD_HELP"), { tr("INTRO_BEGIN"): func() -> void: pass })
@@ -239,10 +255,16 @@ func _open_end() -> void:
 	])
 	for trouble: String in chapter.left:
 		lines.append(tr("END_LEFT_" + trouble.to_upper()).format({ "count": chapter.left[trouble] }))
-	_open_dialog(tr(title), "\n".join(lines), {
-		tr("END_PLAY_ON"): _play_on,
-		tr("MENU_NEW"): _begin_new_game,
-	}, false)
+	var options := { tr("END_PLAY_ON"): _play_on, tr("END_OTHER_PLACE"): _choose_place }
+	if not chapter.place.ending.is_empty():
+		options = { tr("ENDING_NEXT"): _open_ending }
+	_open_dialog(tr(title), "\n".join(lines), options, false)
+
+
+## What really happened afterwards, and what remains of it.
+func _open_ending() -> void:
+	_open_dialog(tr("ENDING_TITLE"), tr(chapter.place.ending), { tr("ENDING_NEXT"): func() -> void:
+		_open_dialog(tr("ENDING_NOW_TITLE"), tr("ENDING_NOW"), { tr("END_OTHER_PLACE"): _choose_place }, false) }, false)
 
 
 func _ask_for_valka() -> void:
@@ -293,7 +315,7 @@ func _open_card() -> void:
 		var text := tr(choice.text) + ("\n" + effects if effects else "")
 		options[text] = _answer_card.bind(i) if chapter.story.can_choose(choice) else Callable()
 	sound.play("card")
-	_open_dialog(tr(card.title), _fill(card.text), options, false)
+	_open_dialog(_fill(card.title), _fill(card.text), options, false)
 
 
 func _answer_card(index: int) -> void:
@@ -315,7 +337,7 @@ func _fill(key: String) -> String:
 
 func _ask_for_new_game() -> void:
 	_open_dialog(tr("MENU_NEW_TITLE"), tr("MENU_NEW_TEXT"),
-			{ tr("MENU_NEW"): _begin_new_game, tr("HUD_CANCEL"): func() -> void: pass })
+			{ tr("MENU_NEW"): _choose_place, tr("HUD_CANCEL"): func() -> void: pass })
 
 
 func _ask_to_end_freedom() -> void:
@@ -359,7 +381,7 @@ func _process(delta: float) -> void:
 	for day in clock.advance(delta):
 		if clock.speed > 0: # An event may have stopped the time.
 			run_day()
-	if not hud.dialog.visible:
+	if not hud.dialog.visible and not hud.region.visible:
 		var direction := Vector2(
 				int(_is_down(KEY_D, KEY_RIGHT)) - int(_is_down(KEY_A, KEY_LEFT)),
 				int(_is_down(KEY_S, KEY_DOWN)) - int(_is_down(KEY_W, KEY_UP)))
@@ -372,6 +394,10 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if hud.region.visible:
+		if event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE:
+			hud.region.cancel()
+		return
 	if hud.dialog.visible:
 		if event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE:
 			hud.dialog.cancel()
@@ -379,7 +405,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if _dragging:
 			_center -= event.relative / _zoom
-		_hover(event.position)
+		if _hover(event.position) and event.button_mask & MOUSE_BUTTON_MASK_LEFT and _is_small(_chosen):
+			build_at(_hovered)
 	elif event is InputEventMouseButton:
 		_on_mouse_button(event)
 	elif event is InputEventKey and event.pressed and not event.echo:
@@ -436,12 +463,20 @@ func _place_world() -> void:
 	_world.position = -(_center - half_view).floor() * _zoom
 
 
-func _hover(screen_position: Vector2) -> void:
+## Pieces of one tile can be built in a row without letting go of the button.
+func _is_small(id: String) -> bool:
+	return _data.buildings.has(id) and _data.buildings[id].width * _data.buildings[id].height == 1
+
+
+## Returns whether the mouse has moved to another tile.
+func _hover(screen_position: Vector2) -> bool:
 	_place_world()
 	var tile := Vector2i(((screen_position - _world.position) / _zoom / TILE).floor())
 	if tile != _hovered:
 		_hovered = tile
 		_update_preview()
+		return true
+	return false
 
 
 func _update_preview() -> void:

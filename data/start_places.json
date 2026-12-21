@@ -2,6 +2,7 @@
 	"dykanka": {
 		"name": "PLACE_DYKANKA_NAME",
 		"intro": "PLACE_DYKANKA_INTRO",
+		"difficulty": "easy",
 		"start_year": 1658, "years": 10, "free_years": 8,
 		"camp_x": 18, "camp_y": 12,
 		"families": 6,
@@ -10,6 +11,36 @@
 			{ "type": "khata", "x": 15, "y": 8 },
 			{ "type": "khata", "x": 19, "y": 7 },
 			{ "type": "khata", "x": 23, "y": 7 }
+		]
+	},
+	"poltava": {
+		"name": "PLACE_POLTAVA_NAME",
+		"intro": "PLACE_POLTAVA_INTRO",
+		"difficulty": "medium",
+		"start_year": 1720, "years": 10, "free_years": 4,
+		"camp_x": 17, "camp_y": 15,
+		"families": 7,
+		"stock": { "grain": 70, "wood": 30, "silver": 6 },
+		"buildings": [
+			{ "type": "khata", "x": 13, "y": 9 },
+			{ "type": "khata", "x": 17, "y": 10 },
+			{ "type": "khata", "x": 21, "y": 9 }
+		]
+	},
+	"khortytsia": {
+		"name": "PLACE_KHORTYTSIA_NAME",
+		"intro": "PLACE_KHORTYTSIA_INTRO",
+		"ending": "ENDING_KHORTYTSIA",
+		"difficulty": "hard",
+		"start_year": 1765, "years": 10, "free_years": 6,
+		"camp_x": 20, "camp_y": 14,
+		"families": 8,
+		"permits": ["sich"],
+		"stock": { "grain": 70, "wood": 34, "salt": 4, "silver": 8 },
+		"buildings": [
+			{ "type": "khata", "x": 17, "y": 9 },
+			{ "type": "khata", "x": 21, "y": 10 },
+			{ "type": "khata", "x": 24, "y": 13 }
 		]
 	}
 }

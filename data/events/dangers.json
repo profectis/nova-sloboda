@@ -1,0 +1,28 @@
+{
+	"robbers": {
+		"title": "CARD_ROBBERS_TITLE", "text": "CARD_ROBBERS_TEXT",
+		"seasons": ["spring", "summer", "autumn"], "min_families": 8, "game_year": 2, "pause_years": 2, "weight": 1.5,
+		"choices": [
+			{ "text": "CARD_ROBBERS_A", "result": "CARD_ROBBERS_A_RESULT", "defeat": "CARD_ROBBERS_A_DEFEAT", "threat": 5, "loses_percent": 20, "contentment": 5, "days": 30 },
+			{ "text": "CARD_ROBBERS_B", "result": "CARD_ROBBERS_B_RESULT", "cost": { "silver": 6 } },
+			{ "text": "CARD_ROBBERS_C", "result": "CARD_ROBBERS_C_RESULT", "loses_percent": 8, "contentment": -3, "days": 30 }
+		]
+	},
+	"robber_band": {
+		"title": "CARD_ROBBER_BAND_TITLE", "text": "CARD_ROBBER_BAND_TEXT",
+		"seasons": ["summer", "autumn"], "min_families": 15, "game_year": 4, "pause_years": 3, "weight": 1.5,
+		"choices": [
+			{ "text": "CARD_ROBBER_BAND_A", "result": "CARD_ROBBER_BAND_A_RESULT", "defeat": "CARD_ROBBER_BAND_A_DEFEAT", "threat": 11, "loses_percent": 25, "burns": "khata", "contentment": 8, "days": 40 },
+			{ "text": "CARD_ROBBER_BAND_B", "result": "CARD_ROBBER_BAND_B_RESULT", "cost": { "silver": 14 } },
+			{ "text": "CARD_ROBBER_BAND_C", "result": "CARD_ROBBER_BAND_C_RESULT", "loses_percent": 18, "contentment": -5, "days": 40 }
+		]
+	},
+	"steppe_fire": {
+		"title": "CARD_STEPPE_FIRE_TITLE", "text": "CARD_STEPPE_FIRE_TEXT",
+		"seasons": ["summer"], "building": "field", "game_year": 2, "pause_years": 3,
+		"choices": [
+			{ "text": "CARD_STEPPE_FIRE_A", "result": "CARD_STEPPE_FIRE_A_RESULT", "cost": { "wood": 8 }, "contentment": 3, "days": 20 },
+			{ "text": "CARD_STEPPE_FIRE_B", "result": "CARD_STEPPE_FIRE_B_RESULT", "burns": "field" }
+		]
+	}
+}

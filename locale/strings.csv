@@ -10,20 +10,92 @@ BUILDING_GRANARY_INFO,,Keeps {storage} more of every good. Without it a large ha
 BUILDING_GRANARY_NAME,,Granary,
 BUILDING_KHATA_INFO,,A home for one family. Heated with wood in winter. A free khata attracts newcomers.,
 BUILDING_KHATA_NAME,,Khata,
+BUILDING_KORCHMA_INFO,,"The village inn. From ten families on, Cossacks stop here and offer their help.",[MT] Сільська корчма. Від десяти родин тут спиняються козаки й пропонують допомогу.
+BUILDING_KORCHMA_NAME,,Korchma,[MT] Корчма
+BUILDING_PALISADE_INFO,,Protection +{defence}. Hold the mouse button to build a row.,"[MT] Захист +{defence}. Тримайте кнопку миші, щоб ставити ряд."
+BUILDING_PALISADE_NAME,,Palisade,[MT] Частокіл
+BUILDING_SICH_INFO,,"Protection +{defence}. The camp of the Cossacks, where the rada meets.","[MT] Захист +{defence}. Козацький табір, де збирається рада."
+BUILDING_SICH_NAME,,Sich,[MT] Січ
+BUILDING_WATCHTOWER_INFO,,Protection +{defence}. Its signal fire warns the whole sloboda.,[MT] Захист +{defence}. Її сигнальний вогонь попереджає всю слободу.
+BUILDING_WATCHTOWER_NAME,,Watchtower,[MT] Сторожова вежа
 BUILDING_WOODCUTTER_INFO,,Needs one family and forest nearby. Brings up to {produces} wood per season.,
 BUILDING_WOODCUTTER_NAME,,Woodcutter,
+BUILDING_ZYMIVNYK_INFO,,A winter farmstead: home and work for one family. Its animals are worth {produces} grain in every season.,"[MT] Зимове господарство: дім і праця для однієї родини. Худоба дає щосезону стільки, як {produces} зерна."
+BUILDING_ZYMIVNYK_NAME,,Zymivnyk,[MT] Зимівник
+CARD_ANDRUSOVO_A,,"Pay the ferryman, border or not","[MT] Заплатити перевізникові, хоч є кордон, хоч нема"
+CARD_ANDRUSOVO_A_RESULT,,His sister sends back plum jam.,[MT] Сестра передає сливове повидло.
+CARD_ANDRUSOVO_B,,Look at the river in silence,[MT] Мовчки дивитися на ріку
+CARD_ANDRUSOVO_TEXT,,In Andrusovo Muscovy and Poland have divided the country along the Dnipro. Nobody asked the Cossacks. Ostap's sister lives on the other bank.,[MT] В Андрусові Московія та Польща поділили країну вздовж Дніпра. Козаків ніхто не спитав. Остапова сестра живе на тому березі.
+CARD_ANDRUSOVO_TITLE,,"A border in the river, 1667","[MT] Кордон посеред ріки, 1667"
+CARD_APOSTOL_A,,Celebrate for three days,[MT] Святкувати три дні
+CARD_APOSTOL_A_RESULT,,On the fourth day somebody has to milk the cows.,[MT] На четвертий день комусь треба доїти корів.
+CARD_APOSTOL_B,,Drink to his health and go to work,[MT] Випити за його здоровʼя й до роботи
+CARD_APOSTOL_TEXT,,"The collegium has been dissolved. In Hlukhiv the Cossacks have elected Danylo Apostol as their hetman. He is old and has one eye, and he sees more than the whole collegium.","[MT] Колегію розпущено. У Глухові козаки обрали гетьманом Данила Апостола. Він старий, має одне око й бачить більше за всю колегію."
+CARD_APOSTOL_TITLE,,"A hetman again, 1727","[MT] Знову гетьман, 1727"
 CARD_BOUNDARY_A,,They shall build one fence together,[MT] Хай разом ставлять один тин
 CARD_BOUNDARY_A_RESULT,,On the third day they share their bacon.,[MT] На третій день вони ділять сало.
 CARD_BOUNDARY_B,,They shall sort it out themselves,[MT] Хай розбираються самі
 CARD_BOUNDARY_B_RESULT,,The stone moves twice more.,[MT] Камінь пересувається ще двічі.
 CARD_BOUNDARY_TEXT,,"Hryts says that the boundary stone has moved. Panas says that stones do not walk. Both have brought witnesses, and both have brought sticks.","[MT] Гриць каже, що межовий камінь пересунувся. Панас каже, що каміння не ходить. Обидва привели свідків, і обидва принесли палиці."
 CARD_BOUNDARY_TITLE,,Three steps of land,[MT] Три кроки землі
+CARD_CANAL_1722_A,,Two families follow the order,[MT] Дві родини коряться наказу
+CARD_CANAL_1722_A_RESULT,,"They take soil from the garden with them, in a small bag.","[MT] Вони беруть із собою землю з городу, у маленькій торбинці."
+CARD_CANAL_1722_B,,Pay for others to go,"[MT] Заплатити, щоб пішли інші"
+CARD_CANAL_1722_B_RESULT,,Nobody is proud of it.,[MT] Ніхто цим не пишається.
+CARD_CANAL_1722_C,,The men have gone fishing. For long.,[MT] Чоловіки пішли рибалити. Надовго.
+CARD_CANAL_1722_C_RESULT,,The boats lie deep in the reeds.,[MT] Човни лежать глибоко в очереті.
+CARD_CANAL_1722_TEXT,,"The Tsar orders thousands of Cossacks to the far north, to dig a canal through the swamps of Ladoga. The Poltava regiment has to send men, and so do we.","[MT] Цар наказує тисячам козаків іти на далеку північ, копати канал крізь ладозькі болота. Полтавський полк мусить дати людей, і ми також."
+CARD_CANAL_1722_TITLE,,"The Ladoga canal, {year}","[MT] Ладозький канал, {year}"
+CARD_CANAL_RETURN_A,,Open a khata for them,[MT] Відчинити їм хату
+CARD_CANAL_RETURN_A_RESULT,,The small bag of soil goes back into the garden.,[MT] Торбинка землі повертається на город.
+CARD_CANAL_RETURN_B,,Put up a cross by the road,[MT] Поставити хрест при дорозі
+CARD_CANAL_RETURN_B_RESULT,,There are always fresh flowers on it.,[MT] На ньому завжди свіжі квіти.
+CARD_CANAL_RETURN_C,,Listen to them until the fire is out,"[MT] Слухати їх, доки не згасне вогонь"
+CARD_CANAL_RETURN_C_RESULT,,Then they move on to their relatives.,"[MT] Потім вони їдуть далі, до родичів."
+CARD_CANAL_RETURN_TEXT,,"Two years later a cart stops at the well. One family has come home. Of those who dug at Ladoga, more than a third did not live to see the end.","[MT] За два роки біля криниці спиняється віз. Одна родина повернулася. Із тих, хто копав на Ладозі, понад третина не дожила до кінця."
+CARD_CANAL_RETURN_TITLE,,Back from Ladoga,[MT] Повернення з Ладоги
+CARD_CANAL_SEARCH_A,,"Nobody has seen anything, and all are standing here","[MT] Ніхто нічого не бачив, і всі стоять тут"
+CARD_CANAL_SEARCH_A_DEFEAT,,He takes the grain instead of the men.,[MT] Замість людей він забирає зерно.
+CARD_CANAL_SEARCH_A_RESULT,,In the evening he has no more time after all.,[MT] Увечері часу в нього вже немає.
+CARD_CANAL_SEARCH_B,,Fill his carts,[MT] Навантажити йому вози
+CARD_CANAL_SEARCH_B_RESULT,,He leaves. The men come home with real fish.,[MT] Він їде. Чоловіки вертаються зі справжньою рибою.
+CARD_CANAL_SEARCH_TEXT,,"An officer with twenty dragoons wants to know where the men are. He has time, he says.","[MT] Офіцер із двадцятьма драгунами хоче знати, де чоловіки. Час у нього є, каже він."
+CARD_CANAL_SEARCH_TITLE,,They look for the fishermen,[MT] Шукають рибалок
 CARD_CAROLS_A,,Fill their sacks,[MT] Наповнити їм торби
 CARD_CAROLS_A_RESULT,,"The goat falls over, dies, and gets up again. As it should.","[MT] Коза падає, помирає і знову встає. Як годиться."
 CARD_CAROLS_B,,Sing along,[MT] Підспівати
 CARD_CAROLS_B_RESULT,,It costs nothing and warms a little.,"[MT] Нічого не коштує, а трохи гріє."
 CARD_CAROLS_TEXT,,"Bells and laughter in the snow. The children go from khata to khata with a star on a stick, and one of them is dressed up as a goat.","[MT] Дзвіночки й сміх на снігу. Діти ходять від хати до хати зі зіркою на палиці, а один перебраний за козу."
 CARD_CAROLS_TITLE,,Carol singers,[MT] Колядники
+CARD_CENSUS_1666_A,,Pay in silver,[MT] Заплатити сріблом
+CARD_CENSUS_1666_A_RESULT,,They count it three times.,[MT] Вони перелічують його тричі.
+CARD_CENSUS_1666_B,,Pay in grain,[MT] Заплатити зерном
+CARD_CENSUS_1666_B_RESULT,,The carts creak under the load.,[MT] Вози риплять під вагою.
+CARD_CENSUS_1666_C,,Hide the oxen in the forest,[MT] Сховати волів у лісі
+CARD_CENSUS_1666_C_RESULT,,According to the list we are very poor.,[MT] За списком ми дуже бідні.
+CARD_CENSUS_1666_TEXT,,"Scribes from Muscovy go from yard to yard and write down every khata, every ox and every beehive around Poltava. Whatever is on the list has to pay.","[MT] Писарі з Московії ходять від двору до двору й записують кожну хату, кожного вола й кожен вулик довкола Полтави. Хто в списку, той платить."
+CARD_CENSUS_1666_TITLE,,"The Tsar counts our oxen, {year}","[MT] Цар рахує наших волів, {year}"
+CARD_CENSUS_RETURN_A,,"Stand in the road, all of us","[MT] Стати на дорозі, усім разом"
+CARD_CENSUS_RETURN_A_DEFEAT,,They push through and load up the carts.,[MT] Вони пробиваються й навантажують вози.
+CARD_CENSUS_RETURN_A_RESULT,,"The soldiers look at the crowd, and the scribe looks at the soldiers. They leave.","[MT] Солдати дивляться на громаду, писар дивиться на солдатів. Вони йдуть."
+CARD_CENSUS_RETURN_B,,Let them take it,[MT] Хай беруть
+CARD_CENSUS_RETURN_B_RESULT,,They also take the goose.,[MT] Гуску вони теж забирають.
+CARD_CENSUS_RETURN_TEXT,,The scribe has come back with soldiers from the garrison in Poltava. He holds up his list and points at the forest.,[MT] Писар повернувся із солдатами полтавської залоги. Він здіймає свій список і показує на ліс.
+CARD_CENSUS_RETURN_TITLE,,An ox has lowed,[MT] Віл заревів
+CARD_COLLEGIUM_1723_A,,Pay in silver,[MT] Заплатити сріблом
+CARD_COLLEGIUM_1723_B,,Pay in grain,[MT] Заплатити зерном
+CARD_COLLEGIUM_1723_C,,Sign the petition,[MT] Підписати чолобитну
+CARD_COLLEGIUM_1723_C_RESULT,,Forty-one signatures and nine crosses.,[MT] Сорок один підпис і девʼять хрестиків.
+CARD_COLLEGIUM_1723_TEXT,,Since 1722 a collegium of Muscovite officers has been sitting in Hlukhiv. It collects silver and grain that no hetman ever asked for. Pavlo Polubotok is gathering signatures against it.,"[MT] Від 1722 року в Глухові сидить колегія московських офіцерів. Вона збирає срібло й зерно, яких не вимагав жоден гетьман. Павло Полуботок збирає підписи проти неї."
+CARD_COLLEGIUM_1723_TITLE,,"The taxes of the collegium, {year}","[MT] Податки колегії, {year}"
+CARD_DRAGOONS_A,,Feed both,[MT] Годувати обох
+CARD_DRAGOONS_A_RESULT,,In spring only the horse says goodbye.,[MT] Навесні прощається тільки кінь.
+CARD_DRAGOONS_B,,Pay the quartermaster to choose another village,"[MT] Заплатити квартирмейстерові, щоб обрав інше село"
+CARD_DRAGOONS_B_RESULT,,He finds that our khaty are too low.,"[MT] Він визнає, що наші хати занизькі."
+CARD_DRAGOONS_C,,Bar the doors,[MT] Замкнути двері
+CARD_DRAGOONS_C_RESULT,,The doors do not hold for long.,[MT] Двері тримаються недовго.
+CARD_DRAGOONS_TEXT,,"Muscovite dragoons are billeted in the villages around Poltava. Each khata is to feed one man and one horse, and the horse is the more polite of the two.","[MT] Московських драгунів розквартирували по селах довкола Полтави. Кожна хата має годувати одного чоловіка й одного коня, і кінь із них чемніший."
+CARD_DRAGOONS_TITLE,,"Dragoons in winter quarters, {year}","[MT] Драгуни на зимівлі, {year}"
 CARD_EASTER_A,,Bake paska for everyone,[MT] Спекти паску для всіх
 CARD_EASTER_A_RESULT,,The baskets smell so good that the blessing seems very long.,"[MT] Кошики пахнуть так смачно, що освячення здається дуже довгим."
 CARD_EASTER_B,,Each family for itself,[MT] Кожна родина собі
@@ -46,18 +118,56 @@ CARD_FLOOD_B,,Carry the sacks uphill,[MT] Носити мішки на паго�
 CARD_FLOOD_B_RESULT,,Not everything stayed dry.,[MT] Не все лишилося сухим.
 CARD_FLOOD_TEXT,,"The snow has melted all at once. The stream is as wide as a river, and it is still rising.","[MT] Сніг розтав за один раз. Струмок широкий, як річка, і вода ще прибуває."
 CARD_FLOOD_TITLE,,High water,[MT] Повінь
+CARD_FORTRESS_1770_A,,Sell them timber they do not pay for,"[MT] Продати їм дерево, за яке не платять"
+CARD_FORTRESS_1770_A_RESULT,,They write it down. Somewhere.,[MT] Вони це записують. Десь.
+CARD_FORTRESS_1770_B,,Pay the engineer to look for timber elsewhere,"[MT] Заплатити інженерові, щоб шукав дерево деінде"
+CARD_FORTRESS_1770_B_RESULT,,He discovers a beautiful forest upstream.,[MT] Він відкриває чудовий ліс вище за течією.
+CARD_FORTRESS_1770_C,,Not one tree,[MT] Жодного дерева
+CARD_FORTRESS_1770_C_RESULT,,"They come at night, with saws.","[MT] Вони приходять уночі, з пилками."
+CARD_FORTRESS_1770_TEXT,,"Opposite the island soldiers are building the fortress Oleksandrivsk. It is meant to protect us, they say. Its cannons point in both directions. And they need timber.","[MT] Навпроти острова солдати будують фортецю Олександрівськ. Кажуть, щоб нас захищати. Гармати дивляться в обидва боки. І їм потрібне дерево."
+CARD_FORTRESS_1770_TITLE,,"A fortress next door, 1770","[MT] Фортеця по сусідству, 1770"
+CARD_GARRISON_1665_A,,"Feed them, but in the barn","[MT] Годувати їх, але в стодолі"
+CARD_GARRISON_1665_A_RESULT,,They complain about the soup until spring.,[MT] Вони нарікають на юшку до самої весни.
+CARD_GARRISON_1665_B,,Say that there is no room,"[MT] Сказати, що немає місця"
+CARD_GARRISON_1665_B_RESULT,,They do not ask twice. They open the doors themselves.,[MT] Двічі вони не питають. Відчиняють двері самі.
+CARD_GARRISON_1665_TEXT,,"Hetman Briukhovetsky has signed the Moscow Articles of 1665. Now there is a Muscovite voivode in Poltava, and his soldiers want to spend the winter in our khaty.","[MT] Гетьман Брюховецький підписав Московські статті 1665 року. Тепер у Полтаві сидить московський воєвода, а його солдати хочуть зимувати в наших хатах."
+CARD_GARRISON_1665_TITLE,,"Soldiers in the khaty, {year}","[MT] Солдати в хатах, {year}"
 CARD_HARVEST_WREATH_A,,"Open the barrels, fill the tables","[MT] Відкоркувати бочки, накрити столи"
 CARD_HARVEST_WREATH_A_RESULT,,Even Panas dances.,[MT] Танцює навіть Панас.
 CARD_HARVEST_WREATH_B,,Hang up the wreath and give thanks,[MT] Повісити вінок і подякувати
 CARD_HARVEST_WREATH_B_RESULT,,It hangs over the door until spring.,[MT] Він висить над дверима до весни.
 CARD_HARVEST_WREATH_TEXT,,"The last sheaf is in. The women have woven a wreath from it and are carrying it through the sloboda, singing.",[MT] Останній сніп зібрано. Жінки сплели з нього вінок і зі співом несуть його через слободу.
 CARD_HARVEST_WREATH_TITLE,,The harvest wreath,[MT] Обжинковий вінок
+CARD_KALNYSHEVSKY_A,,Help to pay for the journey,[MT] Допомогти оплатити подорож
+CARD_KALNYSHEVSKY_A_RESULT,,The kish otaman thanks everybody by name.,[MT] Кошовий дякує кожному на імʼя.
+CARD_KALNYSHEVSKY_B,,Wish them a safe journey,[MT] Побажати їм щасливої дороги
+CARD_KALNYSHEVSKY_B_RESULT,,They wave for a long time.,[MT] Вони довго махають руками.
+CARD_KALNYSHEVSKY_TEXT,,"Petro Kalnyshevsky, more than eighty years old, is sending envoys with the old charters of the host to Saint Petersburg once more. In them it says whose land this is.","[MT] Петро Калнишевський, якому вже за вісімдесят, іще раз посилає до Санкт-Петербурга людей із давніми грамотами Війська. У них написано, чия це земля."
+CARD_KALNYSHEVSKY_TITLE,,"Envoys to the north, {year}","[MT] Посланці на північ, {year}"
+CARD_KONOTOP_A,,Put food on the table for him,[MT] Накрити йому на стіл
+CARD_KONOTOP_A_RESULT,,"He tells it three times, and each time it takes longer.","[MT] Він розповідає це тричі, і щоразу довше."
+CARD_KONOTOP_B,,Hope that the war stays far away,"[MT] Сподіватися, що війна омине нас"
+CARD_KONOTOP_TEXT,,Hetman Ivan Vyhovsky has defeated the army of the Tsar near Konotop. The messenger drinks a whole jug of water before he says more.,"[MT] Гетьман Іван Виговський розбив царське військо під Конотопом. Гонець випиває цілий глек води, перш ніж розповідати далі."
+CARD_KONOTOP_TITLE,,"News from Konotop, 1659","[MT] Вісті з Конотопа, 1659"
 CARD_KUPALA_A,,A fire that can be seen in Poltava,"[MT] Вогонь, що видно аж у Полтаві"
 CARD_KUPALA_A_RESULT,,Two pairs jump hand in hand. The wreaths float a long way.,"[MT] Дві пари стрибають, узявшись за руки. Вінки пливуть далеко."
 CARD_KUPALA_B,,A small fire will do,[MT] Вистачить і малого вогнища
 CARD_KUPALA_B_RESULT,,It is still the shortest night.,[MT] Ніч однаково найкоротша.
 CARD_KUPALA_TEXT,,"The shortest night of the year. The girls are weaving wreaths, the boys are carrying wood, and everybody claims to know where the fern blooms.","[MT] Найкоротша ніч року. Дівчата плетуть вінки, хлопці носять дрова, і кожен запевняє, що знає, де цвіте папороть."
 CARD_KUPALA_TITLE,,Kupala night,[MT] Ніч на Купала
+CARD_LAST_WINTER_A,,Bring the books and icons to the zymivnyky,[MT] Перевезти книги й ікони до зимівників
+CARD_LAST_WINTER_A_RESULT,,What is hidden well can be found again.,"[MT] Що добре сховано, те колись знайдеться."
+CARD_LAST_WINTER_B,,Celebrate as if it were any winter,"[MT] Святкувати, наче це звичайна зима"
+CARD_LAST_WINTER_B_RESULT,,Nobody forgets this night.,[MT] Цієї ночі ніхто не забуде.
+CARD_LAST_WINTER_C,,Repair the nets. Spring is coming.,[MT] Лагодити сіті. Надходить весна.
+CARD_LAST_WINTER_TEXT,,"The war is over, and the regiments of Muscovy are not going home. They have set up their camps around our land. Taras counts the fires at night and does not tell anybody the number.","[MT] Війна скінчилася, а московські полки не йдуть додому. Вони стали таборами довкола нашої землі. Уночі Тарас лічить вогні й нікому не каже числа."
+CARD_LAST_WINTER_TITLE,,"Peace, winter 1774/75","[MT] Мир, зима 1774/75"
+CARD_LETTER_1721_A,,Use the letter to mend a window,[MT] Заліпити листом вікно
+CARD_LETTER_1721_A_RESULT,,"It lets in a little light, at least.",[MT] Бодай трохи світла крізь нього проходить.
+CARD_LETTER_1721_B,,"Read it aloud, in a funny voice",[MT] Прочитати його вголос кумедним голосом
+CARD_LETTER_1721_B_RESULT,,Even the priest has to cough.,[MT] Навіть піп мусить закашлятися.
+CARD_LETTER_1721_TEXT,,The Tsar has decided to be called Emperor from 1721 on. The letter speaks of “Little Russia” and means us. In the korchma everybody goes on saying Muscovy.,"[MT] Цар вирішив, що від 1721 року зватиметься імператором. У листі йдеться про «Малоросію», тобто про нас. У корчмі всі й далі кажуть «Московія»."
+CARD_LETTER_1721_TITLE,,"A letter with a large seal, {year}","[MT] Лист із великою печаткою, {year}"
 CARD_LIRNYK_A,,Give both of them bread and a warm corner,[MT] Дати обом хліба й теплий куток
 CARD_LIRNYK_A_RESULT,,In the evening nobody goes home early.,[MT] Увечері ніхто не йде додому рано.
 CARD_LIRNYK_B,,Listen to one song,[MT] Послухати одну пісню
@@ -76,24 +186,93 @@ CARD_MILLSTONE_B,,There is no wood to spare,[MT] Зайвого дерева н�
 CARD_MILLSTONE_B_RESULT,,Odarka says nothing. That is worse.,[MT] Одарка мовчить. Це ще гірше.
 CARD_MILLSTONE_TEXT,,"The widow Odarka has bought a millstone in Poltava. She says that she can run a mill as well as any man, if only somebody helped her with the beams.","[MT] Вдова Одарка купила в Полтаві жорно. Каже, що дасть раду млинові не гірше за чоловіка, аби лиш хтось допоміг із балками."
 CARD_MILLSTONE_TITLE,,Odarka's millstone,[MT] Одарчине жорно
+CARD_NO_HETMAN_A,,Then we must hold together all the more,[MT] То мусимо триматися разом ще міцніше
+CARD_NO_HETMAN_B,,Take in everybody who comes from the north,"[MT] Приймати кожного, хто йде з півночі"
+CARD_NO_HETMAN_B_RESULT,,"Many bring only their name, and some have changed even that.","[MT] Багато хто приносить лише імʼя, а дехто змінив і його."
+CARD_NO_HETMAN_TEXT,,The Tsarina Catherine has made the last hetman resign. The Hetmanate is only a word on old maps now. But here in the south the Zaporozhian host still elects its own otaman.,"[MT] Цариця Катерина змусила останнього гетьмана зректися булави. Гетьманщина тепер лише слово на старих мапах. Але тут, на півдні, Військо Запорозьке ще само обирає собі отамана."
+CARD_NO_HETMAN_TITLE,,"A country without a hetman, 1765","[MT] Країна без гетьмана, 1765"
+CARD_POLTAVA_1658_A,,There is a free khata,[MT] Є вільна хата
+CARD_POLTAVA_1658_A_RESULT,,The goose moves in first.,[MT] Першою вселяється гуска.
+CARD_POLTAVA_1658_B,,Give them food for the journey,[MT] Дати їм харчів на дорогу
+CARD_POLTAVA_1658_B_RESULT,,They have relatives in Zinkiv.,[MT] У них є родичі в Зінькові.
+CARD_POLTAVA_1658_C,,We have nothing ourselves,[MT] Ми й самі нічого не маємо
+CARD_POLTAVA_1658_TEXT,,"Cossacks have fought against Cossacks, and Poltava has burned. A family with one bundle and a goose stands on the road.","[MT] Козаки билися з козаками, і Полтава згоріла. На дорозі стоїть родина з одним клунком і гускою."
+CARD_POLTAVA_1658_TITLE,,"Smoke over Poltava, 1658","[MT] Дим над Полтавою, 1658"
+CARD_POLUBOTOK_A,,Pay the fine,[MT] Заплатити штраф
+CARD_POLUBOTOK_A_RESULT,,There is a receipt. It is wrong.,[MT] Розписку дали. З помилкою.
+CARD_POLUBOTOK_B,,We all can,[MT] Ми всі вміємо
+CARD_POLUBOTOK_B_RESULT,,They search every chest and find two books of psalms.,[MT] Вони перетрушують кожну скриню й знаходять два псалтирі.
+CARD_POLUBOTOK_TEXT,,The Tsar has read the petition and has had Polubotok locked up in his fortress. Now officers are asking who else can write.,"[MT] Цар прочитав чолобитну й запроторив Полуботка до своєї фортеці. Тепер офіцери розпитують, хто ще вміє писати."
+CARD_POLUBOTOK_TITLE,,The answer from Saint Petersburg,[MT] Відповідь із Санкт-Петербурга
+CARD_RADA_A,,"Old Taras, who thinks first","[MT] Старого Тараса, який спершу думає"
+CARD_RADA_A_RESULT,,"He refuses twice, as is proper, and then accepts.","[MT] Він двічі відмовляється, як велить звичай, а тоді погоджується."
+CARD_RADA_B,,"Young Danylo, who laughs a lot","[MT] Молодого Данила, який багато сміється"
+CARD_RADA_B_RESULT,,That evening nobody goes home.,[MT] Того вечора додому не йде ніхто.
+CARD_RADA_TEXT,,"The kettledrums call everybody to the square. Hats fly into the air. The Cossacks want to elect their otaman, and they are not quiet about it.","[MT] Литаври кличуть усіх на майдан. Шапки летять угору. Козаки хочуть обрати отамана, і то зовсім не тихо."
+CARD_RADA_TITLE,,The rada,[MT] Рада
+CARD_RISING_1668_A,,Send bread to Poltava,[MT] Послати хліб до Полтави
+CARD_RISING_1668_A_RESULT,,The sledges come back with greetings and an empty barrel.,[MT] Сани повертаються з вітаннями й порожньою бочкою.
+CARD_RISING_1668_B,,Ring the bell,[MT] Ударити у дзвін
+CARD_RISING_1668_B_RESULT,,One can hear it as far as the next village. There they are ringing too.,[MT] Його чути аж у сусідньому селі. Там теж дзвонять.
+CARD_RISING_1668_TEXT,,Town after town drives out the voivodes of the Tsar. The scribe's lists are said to burn very well.,"[MT] Місто за містом виганяє царських воєвод. Кажуть, писареві списки горять дуже добре."
+CARD_RISING_1668_TITLE,,"The towns rise, winter 1667/68","[MT] Міста повстають, зима 1667/68"
+CARD_ROBBERS_A,,Stand together,[MT] Стати разом
+CARD_ROBBERS_A_DEFEAT,,There were too few of us. They took what they could carry.,"[MT] Нас було замало. Вони забрали все, що змогли понести."
+CARD_ROBBERS_A_RESULT,,"They count your people, turn their horses and are gone.","[MT] Вони лічать ваших людей, завертають коней і зникають."
+CARD_ROBBERS_B,,Pay them,[MT] Заплатити їм
+CARD_ROBBERS_B_RESULT,,They thank you politely. That is almost worse.,[MT] Вони чемно дякують. Це мало не гірше.
+CARD_ROBBERS_C,,Hide the sacks and yourselves,[MT] Сховати мішки й самим сховатися
+CARD_ROBBERS_C_RESULT,,They find some of the sacks.,[MT] Частину мішків вони знаходять.
+CARD_ROBBERS_TEXT,,"A dozen men without a flag wait at the edge of the forest. They want grain and silver, and they would rather not work for it.","[MT] Дюжина людей без прапора чекає на узліссі. Їм потрібні зерно й срібло, а працювати заради них не хочеться."
+CARD_ROBBERS_TITLE,,Riders at dusk,[MT] Вершники в сутінках
+CARD_ROBBER_BAND_A,,Man the fences,[MT] Усі до частоколу
+CARD_ROBBER_BAND_A_DEFEAT,,They break through and set fire to the first roof.,[MT] Вони прориваються й підпалюють перший дах.
+CARD_ROBBER_BAND_A_RESULT,,They try twice. Then it becomes quiet.,[MT] Вони пробують двічі. Потім стає тихо.
+CARD_ROBBER_BAND_B,,Buy your peace,[MT] Відкупитися
+CARD_ROBBER_BAND_B_RESULT,,"They ride on, to somebody who has less silver.","[MT] Вони їдуть далі, до когось, у кого срібла менше."
+CARD_ROBBER_BAND_C,,Flee into the forest for a night,[MT] Утекти на ніч до лісу
+CARD_ROBBER_BAND_C_RESULT,,In the morning the doors are open and the stores are half empty.,"[MT] Уранці двері відчинені, а комори напівпорожні."
+CARD_ROBBER_BAND_TEXT,,"Smoke in the south, and yesterday in the west. A large band is moving from village to village, and today it is our turn.","[MT] Дим на півдні, а вчора був на заході. Велика ватага йде від села до села, і сьогодні черга за нами."
+CARD_ROBBER_BAND_TITLE,,The band from the ravine,[MT] Ватага з яру
 CARD_RUNAWAY_OX_A,,Pay Panas for his rye,[MT] Заплатити Панасові за жито
 CARD_RUNAWAY_OX_A_RESULT,,"Panas is content, and so is the ox.","[MT] Панас задоволений, віл також."
 CARD_RUNAWAY_OX_B,,An ox is an ox,[MT] Віл є віл
 CARD_RUNAWAY_OX_B_RESULT,,Panas grumbles for weeks.,[MT] Панас бурчить кілька тижнів.
 CARD_RUNAWAY_OX_TEXT,,The ox Siryi has broken his rope and stands in the middle of Panas's rye. He is chewing and does not look sorry.,[MT] Віл Сірий обірвав мотузку й стоїть посеред Панасового жита. Жує собі й зовсім не кається.
 CARD_RUNAWAY_OX_TITLE,,The runaway ox,[MT] Віл-утікач
+CARD_SECRET_GUEST_A,,Ask no questions and light the stove,[MT] Не питати нічого й натопити піч
+CARD_SECRET_GUEST_A_RESULT,,He never sells a single ribbon.,[MT] Він так і не продає жодної стрічки.
+CARD_SECRET_GUEST_B,,Ask whether his friend can write,"[MT] Спитати, чи вміє писати його товариш"
+CARD_SECRET_GUEST_B_RESULT,,"The friend can. Very well, even.",[MT] Товариш уміє. Ще й як.
+CARD_SECRET_GUEST_C,,It is too dangerous,[MT] Це надто небезпечно
+CARD_SECRET_GUEST_TEXT,,Since 1709 the Tsar has forbidden the Zaporozhians to show themselves here. The man at the door says that he sells ribbons. He holds the bundle like a sabre.,"[MT] Від 1709 року цар заборонив запорожцям тут показуватися. Чоловік у дверях каже, що продає стрічки. Клунок він тримає, наче шаблю."
+CARD_SECRET_GUEST_TITLE,,A guest without a name,[MT] Гість без імені
 CARD_STAR_ROAD_A,,Stay and listen,[MT] Лишитися й послухати
 CARD_STAR_ROAD_A_RESULT,,Three boys want to become chumaks now.,[MT] Тепер троє хлопців хочуть стати чумаками.
 CARD_STAR_ROAD_B,,Ask him for his old salt sack,[MT] Попросити в нього стару торбу солі
 CARD_STAR_ROAD_B_RESULT,,There is more in it than he remembered.,"[MT] У ній більше, ніж він памʼятав."
 CARD_STAR_ROAD_TEXT,,"Old Ostap has gone to the south thirty times. At night he shows the children the bright band above the roofs. The chumaks spilled salt there, he says, so that nobody would ever lose the way home.","[MT] Старий Остап тридцять разів ходив на південь. Уночі він показує дітям ясну смугу над дахами. То чумаки розсипали там сіль, каже він, щоб ніхто ніколи не загубив дороги додому."
 CARD_STAR_ROAD_TITLE,,The road in the sky,[MT] Дорога на небі
+CARD_STEPPE_FIRE_A,,Beat out the flames with wet hides and poles,[MT] Збивати полумʼя мокрими шкурами й жердинами
+CARD_STEPPE_FIRE_A_RESULT,,"Black faces, white teeth. The fields are saved.","[MT] Чорні обличчя, білі зуби. Поля врятовано."
+CARD_STEPPE_FIRE_B,,Give up one field as a firebreak,[MT] Віддати одне поле під протипожежну смугу
+CARD_STEPPE_FIRE_B_RESULT,,The fire stops where nothing is left to burn.,"[MT] Вогонь спиняється там, де вже нічому горіти."
+CARD_STEPPE_FIRE_TEXT,,"A yellow wall of smoke, and the wind blows towards the sloboda. The storks have already left.","[MT] Жовта стіна диму, а вітер дме на слободу. Лелеки вже полетіли."
+CARD_STEPPE_FIRE_TITLE,,The steppe is burning,[MT] Степ горить
 CARD_STORKS_A,,Put up a pole with an old cartwheel,[MT] Поставити стовп зі старим колесом
 CARD_STORKS_A_RESULT,,The storks move after three days. Nobody knows who told them.,"[MT] За три дні лелеки перебираються. Хто їм сказав, ніхто не знає."
 CARD_STORKS_B,,Leave them where they are,"[MT] Лишити їх, де є"
 CARD_STORKS_B_RESULT,,The owner cooks outside until summer.,[MT] Господар до літа варить надворі.
 CARD_STORKS_TEXT,,A pair of storks is building a nest right beside a chimney. The children say it brings luck. The owner of the khata says it brings a fire.,"[MT] Пара лелек мостить гніздо просто біля димаря. Діти кажуть, що це на щастя. Господар хати каже, що це на пожежу."
 CARD_STORKS_TITLE,,Storks on the roof,[MT] Лелеки на даху
+CARD_SURVEYORS_A,,Send a complaint with a gift,[MT] Послати скаргу з гостинцем
+CARD_SURVEYORS_A_RESULT,,The complaint is lost. The gift arrives.,[MT] Скарга губиться. Гостинець доходить.
+CARD_SURVEYORS_B,,Ride beside them until they go,"[MT] Їхати поруч, доки не підуть"
+CARD_SURVEYORS_B_DEFEAT,,They come back with soldiers and take the cattle.,[MT] Вони вертаються із солдатами й забирають худобу.
+CARD_SURVEYORS_B_RESULT,,"They measure faster and faster, and then not at all.","[MT] Вони міряють дедалі швидше, а тоді й зовсім перестають."
+CARD_SURVEYORS_C,,Let them measure,[MT] Хай міряють
+CARD_SURVEYORS_TEXT,,"Officials are measuring our meadows. “Land of the Novorossiya Governorate”, it says in their letter. Our cattle have been grazing here for three generations.","[MT] Урядники міряють наші луки. «Землі Новоросійської губернії», написано в їхньому листі. Наша худоба пасеться тут уже третє покоління."
+CARD_SURVEYORS_TITLE,,"Men with measuring chains, {year}","[MT] Люди з мірними ланцюгами, {year}"
 CARD_SWARM_A,,Share the honey,[MT] Поділити мед
 CARD_SWARM_A_RESULT,,The children are sticky for days.,[MT] Діти липкі ще кілька днів.
 CARD_SWARM_B,,Sell the wax and the honey,[MT] Продати віск і мед
@@ -107,6 +286,54 @@ CARD_TINSMITH_B_RESULT,,Not one of them leaks any more.,[MT] Жоден біль
 CARD_TINSMITH_C,,Wish them a good journey,[MT] Побажати доброї дороги
 CARD_TINSMITH_TEXT,,"Leib mends kettles, and he can tell from the sound of a pot who dropped it. He travels with his wife and three children, and they are tired of the road.","[MT] Лейб лагодить казани й за звуком горщика вгадує, хто його впустив. Він мандрує з дружиною та трьома дітьми, і всі вже втомилися від дороги."
 CARD_TINSMITH_TITLE,,Leib the tinsmith,[MT] Бляхар Лейб
+CARD_VISIT_GUIDE_A,,Offer a bed in the korchma,[MT] Запросити на нічліг до корчми
+CARD_VISIT_GUIDE_A_RESULT,,The chumaks sit with him until late and draw lines in the ashes.,[MT] Чумаки сидять із ним допізна й креслять лінії в попелі.
+CARD_VISIT_GUIDE_B,,Give bread for the road,[MT] Дати хліба на дорогу
+CARD_VISIT_GUIDE_C,,There is no room now,[MT] Зараз немає місця
+CARD_VISIT_GUIDE_TEXT,,"He finds water where others only see grass. He says that robbers are lazy, and that it is enough to go where it is a little harder.","[MT] Він знаходить воду там, де інші бачать саму траву. Каже, що розбійники ледачі, тож досить їхати там, де трохи важче."
+CARD_VISIT_GUIDE_TITLE,,The man who knows the steppe,"[MT] Той, хто знає степ"
+CARD_VISIT_HORSE_BREEDER_A,,Offer a bed in the korchma,[MT] Запросити на нічліг до корчми
+CARD_VISIT_HORSE_BREEDER_A_RESULT,,He shows you how to build a zymivnyk. You can do it yourselves now.,"[MT] Він показує, як будувати зимівник. Тепер ви вмієте й самі."
+CARD_VISIT_HORSE_BREEDER_B,,Give bread for the road,[MT] Дати хліба на дорогу
+CARD_VISIT_HORSE_BREEDER_C,,There is no room now,[MT] Зараз немає місця
+CARD_VISIT_HORSE_BREEDER_TEXT,,"Twelve horses drink from the stream, and their owner asks politely afterwards. He keeps a zymivnyk in the south and says that animals get through a winter better than fields do.","[MT] Дванадцять коней пʼють зі струмка, а господар чемно питає вже потім. Він має зимівник на півдні й каже, що худоба переживає зиму краще за поля."
+CARD_VISIT_HORSE_BREEDER_TITLE,,The horse breeder,[MT] Конярик
+CARD_VISIT_KOBZAR_A,,Offer a bed in the korchma,[MT] Запросити на нічліг до корчми
+CARD_VISIT_KOBZAR_A_RESULT,,The korchma is too small for all who want to listen.,"[MT] Корчма замала для всіх, хто хоче слухати."
+CARD_VISIT_KOBZAR_B,,Give bread for the road,[MT] Дати хліба на дорогу
+CARD_VISIT_KOBZAR_C,,There is no room now,[MT] Зараз немає місця
+CARD_VISIT_KOBZAR_TEXT,,"He sees nothing and knows everything: who was elected at the Sich, where the salt is cheap, and which songs make even an otaman weep.","[MT] Він нічого не бачить, а знає все: кого обрали на Січі, де дешева сіль і від яких пісень плаче навіть отаман."
+CARD_VISIT_KOBZAR_TITLE,,A kobzar,[MT] Кобзар
+CARD_VISIT_SCRIBE_A,,Offer a bed in the korchma,[MT] Запросити на нічліг до корчми
+CARD_VISIT_SCRIBE_A_RESULT,,"He asks for ink, candles and the old lists.","[MT] Він просить чорнила, свічок і старі списки."
+CARD_VISIT_SCRIBE_B,,Give bread for the road,[MT] Дати хліба на дорогу
+CARD_VISIT_SCRIBE_C,,There is no room now,[MT] Зараз немає місця
+CARD_VISIT_SCRIBE_TEXT,,"He has written letters for three otamans, and he knows how to count thirty families so that it comes to twenty-four.","[MT] Він писав листи трьом отаманам і вміє так порахувати тридцять родин, щоб вийшло двадцять чотири."
+CARD_VISIT_SCRIBE_TITLE,,A scribe with a sharp pen,[MT] Писар із гострим пером
+CARD_VISIT_SMITH_A,,Offer a bed in the korchma,[MT] Запросити на нічліг до корчми
+CARD_VISIT_SMITH_A_RESULT,,"Nails, hinges, axes: everything gets easier.","[MT] Цвяхи, завіси, сокири: усе стає простіше."
+CARD_VISIT_SMITH_B,,Give bread for the road,[MT] Дати хліба на дорогу
+CARD_VISIT_SMITH_C,,There is no room now,[MT] Зараз немає місця
+CARD_VISIT_SMITH_TEXT,,"He has shod half of the horses of the Zaporozhian host. Now he needs a roof, an anvil and somebody who listens to his stories about it.","[MT] Він підкував половину коней Війська Запорозького. Тепер йому потрібні дах, ковадло й хтось, хто слухатиме про це оповідки."
+CARD_VISIT_SMITH_TITLE,,A smith from the Sich,[MT] Коваль із Січі
+CARD_VISIT_VETERAN_A,,Offer a bed in the korchma,[MT] Запросити на нічліг до корчми
+CARD_VISIT_VETERAN_A_RESULT,,He drills the young men before breakfast.,[MT] Він муштрує молодь ще до сніданку.
+CARD_VISIT_VETERAN_B,,Give bread for the road,[MT] Дати хліба на дорогу
+CARD_VISIT_VETERAN_C,,There is no room now,[MT] Зараз немає місця
+CARD_VISIT_VETERAN_TEXT,,A Zaporozhian with a grey oseledets and one good eye ties up his horse. He looks at your fences for a long time and shakes his head.,[MT] Запорожець із сивим оселедцем і одним зрячим оком припинає коня. Довго дивиться на ваші тини й хитає головою.
+CARD_VISIT_VETERAN_TITLE,,A veteran of the Sich,[MT] Ветеран із Січі
+CARD_WAR_1769_A,,Two families send their men,[MT] Дві родини посилають своїх
+CARD_WAR_1769_A_RESULT,,"They ride along the river, and nobody sings.","[MT] Вони їдуть понад річкою, і ніхто не співає."
+CARD_WAR_1769_B,,Send grain and salt instead,[MT] Послати натомість зерно й сіль
+CARD_WAR_1769_B_RESULT,,"The army eats, and asks for more.",[MT] Військо їсть і просить іще.
+CARD_WAR_1769_C,,Do not answer,[MT] Не відповідати
+CARD_WAR_1769_TEXT,,Muscovy is at war with the Ottoman Empire and calls the Zaporozhians to arms. The letter is full of praise. That is what worries old Taras.,[MT] Московія воює з Османською імперією й кличе запорожців до зброї. Лист повний похвал. Саме це й непокоїть старого Тараса.
+CARD_WAR_1769_TITLE,,"The Tsarina needs riders, 1769","[MT] Цариці потрібні вершники, 1769"
+CARD_WAR_RETURN_A,,Give them a khata and bread,[MT] Дати їм хату й хліб
+CARD_WAR_RETURN_B,,Tell the kish otaman,[MT] Розповісти кошовому
+CARD_WAR_RETURN_B_RESULT,,He nods. He has heard it before.,[MT] Він киває. Він уже чув таке.
+CARD_WAR_RETURN_TEXT,,"The men are back with medals and holes in their coats. They say that the generals were very friendly, and that they asked a lot of questions about the way to the Sich.","[MT] Чоловіки повернулися з медалями й дірками в жупанах. Кажуть, генерали були дуже привітні й багато розпитували про дорогу на Січ."
+CARD_WAR_RETURN_TITLE,,Home from the war,[MT] Додому з війни
 CARD_WEDDING_A,,Bake for the whole sloboda,[MT] Спекти на всю слободу
 CARD_WEDDING_A_RESULT,,They dance until the morning.,[MT] Танцюють до самого ранку.
 CARD_WEDDING_B,,A quiet wedding among friends,[MT] Тихе весілля серед своїх
@@ -133,12 +360,28 @@ DEMOLISH_BACK,,Demolish: {name}. You get back: {goods}.,
 DEMOLISH_HINT,,Click a building to demolish it. Half of its cost comes back.,
 DEMOLISH_NAME,,Demolish,
 DEMOLISH_NOTHING_BACK,,Demolish: {name},
+DIFFICULTY_EASY,,easy,[MT] легко
+DIFFICULTY_HARD,,hard,[MT] важко
+DIFFICULTY_MEDIUM,,medium,[MT] середньо
 EFFECT_BURNS,,may burn: {name},[MT] може згоріти: {name}
 EFFECT_CONTENTMENT,,contentment,[MT] вдоволення
 EFFECT_FAMILIES,,family,[MT] родина
 EFFECT_GOODS,,of all goods,[MT] усього добра
 EFFECT_STANDING,,standing with the Sich,[MT] повага на Січі
 EFFECT_THREAT,,Protection {protection} against {threat},[MT] Захист {protection} проти {threat}
+ENDING_KHORTYTSIA,,"In June 1775 the regiments of Muscovy surround the Sich. The Cossacks lay down their arms so that no blood is shed. The camp is razed to the ground, and the archive is carried away. Petro Kalnyshevsky, the last kish otaman, spends twenty-five years locked up in the Solovetsky Monastery.
+
+Many Cossacks go to the Danube and begin again. Others stay in their zymivnyky, and some of them grow into villages.","[MT] У червні 1775 року московські полки оточують Січ. Козаки складають зброю, щоб не лилася кров. Табір зрівнюють із землею, архів вивозять. Петро Калнишевський, останній кошовий отаман, проводить двадцять пʼять років в увʼязненні в Соловецькому монастирі.
+
+Багато козаків ідуть на Дунай і починають спочатку. Інші лишаються у своїх зимівниках, і декотрі з них виростають у села."
+ENDING_NEXT,,Go on,[MT] Далі
+ENDING_NOW,,"Khortytsia lies in the middle of the city of Zaporizhzhia today. The empire that razed the Sich wanted its name to be forgotten. It is in the anthem of Ukraine instead: “…that we are of Cossack kin.”
+
+Ukraine is defending its freedom against the same power again. People are still building houses, baking bread and singing.","[MT] Сьогодні Хортиця лежить посеред міста Запоріжжя. Імперія, що зруйнувала Січ, хотіла, щоб саме її імʼя забули. Натомість воно в гімні України: «…що ми, браття, козацького роду».
+
+Україна знову боронить свою свободу від тієї самої сили. Люди й далі зводять хати, печуть хліб і співають."
+ENDING_NOW_TITLE,,Then and now,[MT] Тоді й тепер
+ENDING_TITLE,,"The end of the Sich, 1775","[MT] Кінець Січі, 1775"
 END_ARRIVED,,Moved in: {count},
 END_CHAPTER,,The years {from} to {to} are over.,
 END_FAMILIES,,Families at the start: {start}. Living here now: {now}.,
@@ -147,6 +390,7 @@ END_HELD_TITLE,,The sloboda has held on,
 END_LEFT_COLD,,Left because of the cold: {count},
 END_LEFT_HOMELESS,,Left without a home: {count},
 END_LEFT_HUNGER,,Left because of hunger: {count},
+END_OTHER_PLACE,,Choose another place,[MT] Обрати інше місце
 END_PLAY_ON,,Keep building,
 END_THRIVING_TITLE,,A thriving sloboda,
 FREEDOM_ABOUT,,"New settlers pay no dues at first. That attracts more families, but brings no silver.",
@@ -240,15 +484,26 @@ NEWCOMERS_NONE,,Nobody wants to move here now,
 NEWCOMERS_WILLING,,Newcomers next season: up to {count}. Free khaty: {free}.,
 OUTLOOK_COLD,,"Firewood lasts until {season}, day {day}",
 OUTLOOK_COLD_FINE,,Firewood is enough for the khaty,
+OUTLOOK_GUEST,,{name} is here. {info}.,[MT] {name} гостює тут. {info}.
+OUTLOOK_HELP,,Standing with the Sich {count}. It helps in danger.,[MT] Повага на Січі {count}. Вона допоможе в біді.
 OUTLOOK_HOMELESS,,Families without a khata: {count},
 OUTLOOK_HOMELESS_FINE,,Every family has a khata,
 OUTLOOK_HUNGER,,"Grain lasts until {season}, day {day}",
 OUTLOOK_HUNGER_FINE,,Grain is enough for a year,
+OUTLOOK_PROTECTION,,Protection {count},[MT] Захист {count}
+OUTLOOK_STANDING,,Standing with the Sich {count},[MT] Повага на Січі {count}
 OUTLOOK_TITLE,,The coming year,
 PLACE_DYKANKA_INTRO,,"Spring {year}. {families} families have stopped by the road near Poltava. The soil is black, the forest is close, and for {free_years} years nobody will ask them for dues. Some khaty already stand. Before the snow comes, everyone needs a roof, bread and firewood.",
 PLACE_DYKANKA_NAME,,Dykanka,
+PLACE_KHORTYTSIA_INTRO,,"Spring {year}. The largest island in the Dnipro, just below the rapids: oaks, rocks and grass up to the saddle. {families} families of Cossacks want to found a Sich of their own here. The Hetmanate has been abolished, and the Zaporozhian lands are the last that still govern themselves.","[MT] Весна {year} року. Найбільший острів Дніпра, одразу за порогами: дуби, скелі й трава по саме сідло. {families} козацьких родин хочуть заснувати тут власну Січ. Гетьманщину скасовано, і запорозькі землі останні, що ще самі собою правлять."
+PLACE_KHORTYTSIA_NAME,,Khortytsia,[MT] Хортиця
+PLACE_POLTAVA_INTRO,,"Spring {year}. Eleven years ago armies stood here, and the fields above the Vorskla are still full of iron. {families} families are building a sloboda below the town. For {free_years} years nobody may ask them for dues. But the Tsar in the north has great plans, and he needs hands for them.","[MT] Весна {year} року. Одинадцять років тому тут стояли війська, і поля над Ворсклою досі повні заліза. {families} родин будують слободу під містом. {free_years} роки ніхто не сміє вимагати з них податків. Та цар на півночі має великі задуми, і йому потрібні руки."
+PLACE_POLTAVA_NAME,,Poltava,[MT] Полтава
 PREVIEW_LATE_FIELD,,Too late to sow. No harvest before next year.,
 PREVIEW_YIELD,,Yield here: {percent} %,
+PROTECTION_ABOUT,,"Every {count} families, palisades and watchtowers protect the sloboda.
+If the Sich thinks highly of you, it sends help.","[MT] Слободу захищають кожні {count} родини, частокіл і сторожові вежі.
+Якщо вас поважають на Січі, звідти надійде поміч."
 REASON_COST,,Not enough wood or silver,
 REASON_LIMIT,,There is already one,
 REASON_NEAR_TERRAIN,,No forest nearby,
@@ -257,6 +512,32 @@ REASON_OCCUPIED,,Something is already here,
 REASON_OUTSIDE,,Outside of the map,
 REASON_PERMIT,,Nobody here knows how to run this yet,[MT] Тут ще ніхто не вміє цього робити
 REASON_TERRAIN,,Only meadow can be built on,
+REGION_AZOV,,Sea of Azov,[MT] Азовське море
+REGION_BACK,,Back,[MT] Назад
+REGION_BAKHCHYSARAI,,Bakhchysarai,[MT] Бахчисарай
+REGION_BATURYN,,Baturyn,[MT] Батурин
+REGION_BILA_TSERKVA,,Bila Tserkva,[MT] Біла Церква
+REGION_BLACK_SEA,,Black Sea,[MT] Чорне море
+REGION_CHAPTER,,"{from}–{to}, {difficulty}","[MT] {from}–{to}, {difficulty}"
+REGION_CHERNIHIV,,Chernihiv,[MT] Чернігів
+REGION_CHORTOMLYK,,Chortomlyk,[MT] Чортомлик
+REGION_CHYHYRYN,,Chyhyryn,[MT] Чигирин
+REGION_CRIMEA,,Crimean Khanate,[MT] Кримське ханство
+REGION_HETMANATE,,Hetmanate,[MT] Гетьманщина
+REGION_HUNGARY,,Hungary,[MT] Угорщина
+REGION_KAMIANETS,,Kamianets,[MT] Камʼянець
+REGION_KHARKIV,,Kharkiv,[MT] Харків
+REGION_KYIV,,Kyiv,[MT] Київ
+REGION_LUTSK,,Lutsk,[MT] Луцьк
+REGION_LVIV,,Lviv,[MT] Львів
+REGION_MUSCOVY,,Muscovy,[MT] Московія
+REGION_NOTE,,"The lands around 1700. A sketch, not to scale.","[MT] Землі близько 1700 року. Начерк, не в масштабі."
+REGION_OCHAKIV,,Ochakiv,[MT] Очаків
+REGION_OTTOMAN,,Ottoman Empire,[MT] Османська імперія
+REGION_POLAND,,Poland-Lithuania,[MT] Річ Посполита
+REGION_START,,Start here,[MT] Почати тут
+REGION_TITLE,,Where does your story begin?,[MT] Де починається ваша історія?
+REGION_ZAPORIZHZHIA,,Zaporozhian Liberties,[MT] Вольності Запорозькі
 RESOURCE_GRAIN_NAME,,Grain,
 RESOURCE_SALT_NAME,,Salt,[MT] Сіль
 RESOURCE_SILVER_NAME,,Silver,
