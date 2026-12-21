@@ -10,6 +10,7 @@ const TileGrid := preload("res://core/tile_grid.gd")
 const RULES := {
 	"food": "grain", "food_per_family": 10, "fuel": "wood", "fuel_per_home": 10,
 	"base_storage": 100, "harvest_day": 5, "trouble_check_days": 2, "loyal_families": 1, "unlimited": ["silver"],
+	"preservative": "salt", "preservative_per_family": 2, "food_saved_percent": 50, "families_per_defender": 3,
 	"currency": "silver", "dues_per_family": 3, "newcomers_in_freedom": 2, "newcomers_with_dues": 1, "newcomers_bring": { "grain": 4 },
 	"contentment_for_newcomers": 40, "contentment_for_all_newcomers": 60,
 	"contentment": {
@@ -21,7 +22,7 @@ const RULES := {
 const BASE := {
 	"width": 1, "height": 1, "cost": {}, "housing": 0, "workers": 0, "storage": 0,
 	"produces": {}, "harvest": {}, "near_terrain": "", "near_radius": 1, "near_tiles_needed": 1,
-	"limit": 0, "community": 0,
+	"limit": 0, "community": 0, "defence": 0, "permit": "",
 }
 
 var _definitions := {
@@ -30,6 +31,7 @@ var _definitions := {
 	"field": BASE.merged({ "workers": 1, "harvest": { "grain": 60 } }, true),
 	"church": BASE.merged({ "community": 1, "limit": 1, "cost": { "silver": 5 } }, true),
 	"barn": BASE.merged({ "storage": 50 }, true),
+	"tower": BASE.merged({ "defence": 4, "cost": { "wood": 5 }, "permit": "towers" }, true),
 }
 
 
@@ -321,3 +323,50 @@ func _run(settlement: Settlement, days: int) -> Array[Dictionary]:
 
 func _of_kind(events: Array[Dictionary], kind: String) -> Array[Dictionary]:
 	return events.filter(func(event: Dictionary) -> bool: return event.kind == kind)
+
+
+func test_moods_pass() -> void:
+	var settlement := _settlement(1, 0, 0)
+	var before := settlement.contentment_target()
+	settlement.add_mood(8, 2)
+	settlement.add_mood(-3, 1)
+	check_eq(settlement.contentment_target(), before + 5, "target with both")
+	settlement.advance_day()
+	check_eq(settlement.contentment_points().mood, 8, "mood after a day")
+	settlement.advance_day()
+	check_eq(settlement.contentment_points().mood, 0, "mood after two days")
+
+
+func test_protection_comes_from_buildings_and_families() -> void:
+	var settlement := _settlement(7, 0, 10)
+	check_eq(settlement.defence(), 2, "families alone")
+	check_eq(settlement.build("tower", Vector2i(0, 2)), Settlement.PERMIT, "tower without permit")
+	settlement.permits.append("towers")
+	check_eq(settlement.build("tower", Vector2i(0, 2)), Placement.OK, "tower with permit")
+	check_eq(settlement.defence(), 6, "with a tower")
+	settlement.bonus_percent = { Settlement.BONUS_DEFENCE: 50, Settlement.BONUS_COST: -25, Settlement.BONUS_DUES: -20 }
+	check_eq(settlement.defence(), 9, "with a bonus")
+	check_eq(settlement.cost_of("tower"), { "wood": 4 }, "cheaper, rounded up")
+	check_eq(settlement.yearly_dues(), 17, "lower dues")
+
+
+func test_goods_can_be_lost() -> void:
+	var settlement := _settlement(1, 40, 10)
+	check_eq(settlement.lose_share(25), { "grain": 10, "wood": 3 }, "lost")
+	check_eq(settlement.stores.amount("grain"), 30, "grain left")
+
+
+func test_salt_saves_food_in_winter() -> void:
+	var eaten := {}
+	for salt: int in [0, 10]:
+		var settlement := _settlement(2, 100, 100)
+		settlement.add_building("home", Vector2i(3, 0))
+		settlement.add_building("home", Vector2i(4, 0))
+		while settlement.calendar.season != Calendar.WINTER:
+			settlement.advance_day()
+		settlement.stores.set_amounts({ "grain": 100, "wood": 100, "salt": salt })
+		while settlement.calendar.season == Calendar.WINTER:
+			settlement.advance_day()
+		eaten[salt] = 100 - settlement.stores.amount("grain")
+		check_eq(settlement.stores.amount("salt"), maxi(0, salt - 4), "salt left of %d" % salt)
+	check_eq(eaten, { 0: 20, 10: 10 }, "grain eaten")

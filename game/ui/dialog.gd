@@ -41,6 +41,7 @@ func _init() -> void:
 
 
 ## `options` maps button texts to what they do after the dialog has closed.
+## An option with an empty Callable cannot be chosen now.
 func open(title: String, text: String, options: Dictionary, can_cancel := true, title_size := UiTheme.HEADING_SIZE) -> void:
 	_title.add_theme_font_size_override("font_size", title_size)
 	_can_cancel = can_cancel
@@ -54,6 +55,7 @@ func open(title: String, text: String, options: Dictionary, can_cancel := true, 
 		var button := Button.new()
 		button.text = option
 		button.focus_mode = Control.FOCUS_NONE
+		button.disabled = not options[option].is_valid()
 		button.pressed.connect(choose.bind(options[option]))
 		_options.add_child(button)
 	show()

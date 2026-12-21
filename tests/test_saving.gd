@@ -29,6 +29,33 @@ func test_loaded_game_goes_on_exactly_like_the_original() -> void:
 		check_eq(loaded.to_save(), original.to_save(), "200 days later, " + plan)
 
 
+func test_story_goes_on_after_loading() -> void:
+	var original := Chapter.new(_data, "dykanka", 5)
+	for day in 400:
+		original.advance_day()
+		if not original.story.open_card.is_empty() and day < 390:
+			original.choose(-1) # The last choice is always possible.
+	_files.store(SaveFiles.MANUAL, original)
+	var loaded := _files.load_chapter(SaveFiles.MANUAL, _data)
+	check_eq(loaded.to_save(), original.to_save(), "right after loading")
+	for day in 400:
+		check_eq(loaded.advance_day(), original.advance_day(), "events of day %d" % day)
+		if not original.story.open_card.is_empty():
+			loaded.choose(-1)
+			original.choose(-1)
+	check_eq(loaded.to_save(), original.to_save(), "400 days later")
+
+
+func test_saves_from_before_the_stories_still_work() -> void:
+	var save := Chapter.new(_data, "dykanka").to_save()
+	save.erase("story")
+	save.erase("random")
+	save.settlement.erase("moods")
+	save.settlement.erase("permits")
+	_write(_temp.get_current_dir().path_join("save.json"), JSON.stringify({ "version": 1, "chapter": save }))
+	check(_files.load_chapter(SaveFiles.MANUAL, _data) != null, "old save")
+
+
 func test_missing_and_damaged_files_are_refused() -> void:
 	check_eq(_files.newest(), "", "newest without files")
 	check(_files.load_chapter(SaveFiles.MANUAL, _data) == null, "missing file")

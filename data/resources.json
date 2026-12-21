@@ -1,5 +1,6 @@
 {
 	"grain": { "name": "RESOURCE_GRAIN_NAME" },
 	"wood": { "name": "RESOURCE_WOOD_NAME" },
+	"salt": { "name": "RESOURCE_SALT_NAME" },
 	"silver": { "name": "RESOURCE_SILVER_NAME", "needs_storage": false }
 }

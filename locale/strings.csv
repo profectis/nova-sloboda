@@ -6,19 +6,116 @@ BUILDING_FIELD_INFO,,"Needs one family. Sown in spring, brings {harvest} grain i
 BUILDING_FIELD_NAME,,Field,
 BUILDING_GRANARY_INFO,,Keeps {storage} more of every good. Without it a large harvest spoils.,
 BUILDING_GRANARY_NAME,,Granary,
-BUILDING_KHATA_INFO,,"A home for one family. Heated with wood in winter. A free khata attracts newcomers.",
+BUILDING_KHATA_INFO,,A home for one family. Heated with wood in winter. A free khata attracts newcomers.,
 BUILDING_KHATA_NAME,,Khata,
 BUILDING_WOODCUTTER_INFO,,Needs one family and forest nearby. Brings up to {produces} wood per season.,
 BUILDING_WOODCUTTER_NAME,,Woodcutter,
+CARD_BOUNDARY_A,,They shall build one fence together,[MT] Хай разом ставлять один тин
+CARD_BOUNDARY_A_RESULT,,On the third day they share their bacon.,[MT] На третій день вони ділять сало.
+CARD_BOUNDARY_B,,They shall sort it out themselves,[MT] Хай розбираються самі
+CARD_BOUNDARY_B_RESULT,,The stone moves twice more.,[MT] Камінь пересувається ще двічі.
+CARD_BOUNDARY_TEXT,,"Hryts says that the boundary stone has moved. Panas says that stones do not walk. Both have brought witnesses, and both have brought sticks.","[MT] Гриць каже, що межовий камінь пересунувся. Панас каже, що каміння не ходить. Обидва привели свідків, і обидва принесли палиці."
+CARD_BOUNDARY_TITLE,,Three steps of land,[MT] Три кроки землі
+CARD_CAROLS_A,,Fill their sacks,[MT] Наповнити їм торби
+CARD_CAROLS_A_RESULT,,"The goat falls over, dies, and gets up again. As it should.","[MT] Коза падає, помирає і знову встає. Як годиться."
+CARD_CAROLS_B,,Sing along,[MT] Підспівати
+CARD_CAROLS_B_RESULT,,It costs nothing and warms a little.,"[MT] Нічого не коштує, а трохи гріє."
+CARD_CAROLS_TEXT,,"Bells and laughter in the snow. The children go from khata to khata with a star on a stick, and one of them is dressed up as a goat.","[MT] Дзвіночки й сміх на снігу. Діти ходять від хати до хати зі зіркою на палиці, а один перебраний за козу."
+CARD_CAROLS_TITLE,,Carol singers,[MT] Колядники
+CARD_EASTER_A,,Bake paska for everyone,[MT] Спекти паску для всіх
+CARD_EASTER_A_RESULT,,The baskets smell so good that the blessing seems very long.,"[MT] Кошики пахнуть так смачно, що освячення здається дуже довгим."
+CARD_EASTER_B,,Each family for itself,[MT] Кожна родина собі
+CARD_EASTER_B_RESULT,,The eggs are beautiful all the same.,[MT] Писанки однаково гарні.
+CARD_EASTER_TEXT,,"Onion skins, beeswax and a steady hand. Every family has its own pattern, and every family thinks that the others copied it.","[MT] Цибулиння, бджолиний віск і тверда рука. У кожної родини свій візерунок, і кожна думає, що решта його підгледіли."
+CARD_EASTER_TITLE,,Easter eggs,[MT] Писанки
+CARD_FLOOD_A,,Build a dam of logs and earth,[MT] Насипати гатку з колод і землі
+CARD_FLOOD_A_RESULT,,The dam holds.,[MT] Гатка тримається.
+CARD_FLOOD_B,,Carry the sacks uphill,[MT] Носити мішки на пагорб
+CARD_FLOOD_B_RESULT,,Not everything stayed dry.,[MT] Не все лишилося сухим.
+CARD_FLOOD_TEXT,,"The snow has melted all at once. The stream is as wide as a river, and it is still rising.","[MT] Сніг розтав за один раз. Струмок широкий, як річка, і вода ще прибуває."
+CARD_FLOOD_TITLE,,High water,[MT] Повінь
+CARD_HARVEST_WREATH_A,,"Open the barrels, fill the tables","[MT] Відкоркувати бочки, накрити столи"
+CARD_HARVEST_WREATH_A_RESULT,,Even Panas dances.,[MT] Танцює навіть Панас.
+CARD_HARVEST_WREATH_B,,Hang up the wreath and give thanks,[MT] Повісити вінок і подякувати
+CARD_HARVEST_WREATH_B_RESULT,,It hangs over the door until spring.,[MT] Він висить над дверима до весни.
+CARD_HARVEST_WREATH_TEXT,,"The last sheaf is in. The women have woven a wreath from it and are carrying it through the sloboda, singing.",[MT] Останній сніп зібрано. Жінки сплели з нього вінок і зі співом несуть його через слободу.
+CARD_HARVEST_WREATH_TITLE,,The harvest wreath,[MT] Обжинковий вінок
+CARD_KUPALA_A,,A fire that can be seen in Poltava,"[MT] Вогонь, що видно аж у Полтаві"
+CARD_KUPALA_A_RESULT,,Two pairs jump hand in hand. The wreaths float a long way.,"[MT] Дві пари стрибають, узявшись за руки. Вінки пливуть далеко."
+CARD_KUPALA_B,,A small fire will do,[MT] Вистачить і малого вогнища
+CARD_KUPALA_B_RESULT,,It is still the shortest night.,[MT] Ніч однаково найкоротша.
+CARD_KUPALA_TEXT,,"The shortest night of the year. The girls are weaving wreaths, the boys are carrying wood, and everybody claims to know where the fern blooms.","[MT] Найкоротша ніч року. Дівчата плетуть вінки, хлопці носять дрова, і кожен запевняє, що знає, де цвіте папороть."
+CARD_KUPALA_TITLE,,Kupala night,[MT] Ніч на Купала
+CARD_LIRNYK_A,,Give both of them bread and a warm corner,[MT] Дати обом хліба й теплий куток
+CARD_LIRNYK_A_RESULT,,In the evening nobody goes home early.,[MT] Увечері ніхто не йде додому рано.
+CARD_LIRNYK_B,,Listen to one song,[MT] Послухати одну пісню
+CARD_LIRNYK_B_RESULT,,"He sings, bows and moves on.","[MT] Він співає, кланяється й рушає далі."
+CARD_LIRNYK_TEXT,,A blind man with a hurdy-gurdy sits down by the road. His boy guide says that he knows a song for every village between here and Chernihiv.,"[MT] Сліпий чоловік із лірою сідає край дороги. Хлопчик-поводир каже, що він знає пісню для кожного села звідси до Чернігова."
+CARD_LIRNYK_TITLE,,The old lirnyk,[MT] Старий лірник
+CARD_LONG_WINTER_A,,Buy grain in the next village,[MT] Купити збіжжя в сусідньому селі
+CARD_LONG_WINTER_A_RESULT,,Two sledges come back full.,[MT] Двоє саней вертаються повні.
+CARD_LONG_WINTER_B,,Ration the grain,[MT] Ділити зерно ощадливо
+CARD_LONG_WINTER_B_RESULT,,"Thin soup, and long evenings.",[MT] Рідка юшка й довгі вечори.
+CARD_LONG_WINTER_TEXT,,"Snow lies deep. Old Ostap swears that the storks will be late this year, and Ostap is seldom wrong about the weather.","[MT] Сніг лежить глибокий. Старий Остап присягається, що лелеки цього року запізняться, а щодо погоди Остап рідко помиляється."
+CARD_LONG_WINTER_TITLE,,A long winter,[MT] Довга зима
+CARD_MILLSTONE_A,,Give her the beams,[MT] Дати їй балки
+CARD_MILLSTONE_A_RESULT,,"Soon there is fresh flour, and a queue in front of Odarka's door.",[MT] Невдовзі є свіже борошно й черга під Одарчиними дверима.
+CARD_MILLSTONE_B,,There is no wood to spare,[MT] Зайвого дерева немає
+CARD_MILLSTONE_B_RESULT,,Odarka says nothing. That is worse.,[MT] Одарка мовчить. Це ще гірше.
+CARD_MILLSTONE_TEXT,,"The widow Odarka has bought a millstone in Poltava. She says that she can run a mill as well as any man, if only somebody helped her with the beams.","[MT] Вдова Одарка купила в Полтаві жорно. Каже, що дасть раду млинові не гірше за чоловіка, аби лиш хтось допоміг із балками."
+CARD_MILLSTONE_TITLE,,Odarka's millstone,[MT] Одарчине жорно
+CARD_RUNAWAY_OX_A,,Pay Panas for his rye,[MT] Заплатити Панасові за жито
+CARD_RUNAWAY_OX_A_RESULT,,"Panas is content, and so is the ox.","[MT] Панас задоволений, віл також."
+CARD_RUNAWAY_OX_B,,An ox is an ox,[MT] Віл є віл
+CARD_RUNAWAY_OX_B_RESULT,,Panas grumbles for weeks.,[MT] Панас бурчить кілька тижнів.
+CARD_RUNAWAY_OX_TEXT,,The ox Siryi has broken his rope and stands in the middle of Panas's rye. He is chewing and does not look sorry.,[MT] Віл Сірий обірвав мотузку й стоїть посеред Панасового жита. Жує собі й зовсім не кається.
+CARD_RUNAWAY_OX_TITLE,,The runaway ox,[MT] Віл-утікач
+CARD_STORKS_A,,Put up a pole with an old cartwheel,[MT] Поставити стовп зі старим колесом
+CARD_STORKS_A_RESULT,,The storks move after three days. Nobody knows who told them.,"[MT] За три дні лелеки перебираються. Хто їм сказав, ніхто не знає."
+CARD_STORKS_B,,Leave them where they are,"[MT] Лишити їх, де є"
+CARD_STORKS_B_RESULT,,The owner cooks outside until summer.,[MT] Господар до літа варить надворі.
+CARD_STORKS_TEXT,,A pair of storks is building a nest right beside a chimney. The children say it brings luck. The owner of the khata says it brings a fire.,"[MT] Пара лелек мостить гніздо просто біля димаря. Діти кажуть, що це на щастя. Господар хати каже, що це на пожежу."
+CARD_STORKS_TITLE,,Storks on the roof,[MT] Лелеки на даху
+CARD_SWARM_A,,Share the honey,[MT] Поділити мед
+CARD_SWARM_A_RESULT,,The children are sticky for days.,[MT] Діти липкі ще кілька днів.
+CARD_SWARM_B,,Sell the wax and the honey,[MT] Продати віск і мед
+CARD_SWARM_B_RESULT,,A trader pays well for clean wax.,[MT] Купець добре платить за чистий віск.
+CARD_SWARM_TEXT,,A swarm hangs in the old linden tree like a brown beard. Ostap says that whoever stays calm will have honey.,"[MT] Рій висить на старій липі, мов руда борода. Остап каже: хто спокійний, той матиме мед."
+CARD_SWARM_TITLE,,A swarm of bees,[MT] Бджолиний рій
+CARD_TINSMITH_A,,Offer them a free khata,[MT] Запропонувати їм вільну хату
+CARD_TINSMITH_A_RESULT,,By the evening Leib has mended half of the kettles.,[MT] До вечора Лейб полагодив половину казанів.
+CARD_TINSMITH_B,,Pay him for the kettles,[MT] Заплатити йому за казани
+CARD_TINSMITH_B_RESULT,,Not one of them leaks any more.,[MT] Жоден більше не протікає.
+CARD_TINSMITH_C,,Wish them a good journey,[MT] Побажати доброї дороги
+CARD_TINSMITH_TEXT,,"Leib mends kettles, and he can tell from the sound of a pot who dropped it. He travels with his wife and three children, and they are tired of the road.","[MT] Лейб лагодить казани й за звуком горщика вгадує, хто його впустив. Він мандрує з дружиною та трьома дітьми, і всі вже втомилися від дороги."
+CARD_TINSMITH_TITLE,,Leib the tinsmith,[MT] Бляхар Лейб
+CARD_WEDDING_A,,Bake for the whole sloboda,[MT] Спекти на всю слободу
+CARD_WEDDING_A_RESULT,,They dance until the morning.,[MT] Танцюють до самого ранку.
+CARD_WEDDING_B,,A quiet wedding among friends,[MT] Тихе весілля серед своїх
+CARD_WEDDING_B_RESULT,,"A small table, and warm words.",[MT] Невеликий стіл і теплі слова.
+CARD_WEDDING_TEXT,,"Marusia and Ivas want to marry before the first snow. The women are already talking about the korovai, and somebody has gone to look for kalyna branches.","[MT] Маруся та Івась хочуть побратися до першого снігу. Жінки вже гомонять про коровай, а хтось пішов шукати гілки калини."
+CARD_WEDDING_TITLE,,A wedding,[MT] Весілля
+CARD_WOLVES_A,,Keep fires burning at night,[MT] Палити вночі вогнища
+CARD_WOLVES_A_RESULT,,After a week the tracks lead away.,[MT] За тиждень сліди ведуть геть.
+CARD_WOLVES_B,,Take the animals into the khaty,[MT] Забрати худобу до хат
+CARD_WOLVES_B_RESULT,,"Everybody is safe, but nobody sleeps well next to an ox.","[MT] Усі цілі, але поруч із волом добре не поспиш."
+CARD_WOLVES_TEXT,,"Tracks around the last khata, larger than a hand. In the night the oxen did not stop lowing.","[MT] Довкола крайньої хати сліди, більші за долоню. Уночі воли не переставали ревти."
+CARD_WOLVES_TITLE,,Wolves,[MT] Вовки
 CONTENTMENT_CHANGING,,{now} → {target},
 CONTENTMENT_NOW,,{now},
-CONTENTMENT_TITLE,,"Contentment. Newcomers only come if it is high enough.",
+CONTENTMENT_TITLE,,Contentment. Newcomers only come if it is high enough.,
 DEMOLISH_BACK,,Demolish: {name}. You get back: {goods}.,
 DEMOLISH_HINT,,Click a building to demolish it. Half of its cost comes back.,
 DEMOLISH_NAME,,Demolish,
 DEMOLISH_NOTHING_BACK,,Demolish: {name},
+EFFECT_BURNS,,may burn: {name},[MT] може згоріти: {name}
+EFFECT_CONTENTMENT,,contentment,[MT] вдоволення
+EFFECT_FAMILIES,,family,[MT] родина
+EFFECT_GOODS,,of all goods,[MT] усього добра
+EFFECT_STANDING,,standing with the Sich,[MT] повага на Січі
+EFFECT_THREAT,,Protection {protection} against {threat},[MT] Захист {protection} проти {threat}
 END_ARRIVED,,Moved in: {count},
-END_CHAPTER,,"The years {from} to {to} are over.",
+END_CHAPTER,,The years {from} to {to} are over.,
 END_FAMILIES,,Families at the start: {start}. Living here now: {now}.,
 END_GROWN_TITLE,,The sloboda has grown,
 END_HELD_TITLE,,The sloboda has held on,
@@ -39,6 +136,18 @@ FREEDOM_END,,End the freedom …,
 FREEDOM_UNTIL,,Free from dues until spring {year},
 GAME_SUBTITLE,,A free settlement at the edge of the steppe,
 GAME_TITLE,,Sloboda,
+GUEST_GUIDE_INFO,,Half the risk for a valka,[MT] Удвічі менший ризик для валки
+GUEST_GUIDE_NAME,,The steppe guide,[MT] Степовий провідник
+GUEST_HORSE_BREEDER_INFO,,Shows you how to run a zymivnyk,[MT] Навчає вести зимівник
+GUEST_HORSE_BREEDER_NAME,,The horse breeder,[MT] Конярик
+GUEST_KOBZAR_INFO,,Songs and news,[MT] Пісні й новини
+GUEST_KOBZAR_NAME,,The kobzar,[MT] Кобзар
+GUEST_SCRIBE_INFO,,Dues 20 % lower,[MT] Податки нижчі на 20 %
+GUEST_SCRIBE_NAME,,The scribe,[MT] Писар
+GUEST_SMITH_INFO,,Building costs 25 % less,[MT] Будівництво дешевше на 25 %
+GUEST_SMITH_NAME,,The smith,[MT] Коваль
+GUEST_VETERAN_INFO,,Protection +50 %,[MT] Захист +50 %
+GUEST_VETERAN_NAME,,The veteran,[MT] Ветеран
 HUD_AMOUNT,,{name}: {amount},
 HUD_CANCEL,,Cancel,
 HUD_DATE,,"{season} {year}, day {day}",
@@ -64,8 +173,11 @@ MENU_QUIT_TITLE,,Quit,
 MENU_SAVE,,Save game,
 MESSAGE_ARRIVED,MESSAGE_ARRIVED_PLURAL,{count} family has moved in.,
 ,,{count} families have moved in.,
+MESSAGE_BURNED,,Burned down: {name},[MT] Згоріло: {name}
 MESSAGE_DUES,,The dues are paid: {amount} silver.,
 MESSAGE_FREEDOM_OVER,,The free years are over. From autumn on the families pay dues.,
+MESSAGE_GUEST_LEFT,,{name} moves on and thanks you for bread and salt.,[MT] {name} рушає далі й дякує за хліб-сіль.
+MESSAGE_GUEST_STAYED,,{name} likes it here and stays for good.,[MT] {name} уподобав це місце й лишається назавжди.
 MESSAGE_HARVEST,,The harvest is in: {stored} grain.,
 MESSAGE_HARVEST_SPOILED,,"The harvest is in: {stored} grain. {spoiled} spoiled, there was no room.",
 MESSAGE_LEFT_COLD,,A family has left its cold khata.,
@@ -73,6 +185,7 @@ MESSAGE_LEFT_HOMELESS,,A family without a home has left.,
 MESSAGE_LEFT_HUNGER,,A hungry family has left.,
 MESSAGE_LOADED,,Game loaded.,
 MESSAGE_LOAD_FAILED,,This saved game cannot be read.,
+MESSAGE_LOST,,Lost: {goods},[MT] Втрачено: {goods}
 MESSAGE_SAVED,,Game saved.,
 MESSAGE_SAVE_FAILED,,The game could not be saved.,
 MESSAGE_START,,Spring has come. Prepare for the winter: homes for everyone and enough grain and wood. Press Space to begin.,
@@ -87,10 +200,12 @@ NEED_FREEDOM_MET,,Free from dues,
 NEED_FREEDOM_MISSING,,Dues to pay,
 NEED_HOME_MET,,Homes for everyone,
 NEED_HOME_MISSING,,Families without a khata,
+NEED_MOOD_MET,,What people talk about,[MT] Про що гомонять люди
+NEED_MOOD_MISSING,,Worries,[MT] Клопоти
 NEED_WARMTH_MET,,No one freezes,
 NEED_WARMTH_MISSING,,Cold khaty,
 NEWCOMERS_NONE,,Nobody wants to move here now,
-NEWCOMERS_WILLING,,"Newcomers next season: up to {count}. Free khaty: {free}.",
+NEWCOMERS_WILLING,,Newcomers next season: up to {count}. Free khaty: {free}.,
 OUTLOOK_COLD,,"Firewood lasts until {season}, day {day}",
 OUTLOOK_COLD_FINE,,Firewood is enough for the khaty,
 OUTLOOK_HOMELESS,,Families without a khata: {count},
@@ -108,8 +223,10 @@ REASON_NEAR_TERRAIN,,No forest nearby,
 REASON_NO_FAMILY,,No free family to work here,
 REASON_OCCUPIED,,Something is already here,
 REASON_OUTSIDE,,Outside of the map,
+REASON_PERMIT,,Nobody here knows how to run this yet,[MT] Тут ще ніхто не вміє цього робити
 REASON_TERRAIN,,Only meadow can be built on,
 RESOURCE_GRAIN_NAME,,Grain,
+RESOURCE_SALT_NAME,,Salt,[MT] Сіль
 RESOURCE_SILVER_NAME,,Silver,
 RESOURCE_WOOD_NAME,,Wood,
 SEASON_AUTUMN,,Autumn,

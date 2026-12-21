@@ -1,0 +1,8 @@
+{
+	"veteran": { "name": "GUEST_VETERAN_NAME", "info": "GUEST_VETERAN_INFO", "bonus_percent": { "defence": 50 } },
+	"kobzar": { "name": "GUEST_KOBZAR_NAME", "info": "GUEST_KOBZAR_INFO" },
+	"smith": { "name": "GUEST_SMITH_NAME", "info": "GUEST_SMITH_INFO", "bonus_percent": { "cost": -25 } },
+	"guide": { "name": "GUEST_GUIDE_NAME", "info": "GUEST_GUIDE_INFO", "bonus_percent": { "risk": -50 } },
+	"horse_breeder": { "name": "GUEST_HORSE_BREEDER_NAME", "info": "GUEST_HORSE_BREEDER_INFO", "permit": "livestock" },
+	"scribe": { "name": "GUEST_SCRIBE_NAME", "info": "GUEST_SCRIBE_INFO", "bonus_percent": { "dues": -20 } }
+}

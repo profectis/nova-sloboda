@@ -171,6 +171,24 @@ func goods_text(goods: Dictionary) -> String:
 	return ", ".join(parts)
 
 
+## The second line of a choice on a card: everything it costs and brings.
+func effects_text(choice: Dictionary, protection: int) -> String:
+	var parts := PackedStringArray()
+	if choice.threat > 0:
+		parts.append(tr("EFFECT_THREAT").format({ "protection": protection, "threat": choice.threat }))
+	for goods: Array in [[choice.cost, "-"], [choice.gain, "+"]]:
+		for id: String in goods[0]:
+			parts.append("%s%d %s" % [goods[1], goods[0][id], tr(_resources[id].name)])
+	for field: String in ["contentment", "standing", "families"]:
+		if choice[field] != 0:
+			parts.append("%+d " % choice[field] + tr("EFFECT_" + field.to_upper()))
+	if choice.threat == 0 and choice.loses_percent > 0:
+		parts.append("-%d %% %s" % [choice.loses_percent, tr("EFFECT_GOODS")])
+	if choice.threat == 0 and not choice.burns.is_empty():
+		parts.append(tr("EFFECT_BURNS").format({ "name": tr(_buildings[choice.burns].name) }))
+	return ", ".join(parts)
+
+
 func _refresh_outlook(settlement: Settlement) -> void:
 	var forecast := settlement.forecast()
 	for trouble: String in _outlook:
@@ -190,7 +208,7 @@ func _refresh_contentment(settlement: Settlement) -> void:
 	var points := settlement.contentment_points()
 	var all := PackedStringArray()
 	var missing := PackedStringArray()
-	for need: String in Contentment.NEEDS:
+	for need: String in Contentment.NEEDS + [Contentment.MOOD]:
 		if points[need] != 0:
 			var line := "%+d  %s" % [points[need], tr("NEED_%s_%s" % [need.to_upper(), "MET" if points[need] > 0 else "MISSING"])]
 			all.append(line)

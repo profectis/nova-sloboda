@@ -8,6 +8,7 @@ const WARMTH := "warmth"
 const COMMUNITY := "community"
 const FREEDOM := "freedom"
 const NEEDS: Array[String] = [HOME, FOOD, WARMTH, COMMUNITY, FREEDOM]
+const MOOD := "mood" ## Passing joys and worries, not a need of its own
 
 const HIGHEST := 100
 

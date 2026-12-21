@@ -13,6 +13,9 @@ func test_unknown_resources_are_reported() -> void:
 	var data := GameData.new()
 	data.load_all("res://tests/fixtures/unknown_resource")
 	check_eq(data.errors, PackedStringArray([
+		"res://tests/fixtures/unknown_resource/events/daily_life.json: visit.choices[0].cost.beer is not a resource from resources.json",
+		"res://tests/fixtures/unknown_resource/events/daily_life.json: visit.choices[0].guest is not from guests.json",
+		"res://tests/fixtures/unknown_resource/events: visit.next is not a card: nothing",
 		"res://tests/fixtures/unknown_resource/buildings.json: hut.cost.wod is not a resource from resources.json",
 		"res://tests/fixtures/unknown_resource/start_places.json: village.stock.gold is not a resource from resources.json",
 	]), "errors")
@@ -30,11 +33,19 @@ func test_all_names_have_an_english_text() -> void:
 
 	var data := GameData.new()
 	data.load_all()
-	for table: Dictionary in [data.resources, data.buildings, data.start_places]:
+	for table: Dictionary in [data.resources, data.buildings, data.start_places, data.guests]:
 		for id: String in table:
 			_check_text(texts, table[id].name)
 			if table[id].has("info"):
 				_check_text(texts, table[id].info)
+	for id: String in data.cards:
+		var card: Dictionary = data.cards[id]
+		_check_text(texts, card.title)
+		_check_text(texts, card.text)
+		for choice: Dictionary in card.choices:
+			for field: String in ["text", "result", "defeat"]:
+				if not choice[field].is_empty():
+					_check_text(texts, choice[field])
 
 
 func _check_text(texts: Dictionary, key: String) -> void:

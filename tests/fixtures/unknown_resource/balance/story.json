@@ -1,0 +1,13 @@
+{
+	"first_day": 12,
+	"days_between": 24,
+	"chance_percent": 8,
+	"certain_after_days": 6,
+	"defeat_contentment": 8,
+	"defeat_days": 40,
+	"guest_days": 30,
+	"most_standing": 20,
+	"help_standing": 8,
+	"help_defence": 5,
+	"stay_standing": 12
+}

@@ -12,6 +12,7 @@ const Placement := preload("res://core/placement.gd")
 const SaveFiles := preload("res://game/save_files.gd")
 const Settlement := preload("res://core/settlement.gd")
 const SettlementView := preload("res://game/world/settlement_view.gd")
+const Story := preload("res://game/story.gd")
 const UiTheme := preload("res://game/ui/ui_theme.gd")
 const VillageLife := preload("res://game/world/village_life.gd")
 
@@ -89,6 +90,8 @@ func load_game(slot: String) -> void:
 	hud.show_message(tr("MESSAGE_LOADED"))
 	if chapter.is_over():
 		_open_end()
+	else:
+		_open_card()
 
 
 func save_game() -> void:
@@ -151,6 +154,8 @@ func run_day() -> void:
 	if chapter.is_over():
 		choose_tool("")
 		_open_end()
+	else:
+		_open_card()
 
 
 # --- Dialogs ---
@@ -207,9 +212,45 @@ func _open_end() -> void:
 	for trouble: String in chapter.left:
 		lines.append(tr("END_LEFT_" + trouble.to_upper()).format({ "count": chapter.left[trouble] }))
 	_open_dialog(tr(title), "\n".join(lines), {
-		tr("END_PLAY_ON"): func() -> void: chapter.plays_on = true,
+		tr("END_PLAY_ON"): _play_on,
 		tr("MENU_NEW"): _begin_new_game,
 	}, false)
+
+
+func _play_on() -> void:
+	chapter.plays_on = true
+	_open_card()
+
+
+## Shows the card that waits for an answer, if there is one.
+func _open_card() -> void:
+	if chapter.story.open_card.is_empty():
+		return
+	var card: Dictionary = _data.cards[chapter.story.open_card]
+	var options := {}
+	for i: int in card.choices.size():
+		var choice: Dictionary = card.choices[i]
+		var effects := hud.effects_text(choice, chapter.story.protection())
+		var text := tr(choice.text) + ("\n" + effects if effects else "")
+		options[text] = _answer_card.bind(i) if chapter.story.can_choose(choice) else Callable()
+	_open_dialog(tr(card.title), _fill(card.text), options, false)
+
+
+func _answer_card(index: int) -> void:
+	var outcome := chapter.choose(index)
+	if not outcome.text.is_empty():
+		hud.show_message(_fill(outcome.text), outcome.is_bad)
+	if not outcome.burned.is_empty():
+		hud.show_message(tr("MESSAGE_BURNED").format({ "name": tr(_data.buildings[outcome.burned].name) }), true)
+	if not outcome.lost.is_empty():
+		hud.show_message(tr("MESSAGE_LOST").format({ "goods": hud.goods_text(outcome.lost) }), true)
+	_refresh()
+
+
+## Texts of cards can use these values.
+func _fill(key: String) -> String:
+	return tr(key).format({ "year": chapter.settlement.calendar.year, "place": tr(chapter.place.name),
+			"families": chapter.settlement.families })
 
 
 func _ask_for_new_game() -> void:
@@ -399,3 +440,5 @@ func _report(event: Dictionary) -> void:
 			hud.show_message(tr("MESSAGE_DUES").format({ "amount": event.amount }))
 		Settlement.EVENT_FREEDOM_OVER:
 			hud.show_message(tr("MESSAGE_FREEDOM_OVER"))
+		Story.EVENT_GUEST_LEFT, Story.EVENT_GUEST_STAYED:
+			hud.show_message(tr("MESSAGE_" + event.kind.to_upper()).format({ "name": tr(_data.guests[event.guest].name) }))

@@ -1,0 +1,123 @@
+{
+	"wedding": {
+		"title": "CARD_WEDDING_TITLE", "text": "CARD_WEDDING_TEXT",
+		"seasons": ["autumn"], "min_families": 6, "pause_years": 3,
+		"choices": [
+			{ "text": "CARD_WEDDING_A", "result": "CARD_WEDDING_A_RESULT", "cost": { "grain": 15 }, "contentment": 8, "days": 40 },
+			{ "text": "CARD_WEDDING_B", "result": "CARD_WEDDING_B_RESULT", "contentment": 3, "days": 20 }
+		]
+	},
+	"runaway_ox": {
+		"title": "CARD_RUNAWAY_OX_TITLE", "text": "CARD_RUNAWAY_OX_TEXT",
+		"seasons": ["spring", "summer"], "min_families": 4, "pause_years": 3,
+		"choices": [
+			{ "text": "CARD_RUNAWAY_OX_A", "result": "CARD_RUNAWAY_OX_A_RESULT", "cost": { "grain": 5 }, "contentment": 4, "days": 30 },
+			{ "text": "CARD_RUNAWAY_OX_B", "result": "CARD_RUNAWAY_OX_B_RESULT", "contentment": -2, "days": 20 }
+		]
+	},
+	"lirnyk": {
+		"title": "CARD_LIRNYK_TITLE", "text": "CARD_LIRNYK_TEXT",
+		"min_families": 4, "pause_years": 2,
+		"choices": [
+			{ "text": "CARD_LIRNYK_A", "result": "CARD_LIRNYK_A_RESULT", "cost": { "grain": 6 }, "contentment": 6, "days": 30 },
+			{ "text": "CARD_LIRNYK_B", "result": "CARD_LIRNYK_B_RESULT", "contentment": 2, "days": 15 }
+		]
+	},
+	"storks": {
+		"title": "CARD_STORKS_TITLE", "text": "CARD_STORKS_TEXT",
+		"seasons": ["spring"], "pause_years": 4,
+		"choices": [
+			{ "text": "CARD_STORKS_A", "result": "CARD_STORKS_A_RESULT", "cost": { "wood": 3 }, "contentment": 6, "days": 40 },
+			{ "text": "CARD_STORKS_B", "result": "CARD_STORKS_B_RESULT", "contentment": 2, "days": 20 }
+		]
+	},
+	"millstone": {
+		"title": "CARD_MILLSTONE_TITLE", "text": "CARD_MILLSTONE_TEXT",
+		"min_families": 7,
+		"choices": [
+			{ "text": "CARD_MILLSTONE_A", "result": "CARD_MILLSTONE_A_RESULT", "cost": { "wood": 8 }, "contentment": 7, "days": 60 },
+			{ "text": "CARD_MILLSTONE_B", "result": "CARD_MILLSTONE_B_RESULT", "contentment": -2, "days": 20 }
+		]
+	},
+	"kupala": {
+		"title": "CARD_KUPALA_TITLE", "text": "CARD_KUPALA_TEXT",
+		"seasons": ["summer"], "pause_years": 2,
+		"choices": [
+			{ "text": "CARD_KUPALA_A", "result": "CARD_KUPALA_A_RESULT", "cost": { "wood": 6 }, "contentment": 7, "days": 30 },
+			{ "text": "CARD_KUPALA_B", "result": "CARD_KUPALA_B_RESULT", "contentment": 2, "days": 15 }
+		]
+	},
+	"carols": {
+		"title": "CARD_CAROLS_TITLE", "text": "CARD_CAROLS_TEXT",
+		"seasons": ["winter"], "pause_years": 2,
+		"choices": [
+			{ "text": "CARD_CAROLS_A", "result": "CARD_CAROLS_A_RESULT", "cost": { "grain": 8 }, "contentment": 7, "days": 30 },
+			{ "text": "CARD_CAROLS_B", "result": "CARD_CAROLS_B_RESULT", "contentment": 2, "days": 15 }
+		]
+	},
+	"long_winter": {
+		"title": "CARD_LONG_WINTER_TITLE", "text": "CARD_LONG_WINTER_TEXT",
+		"seasons": ["winter"], "game_year": 2, "pause_years": 4,
+		"choices": [
+			{ "text": "CARD_LONG_WINTER_A", "result": "CARD_LONG_WINTER_A_RESULT", "cost": { "silver": 4 }, "gain": { "grain": 24 } },
+			{ "text": "CARD_LONG_WINTER_B", "result": "CARD_LONG_WINTER_B_RESULT", "contentment": -4, "days": 25 }
+		]
+	},
+	"wolves": {
+		"title": "CARD_WOLVES_TITLE", "text": "CARD_WOLVES_TEXT",
+		"seasons": ["winter"], "min_families": 5, "pause_years": 3,
+		"choices": [
+			{ "text": "CARD_WOLVES_A", "result": "CARD_WOLVES_A_RESULT", "cost": { "wood": 6 } },
+			{ "text": "CARD_WOLVES_B", "result": "CARD_WOLVES_B_RESULT", "contentment": -3, "days": 15 }
+		]
+	},
+	"easter": {
+		"title": "CARD_EASTER_TITLE", "text": "CARD_EASTER_TEXT",
+		"seasons": ["spring"], "game_year": 2, "pause_years": 2,
+		"choices": [
+			{ "text": "CARD_EASTER_A", "result": "CARD_EASTER_A_RESULT", "cost": { "grain": 6 }, "contentment": 6, "days": 30 },
+			{ "text": "CARD_EASTER_B", "result": "CARD_EASTER_B_RESULT", "contentment": 2, "days": 15 }
+		]
+	},
+	"tinsmith": {
+		"title": "CARD_TINSMITH_TITLE", "text": "CARD_TINSMITH_TEXT",
+		"min_families": 7, "game_year": 2, "pause_years": 4,
+		"choices": [
+			{ "text": "CARD_TINSMITH_A", "result": "CARD_TINSMITH_A_RESULT", "families": 1, "contentment": 4, "days": 30 },
+			{ "text": "CARD_TINSMITH_B", "result": "CARD_TINSMITH_B_RESULT", "cost": { "silver": 1 }, "contentment": 5, "days": 30 },
+			{ "text": "CARD_TINSMITH_C" }
+		]
+	},
+	"swarm": {
+		"title": "CARD_SWARM_TITLE", "text": "CARD_SWARM_TEXT",
+		"seasons": ["summer"], "pause_years": 3,
+		"choices": [
+			{ "text": "CARD_SWARM_A", "result": "CARD_SWARM_A_RESULT", "contentment": 5, "days": 30 },
+			{ "text": "CARD_SWARM_B", "result": "CARD_SWARM_B_RESULT", "gain": { "silver": 2 } }
+		]
+	},
+	"flood": {
+		"title": "CARD_FLOOD_TITLE", "text": "CARD_FLOOD_TEXT",
+		"seasons": ["spring"], "game_year": 2, "pause_years": 4,
+		"choices": [
+			{ "text": "CARD_FLOOD_A", "result": "CARD_FLOOD_A_RESULT", "cost": { "wood": 8 } },
+			{ "text": "CARD_FLOOD_B", "result": "CARD_FLOOD_B_RESULT", "loses_percent": 8 }
+		]
+	},
+	"boundary": {
+		"title": "CARD_BOUNDARY_TITLE", "text": "CARD_BOUNDARY_TEXT",
+		"seasons": ["spring", "autumn"], "min_families": 6, "pause_years": 3,
+		"choices": [
+			{ "text": "CARD_BOUNDARY_A", "result": "CARD_BOUNDARY_A_RESULT", "cost": { "wood": 4 }, "contentment": 5, "days": 40 },
+			{ "text": "CARD_BOUNDARY_B", "result": "CARD_BOUNDARY_B_RESULT", "contentment": -2, "days": 20 }
+		]
+	},
+	"harvest_wreath": {
+		"title": "CARD_HARVEST_WREATH_TITLE", "text": "CARD_HARVEST_WREATH_TEXT",
+		"seasons": ["autumn"], "building": "field", "pause_years": 2,
+		"choices": [
+			{ "text": "CARD_HARVEST_WREATH_A", "result": "CARD_HARVEST_WREATH_A_RESULT", "cost": { "grain": 10 }, "contentment": 8, "days": 40 },
+			{ "text": "CARD_HARVEST_WREATH_B", "result": "CARD_HARVEST_WREATH_B_RESULT", "contentment": 3, "days": 20 }
+		]
+	}
+}

@@ -11,6 +11,7 @@ const NUMBER := "number"
 const WHOLE_NUMBER := "whole number"
 const FLAG := "flag" ## true or false
 const AMOUNTS := "amounts" ## IDs with whole numbers from 0
+const CHANGES := "changes" ## IDs with whole numbers, also below 0
 const TEXTS := "texts" ## list of texts
 const TEXT_BY_ID := "text by id"
 const RECORD := "record"
@@ -129,14 +130,14 @@ func _check_value(value: Variant, source: String, where: String, rule: Dictionar
 			for id: String in value:
 				texts[id] = _check_text(value[id], source, "%s.%s" % [where, id])
 			return texts
-		AMOUNTS:
+		AMOUNTS, CHANGES:
 			if not value is Dictionary:
 				add_error(source, where, "must be an object in { }")
 				return {}
 			var amounts := {}
 			for id: String in value:
 				amounts[id] = _check_number(value[id], source, "%s.%s" % [where, id],
-						{ "type": WHOLE_NUMBER, "min": 0 })
+						{ "type": WHOLE_NUMBER, "min": 0 } if rule.type == AMOUNTS else { "type": WHOLE_NUMBER })
 			return amounts
 		_:
 			return _check_number(value, source, where, rule)

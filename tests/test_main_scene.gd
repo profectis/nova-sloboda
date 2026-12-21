@@ -108,12 +108,16 @@ func test_untouched_game_does_not_replace_the_autosave() -> void:
 
 func test_every_shown_text_exists() -> void:
 	var shown := PackedStringArray()
-	for reason: String in ["outside", "terrain", "occupied", "near_terrain", "no_family", "cost", "limit"]:
+	for reason: String in ["outside", "terrain", "occupied", "near_terrain", "no_family", "cost", "limit", "permit"]:
 		shown.append("REASON_" + reason.to_upper())
 	for trouble in Main.Settlement.TROUBLES:
 		for key: String in ["OUTLOOK_%s", "OUTLOOK_%s_FINE", "MESSAGE_WARNING_%s", "MESSAGE_LEFT_%s", "END_LEFT_%s"]:
 			shown.append(key % trouble.to_upper())
-	for need: String in Contentment.NEEDS:
+	for effect: String in ["contentment", "standing", "families"]:
+		shown.append("EFFECT_" + effect.to_upper())
+	for kind: String in ["guest_left", "guest_stayed"]:
+		shown.append("MESSAGE_" + kind.to_upper())
+	for need: String in Contentment.NEEDS + [Contentment.MOOD]:
 		shown.append("NEED_%s_MET" % need.to_upper())
 		shown.append("NEED_%s_MISSING" % need.to_upper())
 	for season: String in Main.Chapter.Calendar.SEASONS:
@@ -149,6 +153,17 @@ func _open_title() -> void:
 func _run_days(count: int) -> void:
 	for day in count:
 		_main.run_day()
+		var story := _main.chapter.story
+		if not story.open_card.is_empty() and not _main.chapter.is_over():
+			check(_main.hud.dialog.visible, "the card is shown: " + story.open_card)
+			_first_free_button().pressed.emit()
+
+
+func _first_free_button() -> Button:
+	for button: Button in _main.hud.dialog.find_children("*", "Button", true, false):
+		if not button.disabled:
+			return button
+	return null
 
 
 ## Presses the button with this text in the open dialog.

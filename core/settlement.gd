@@ -27,12 +27,23 @@ const SAVE_SCHEMA := {
 	"trouble_checks": { "type": DataReader.AMOUNTS },
 	"trouble_seen": { "type": DataReader.TEXTS },
 	"troubles_today": { "type": DataReader.TEXTS },
+	"moods": { "type": DataReader.RECORDS, "default": [], "schema": {
+		"points": { "type": DataReader.WHOLE_NUMBER },
+		"days": { "type": DataReader.WHOLE_NUMBER, "min": 1 },
+	} },
+	"permits": { "type": DataReader.TEXTS, "default": [] },
 }
 
 ## Refusals in addition to those of Placement.
 const NO_FAMILY := "no_family"
 const COST := "cost"
 const LIMIT := "limit"
+const PERMIT := "permit"
+
+## What bonus_percent can change.
+const BONUS_COST := "cost"
+const BONUS_DEFENCE := "defence"
+const BONUS_DUES := "dues"
 
 ## Troubles that make families leave.
 const HOMELESS := "homeless"
@@ -61,6 +72,12 @@ var free_until_year: int
 var buildings: Array[Dictionary] = []
 ## Troubles that occurred on the last day.
 var troubles_today: Array[String] = []
+## Passing joys and worries: records with "points" of contentment and the "days" they still last.
+var moods: Array[Dictionary] = []
+## Buildings with a "permit" can only be built once it is in here.
+var permits: Array[String] = []
+## Changes in percent from outside, such as { BONUS_COST: -25 }. Not saved.
+var bonus_percent := {}
 
 var _definitions: Dictionary
 var _rules: Dictionary
@@ -86,6 +103,8 @@ func _init(new_calendar: Calendar, new_grid: TileGrid, definitions: Dictionary, 
 ## Returns Placement.OK or the first reason why this cannot be built here now.
 func check_build(type: String, position: Vector2i) -> String:
 	var definition: Dictionary = _definitions[type]
+	if not is_permitted(type):
+		return PERMIT
 	if definition.limit > 0 and count_of(type) >= definition.limit:
 		return LIMIT
 	var reason := Placement.check_site(grid, buildings, definition, position)
@@ -93,15 +112,27 @@ func check_build(type: String, position: Vector2i) -> String:
 		return reason
 	if definition.workers > free_families():
 		return NO_FAMILY
-	return Placement.OK if stores.can_pay(definition.cost) else COST
+	return Placement.OK if stores.can_pay(cost_of(type)) else COST
 
 
 func build(type: String, position: Vector2i) -> String:
 	var reason := check_build(type, position)
 	if reason == Placement.OK:
-		stores.pay(_definitions[type].cost)
+		stores.pay(cost_of(type))
 		add_building(type, position)
 	return reason
+
+
+func is_permitted(type: String) -> bool:
+	return _definitions[type].permit.is_empty() or _definitions[type].permit in permits
+
+
+## The cost with the current bonus, rounded up.
+func cost_of(type: String) -> Dictionary:
+	var cost := {}
+	for resource: String in _definitions[type].cost:
+		cost[resource] = ceili(_with_bonus(_definitions[type].cost[resource], BONUS_COST))
+	return cost
 
 
 ## How well a building would work at this place, from 0 to 1.
@@ -123,12 +154,16 @@ func add_building(type: String, position: Vector2i) -> void:
 
 ## Gives back half of the cost, rounded down. What no longer fits into the stores stays there.
 func demolish(building: Dictionary) -> void:
-	var definition: Dictionary = _definitions[building.type]
-	buildings.erase(building)
-	stores.capacity -= definition.storage
+	remove(building)
 	var back := refund(building.type)
 	for resource: String in back:
 		stores.add(resource, back[resource])
+
+
+## Takes a building away without giving anything back.
+func remove(building: Dictionary) -> void:
+	buildings.erase(building)
+	stores.capacity -= _definitions[building.type].storage
 
 
 func refund(type: String) -> Dictionary:
@@ -194,17 +229,27 @@ func working_buildings() -> Array[Dictionary]:
 
 ## The points of each need, see Contentment.
 func contentment_points() -> Dictionary:
-	return Contentment.points({
+	var points := Contentment.points({
 		Contentment.HOME: homeless_families() == 0,
 		Contentment.FOOD: not _is_troubled(HUNGER),
 		Contentment.WARMTH: not _is_troubled(COLD),
 		Contentment.COMMUNITY: _sum_of("community") > 0,
 		Contentment.FREEDOM: is_free(),
 	}, families, _rules.contentment)
+	points[Contentment.MOOD] = 0
+	for mood in moods:
+		points[Contentment.MOOD] += mood.points
+	return points
 
 
 func contentment_target() -> int:
 	return Contentment.target(contentment_points(), _rules.contentment)
+
+
+## Something that pleases or worries the families for some days.
+func add_mood(points: int, days: int) -> void:
+	if points != 0:
+		moods.append({ "points": points, "days": days })
 
 
 ## How many families would come at the start of a season if there were homes for them.
@@ -226,7 +271,26 @@ func end_freedom() -> void:
 
 
 func yearly_dues() -> int:
-	return families * _rules.dues_per_family
+	return roundi(_with_bonus(families * _rules.dues_per_family, BONUS_DUES))
+
+
+# --- Protection ---
+
+## Buildings that protect the settlement, and the families who help to defend it.
+func defence() -> int:
+	@warning_ignore("integer_division")
+	var militia: int = families / _rules.families_per_defender
+	return roundi(_with_bonus(_sum_of("defence") + militia, BONUS_DEFENCE))
+
+
+## Takes a share of all goods that lie in the stores and returns them.
+func lose_share(percent: int) -> Dictionary:
+	var lost := {}
+	for resource: String in stores.all_amounts():
+		var count := roundi(stores.amount(resource) * percent / 100.0)
+		if count > 0:
+			lost[resource] = stores.take(resource, count)
+	return lost
 
 
 # --- Time ---
@@ -241,6 +305,9 @@ func advance_day() -> Array[Dictionary]:
 	if (calendar.elapsed_days + 1) % _rules.trouble_check_days == 0:
 		_check_troubles(events)
 	contentment = int(move_toward(contentment, contentment_target(), 1))
+	for mood in moods:
+		mood.days -= 1
+	moods.assign(moods.filter(func(mood: Dictionary) -> bool: return mood.days > 0))
 	calendar.advance_day()
 	if calendar.day_of_season == 1:
 		_start_season(events)
@@ -270,6 +337,9 @@ func copy() -> RefCounted:
 	other.contentment = contentment
 	other.free_until_year = free_until_year
 	other.buildings = buildings.duplicate(true)
+	other.moods = moods.duplicate(true)
+	other.permits = permits.duplicate()
+	other.bonus_percent = bonus_percent.duplicate()
 	for id: String in _flows:
 		other._flows[id] = _flows[id].copy()
 	other._trouble_seen = _trouble_seen.duplicate()
@@ -296,6 +366,8 @@ func to_save() -> Dictionary:
 		"trouble_checks": _trouble_checks.duplicate(),
 		"trouble_seen": TROUBLES.filter(func(trouble: String) -> bool: return _trouble_seen.get(trouble, false)),
 		"troubles_today": troubles_today.duplicate(),
+		"moods": moods.duplicate(true),
+		"permits": permits.duplicate(),
 	}
 
 
@@ -320,6 +392,8 @@ func restore(save: Dictionary) -> void:
 	for trouble: String in save.trouble_seen:
 		_trouble_seen[trouble] = true
 	troubles_today.assign(save.troubles_today)
+	moods.assign(save.moods.duplicate(true))
+	permits.assign(save.permits)
 
 
 func _start_season(events: Array[Dictionary]) -> void:
@@ -369,7 +443,11 @@ func _harvest() -> Dictionary:
 
 func _eat_and_heat() -> void:
 	troubles_today.clear()
-	if not _use(_rules.food, _flow(HUNGER, families * _rules.food_per_family)):
+	var food: int = families * _rules.food_per_family
+	if calendar.season == Calendar.WINTER and stores.amount(_rules.preservative) > 0:
+		_use(_rules.preservative, _flow("preserve", families * _rules.preservative_per_family))
+		food = roundi(food * (100 - _rules.food_saved_percent) / 100.0)
+	if not _use(_rules.food, _flow(HUNGER, food)):
 		troubles_today.append(HUNGER)
 	if calendar.season == Calendar.WINTER:
 		var homes := families - homeless_families()
@@ -410,6 +488,10 @@ func _flow(id: String, per_season: int) -> int:
 	if not _flows.has(id):
 		_flows[id] = Flow.new()
 	return _flows[id].next_day(per_season, calendar.days_per_season)
+
+
+func _with_bonus(value: int, bonus: String) -> float:
+	return value * (100 + bonus_percent.get(bonus, 0)) / 100.0
 
 
 func _sum_of(field: String) -> int:

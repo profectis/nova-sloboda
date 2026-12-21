@@ -25,6 +25,7 @@ static func create() -> Theme:
 	theme.set_type_variation(SMALL_PRINT, "Label")
 	theme.set_font("font", SMALL_PRINT, _with_wider_spaces(REGULAR))
 	theme.set_constant("line_spacing", "Label", 5)
+	theme.set_constant("line_spacing", "Button", 5)
 	theme.set_stylebox("panel", "PanelContainer", embroidered(12, 22))
 	theme.set_type_variation(PLAIN, "PanelContainer")
 	theme.set_stylebox("panel", PLAIN, _box(Palette.LIME_WHITE, Palette.BLACK_EARTH, 10))
@@ -40,6 +41,8 @@ static func create() -> Theme:
 
 	theme.set_stylebox("normal", "Button", _box(Palette.mix(Palette.LIME_WHITE, Color.WHITE, 0.6), Palette.BLACK_EARTH, 8))
 	theme.set_stylebox("hover", "Button", _box(Palette.mix(Palette.STRAW, Palette.LIME_WHITE, 0.6), Palette.BLACK_EARTH, 8))
+	theme.set_stylebox("disabled", "Button", _box(Palette.LIME_WHITE, Palette.mix(Palette.LIME_WHITE, Palette.BLACK_EARTH, 0.35), 8))
+	theme.set_color("font_disabled_color", "Button", Palette.mix(Palette.LIME_WHITE, Palette.BLACK_EARTH, 0.5))
 	var chosen := _box(Palette.mix(Palette.STRAW, Palette.LIME_WHITE, 0.4), Palette.KALYNA_RED, 8)
 	for state: String in ["pressed", "hover_pressed"]:
 		theme.set_stylebox(state, "Button", chosen)

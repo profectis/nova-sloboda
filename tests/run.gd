@@ -1,6 +1,7 @@
 extends SceneTree
 ## Headless test runner. Start it with tools/test.sh or tools/test.ps1.
 ## Exit code 0 only if at least one test ran and all of them passed.
+## With "-- 2/3" it only runs the second of three parts, so that parts can run at the same time.
 
 const TestCase := preload("res://tests/support/test_case.gd")
 const ErrorCatcher := preload("res://tests/support/error_catcher.gd")
@@ -15,9 +16,15 @@ var _failed := 0
 func _process(_delta: float) -> bool:
 	quit(1) # Stays the result if the runner itself breaks before the end.
 	OS.add_logger(_catcher)
+	var part := PackedInt32Array([1, 1])
+	if not OS.get_cmdline_user_args().is_empty():
+		part = Array(OS.get_cmdline_user_args()[0].split("/")).map(func(number: String) -> int: return int(number))
+	var number := 0
 	for file in DirAccess.get_files_at(TEST_DIR):
 		if file.begins_with("test_") and file.ends_with(".gd"):
-			_run_file(file)
+			number += 1
+			if number % part[1] == part[0] % part[1]:
+				_run_file(file)
 	OS.remove_logger(_catcher)
 
 	print("\n%d passed, %d failed" % [_passed, _failed])
