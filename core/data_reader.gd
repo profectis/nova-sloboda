@@ -3,7 +3,7 @@ extends RefCounted
 ## Problems are collected in `errors`, so one run reports all of them.
 ##
 ## A schema maps each field to a rule with one of the types below. Numbers can have a limit
-## ("min" or "above"), RECORDS need the "schema" of their entries. A field is required
+## ("min" or "above"), RECORD and RECORDS need the "schema" of their fields. A field is required
 ## unless its rule has a "default". Unknown fields are errors, which catches typos.
 
 const TEXT := "text"
@@ -13,6 +13,7 @@ const FLAG := "flag" ## true or false
 const AMOUNTS := "amounts" ## IDs with whole numbers from 0
 const TEXTS := "texts" ## list of texts
 const TEXT_BY_ID := "text by id"
+const RECORD := "record"
 const RECORDS := "records" ## list of records
 
 var errors: PackedStringArray = []
@@ -112,6 +113,8 @@ func _check_value(value: Variant, source: String, where: String, rule: Dictionar
 				return []
 			return range(value.size()).map(func(i: int) -> String:
 				return _check_text(value[i], source, "%s[%d]" % [where, i]))
+		RECORD:
+			return _check_record(value, source, where, rule.schema)
 		RECORDS:
 			if not value is Array:
 				add_error(source, where, "must be a list in [ ]")

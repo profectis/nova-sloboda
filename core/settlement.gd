@@ -8,6 +8,26 @@ const Flow := preload("res://core/flow.gd")
 const Placement := preload("res://core/placement.gd")
 const Stores := preload("res://core/stores.gd")
 const TileGrid := preload("res://core/tile_grid.gd")
+const DataReader := preload("res://core/data_reader.gd")
+
+## The content of to_save(). Everything else follows from it.
+const SAVE_SCHEMA := {
+	"elapsed_days": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"families": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"contentment": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"free_until_year": { "type": DataReader.WHOLE_NUMBER, "min": 0 },
+	"stock": { "type": DataReader.AMOUNTS },
+	"buildings": { "type": DataReader.RECORDS, "schema": {
+		"type": { "type": DataReader.TEXT },
+		"x": { "type": DataReader.WHOLE_NUMBER },
+		"y": { "type": DataReader.WHOLE_NUMBER },
+		"sown": { "type": DataReader.FLAG },
+	} },
+	"flows": { "type": DataReader.AMOUNTS },
+	"trouble_checks": { "type": DataReader.AMOUNTS },
+	"trouble_seen": { "type": DataReader.TEXTS },
+	"troubles_today": { "type": DataReader.TEXTS },
+}
 
 ## Refusals in addition to those of Placement.
 const NO_FAMILY := "no_family"
@@ -188,8 +208,10 @@ func contentment_target() -> int:
 
 
 ## How many families would come at the start of a season if there were homes for them.
-## Nobody moves to a place where people are hungry or cold.
+## Nobody moves to an abandoned place or where people are hungry or cold.
 func willing_newcomers() -> int:
+	if families == 0:
+		return 0
 	if contentment < _rules.contentment_for_newcomers or _is_troubled(HUNGER) or _is_troubled(COLD):
 		return 0
 	var most: int = _rules.newcomers_in_freedom if is_free() else _rules.newcomers_with_dues
@@ -255,6 +277,51 @@ func copy() -> RefCounted:
 	other._trouble_seen = _trouble_seen.duplicate()
 	other._trouble_checks = _trouble_checks.duplicate()
 	return other
+
+
+# --- Saving ---
+
+## Everything that changes during the game, as plain values for JSON.
+func to_save() -> Dictionary:
+	var flows := {}
+	for id: String in _flows:
+		flows[id] = _flows[id].rest
+	return {
+		"elapsed_days": calendar.elapsed_days,
+		"families": families,
+		"contentment": contentment,
+		"free_until_year": free_until_year,
+		"stock": stores.all_amounts(),
+		"buildings": buildings.map(func(building: Dictionary) -> Dictionary: return {
+			"type": building.type, "x": building.area.position.x, "y": building.area.position.y, "sown": building.sown }),
+		"flows": flows,
+		"trouble_checks": _trouble_checks.duplicate(),
+		"trouble_seen": TROUBLES.filter(func(trouble: String) -> bool: return _trouble_seen.get(trouble, false)),
+		"troubles_today": troubles_today.duplicate(),
+	}
+
+
+## Restores a checked record from to_save() into a new settlement.
+func restore(save: Dictionary) -> void:
+	calendar.elapsed_days = save.elapsed_days
+	families = save.families
+	contentment = save.contentment
+	free_until_year = save.free_until_year
+	buildings.clear()
+	stores.capacity = _rules.base_storage
+	for building: Dictionary in save.buildings:
+		add_building(building.type, Vector2i(building.x, building.y))
+		buildings[-1].sown = building.sown
+	stores.set_amounts(save.stock)
+	_flows.clear()
+	for id: String in save.flows:
+		_flows[id] = Flow.new()
+		_flows[id].rest = save.flows[id]
+	_trouble_checks = save.trouble_checks.duplicate()
+	_trouble_seen.clear()
+	for trouble: String in save.trouble_seen:
+		_trouble_seen[trouble] = true
+	troubles_today.assign(save.troubles_today)
 
 
 func _start_season(events: Array[Dictionary]) -> void:

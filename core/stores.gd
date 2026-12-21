@@ -51,6 +51,15 @@ func pay(cost: Dictionary) -> bool:
 	return true
 
 
+func all_amounts() -> Dictionary:
+	return _amounts.duplicate()
+
+
+## Replaces everything, regardless of the capacity.
+func set_amounts(amounts: Dictionary) -> void:
+	_amounts = amounts.duplicate()
+
+
 func copy() -> RefCounted:
 	var other: RefCounted = get_script().new(capacity, _unlimited)
 	other._amounts = _amounts.duplicate()
