@@ -1,15 +1,30 @@
 extends RefCounted
 ## Linen panels with embroidery, a dark frame and kalyna red accents.
 
+const BOLD := preload("res://game/ui/fonts/pixel-ultima-bold.ttf")
+const REGULAR := preload("res://game/ui/fonts/pixel-ultima-regular.ttf")
 const EmbroideredBox := preload("res://game/ui/embroidered_box.gd")
+const ExtraGlyphs := preload("res://game/ui/fonts/extra_glyphs.gd")
 const Palette := preload("res://game/world/palette.gd")
 
 const PLAIN := "PlainPanel" ## Type variation without embroidery, for hints
+const SMALL_PRINT := "SmallPrint" ## Type variation of Label for explanations
+## The pixel font is only sharp in multiples of 16.
+const TEXT_SIZE := 16
+const HEADING_SIZE := 32
+const TITLE_SIZE := 96
 
 
 static func create() -> Theme:
 	var theme := Theme.new()
-	theme.default_font_size = 17
+	for font: FontFile in [BOLD, REGULAR]:
+		if font.fallbacks.is_empty():
+			font.fallbacks = [ExtraGlyphs.create()]
+	theme.default_font = _with_wider_spaces(BOLD)
+	theme.default_font_size = TEXT_SIZE
+	theme.set_type_variation(SMALL_PRINT, "Label")
+	theme.set_font("font", SMALL_PRINT, _with_wider_spaces(REGULAR))
+	theme.set_constant("line_spacing", "Label", 5)
 	theme.set_stylebox("panel", "PanelContainer", embroidered(12, 22))
 	theme.set_type_variation(PLAIN, "PanelContainer")
 	theme.set_stylebox("panel", PLAIN, _box(Palette.LIME_WHITE, Palette.BLACK_EARTH, 10))
@@ -31,6 +46,14 @@ static func create() -> Theme:
 	for color: String in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
 		theme.set_color(color, "Button", Palette.BLACK_EARTH)
 	return theme
+
+
+## The spaces of the font are so narrow that words run together.
+static func _with_wider_spaces(font: FontFile) -> FontVariation:
+	var variation := FontVariation.new()
+	variation.base_font = font
+	variation.spacing_space = 3
+	return variation
 
 
 static func embroidered(side_margin: int, end_margin: int) -> EmbroideredBox:

@@ -6,6 +6,7 @@ const Chapter := preload("res://game/chapter.gd")
 const GameData := preload("res://game/game_data.gd")
 const Ground := preload("res://game/world/ground.gd")
 const Icons := preload("res://game/ui/icons.gd")
+const UiTheme := preload("res://game/ui/ui_theme.gd")
 
 var _data := GameData.new()
 
@@ -27,6 +28,21 @@ func test_icons_are_rectangles_of_known_colors() -> void:
 func test_every_resource_has_an_icon() -> void:
 	for id: String in _data.resources:
 		check(Icons.has(id), "icon for " + id)
+
+
+func test_fonts_have_every_character() -> void:
+	UiTheme.create()
+	var needed := "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯабвгґдеєжзиіїйклмнопрстуфхцчшщьюяʼ«»—"
+	needed += FileAccess.get_file_as_string("res://locale/strings.csv").replace("\n", "").replace("\r", "")
+	for font: FontFile in [UiTheme.BOLD, UiTheme.REGULAR]:
+		var extra: FontFile = font.fallbacks[0]
+		var missing := ""
+		for character in needed:
+			if not font.has_char(character.unicode_at(0)) and not extra.has_char(character.unicode_at(0)) and not character in missing:
+				missing += character
+		check_eq(missing, "", "characters missing in " + font.resource_path.get_file())
+	for size: int in [UiTheme.TEXT_SIZE, UiTheme.HEADING_SIZE, UiTheme.TITLE_SIZE]:
+		check_eq(size % 16, 0, "font size %d is sharp" % size)
 
 
 func test_ground_picture_covers_the_map() -> void:

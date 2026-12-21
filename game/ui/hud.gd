@@ -18,9 +18,9 @@ const UiTheme := preload("res://game/ui/ui_theme.gd")
 const DEMOLISH := "demolish" ## Tool besides the building types
 const SPEEDS: Array[int] = [0, 1, 2, 4]
 const MAX_MESSAGES := 5
-const SIDE_WIDTH := 300
+const SIDE_WIDTH := 324
 const SILVER := "silver"
-const TOP := 84 ## Where the side panels begin
+const TOP := 74 ## Where the side panels begin
 const OUTLOOK_ICONS := { "homeless": "home", "cold": "wood", "hunger": "grain" }
 
 var dialog := Dialog.new()
@@ -221,7 +221,7 @@ func _build_top_bar(root: Control) -> void:
 	row.add_theme_constant_override("separation", 22)
 	panel.add_child(row)
 	_place.add_theme_color_override("font_color", Palette.KALYNA_RED)
-	_place.add_theme_font_size_override("font_size", 22)
+	_place.add_theme_font_size_override("font_size", UiTheme.HEADING_SIZE)
 	row.add_child(_with_icon("flower", _place))
 	for id: String in _resources:
 		_goods[id] = Label.new()
@@ -263,7 +263,7 @@ func _build_state(root: Control) -> void:
 	column.add_child(_wrapping(_missing_needs, ""))
 	column.add_child(HSeparator.new())
 	column.add_child(_wrapping(_freedom, ""))
-	_freedom_info.add_theme_font_size_override("font_size", 14)
+	_freedom_info.theme_type_variation = UiTheme.SMALL_PRINT
 	column.add_child(_wrapping(_freedom_info, ""))
 	_end_freedom = _button(tr("FREEDOM_END"), func() -> void: end_freedom_chosen.emit())
 	column.add_child(_end_freedom)
@@ -342,7 +342,7 @@ func _build_tool(id: String, number: int) -> Control:
 	column.add_child(costs)
 	var key := Label.new()
 	key.text = str(number)
-	key.add_theme_font_size_override("font_size", 14)
+	key.theme_type_variation = UiTheme.SMALL_PRINT
 	key.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	content.add_child(key)
 	return tool

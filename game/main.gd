@@ -12,6 +12,7 @@ const Placement := preload("res://core/placement.gd")
 const SaveFiles := preload("res://game/save_files.gd")
 const Settlement := preload("res://core/settlement.gd")
 const SettlementView := preload("res://game/world/settlement_view.gd")
+const UiTheme := preload("res://game/ui/ui_theme.gd")
 const VillageLife := preload("res://game/world/village_life.gd")
 
 const PLACE := "dykanka"
@@ -176,7 +177,7 @@ func _open_title() -> void:
 		options[tr("MENU_CONTINUE").format({ "date": hud.date_text(saved.settlement) })] = load_game.bind(slot)
 	options[tr("MENU_NEW")] = _begin_new_game
 	options[tr("MENU_QUIT_TITLE")] = get_tree().quit
-	_open_dialog(tr("GAME_TITLE"), tr("GAME_SUBTITLE"), options, false, 64)
+	_open_dialog(tr("GAME_TITLE"), tr("GAME_SUBTITLE"), options, false, UiTheme.TITLE_SIZE)
 	_is_title_open = true
 	hud.show_panels(false)
 
@@ -232,7 +233,7 @@ func _end_freedom() -> void:
 
 
 ## Time stands still while a dialog is open.
-func _open_dialog(title: String, text: String, options: Dictionary, can_cancel := true, title_size := 26) -> void:
+func _open_dialog(title: String, text: String, options: Dictionary, can_cancel := true, title_size := UiTheme.HEADING_SIZE) -> void:
 	_speed_before_dialog = 0 if chapter.is_over() else clock.speed
 	set_speed(0)
 	_dragging = false

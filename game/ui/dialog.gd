@@ -5,6 +5,7 @@ signal closed
 
 const Icons := preload("res://game/ui/icons.gd")
 const Palette := preload("res://game/world/palette.gd")
+const UiTheme := preload("res://game/ui/ui_theme.gd")
 
 var _can_cancel := false
 var _title := Label.new()
@@ -19,11 +20,14 @@ func _init() -> void:
 	var panel := PanelContainer.new()
 	add_child(panel)
 	var column := VBoxContainer.new()
-	column.custom_minimum_size.x = 460
+	column.custom_minimum_size.x = 540
 	column.add_theme_constant_override("separation", 14)
 	panel.add_child(column)
 	var heading := HBoxContainer.new()
-	column.add_child(heading)
+	var room := MarginContainer.new() # Between the embroidery and large titles
+	room.add_theme_constant_override("margin_top", 10)
+	column.add_child(room)
+	room.add_child(heading)
 	heading.add_child(_flower())
 	heading.add_child(_title)
 	heading.add_child(_flower())
@@ -37,7 +41,7 @@ func _init() -> void:
 
 
 ## `options` maps button texts to what they do after the dialog has closed.
-func open(title: String, text: String, options: Dictionary, can_cancel := true, title_size := 26) -> void:
+func open(title: String, text: String, options: Dictionary, can_cancel := true, title_size := UiTheme.HEADING_SIZE) -> void:
 	_title.add_theme_font_size_override("font_size", title_size)
 	_can_cancel = can_cancel
 	_title.text = title

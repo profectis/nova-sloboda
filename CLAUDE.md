@@ -89,8 +89,8 @@ Rules:
   plural API (Godot: `tr_n()` and the `?plural` CSV column), never `if count == 1`.
   Further plural forms follow in rows with an empty key; the `?pluralrule` row holds the rules of both languages.
 - UI must tolerate ~40 % longer text: no fixed-width labels, let panels grow or wrap.
-- Font: a pixel font that covers Ґ Є І Ї and the apostrophe ʼ (e.g. Public Pixel CC0, Pixel Ultima OFL).
-  Include its licence file in the repo.
+- Font: Pixel Ultima (OFL, licence in `game/ui/fonts/`), only in multiples of 16. It lacks ʼ and →, which come from
+  `extra_glyphs.gd`. Add further missing characters there; a test checks all texts and the Ukrainian alphabet.
 
 ## Setting glossary (use these spellings)
 | Term | Meaning |
