@@ -185,9 +185,12 @@ func _ask_for_new_game() -> void:
 
 
 func _ask_to_end_freedom() -> void:
-	var text := tr("FREEDOM_CONFIRM_TEXT").format({ "amount": chapter.settlement.yearly_dues(),
-			"with_dues": _data.economy.newcomers_with_dues, "in_freedom": _data.economy.newcomers_in_freedom })
-	_open_dialog(tr("FREEDOM_CONFIRM_TITLE"), text,
+	var values := { "amount": chapter.settlement.yearly_dues(), "year": chapter.settlement.free_until_year,
+			"with_dues": _data.economy.newcomers_with_dues, "in_freedom": _data.economy.newcomers_in_freedom }
+	var lines := PackedStringArray()
+	for key: String in ["FREEDOM_CONFIRM_GAIN", "FREEDOM_CONFIRM_LOSS", "FREEDOM_CONFIRM_FINAL"]:
+		lines.append(tr(key).format(values))
+	_open_dialog(tr("FREEDOM_CONFIRM_TITLE"), "\n\n".join(lines),
 			{ tr("FREEDOM_CONFIRM_YES"): _end_freedom, tr("HUD_CANCEL"): func() -> void: pass })
 
 

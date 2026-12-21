@@ -17,6 +17,7 @@ const DEMOLISH := "demolish" ## Tool besides the building types
 const SPEEDS: Array[int] = [0, 1, 2, 4]
 const MAX_MESSAGES := 5
 const SIDE_WIDTH := 300
+const SILVER := "silver"
 
 var dialog := Dialog.new()
 
@@ -32,6 +33,7 @@ var _contentment := Label.new()
 var _missing_needs := Label.new()
 var _newcomers := Label.new()
 var _freedom := Label.new()
+var _freedom_info := Label.new()
 var _end_freedom: Button
 var _messages := VBoxContainer.new()
 var _tool_buttons := {}
@@ -71,6 +73,8 @@ func refresh(settlement: Settlement) -> void:
 	_refresh_outlook(settlement)
 	_refresh_contentment(settlement)
 	_end_freedom.visible = settlement.is_free()
+	_freedom_info.visible = settlement.is_free()
+	_freedom_info.text = freedom_info(settlement)
 	if settlement.is_free():
 		_freedom.text = tr("FREEDOM_UNTIL").format({ "year": settlement.free_until_year })
 	else:
@@ -122,6 +126,16 @@ func tool_info(id: String) -> String:
 	var building: Dictionary = _buildings[id]
 	return tr(building.info).format({ "storage": building.storage,
 			"harvest": building.harvest.values().max(), "produces": building.produces.values().max() })
+
+
+## Explains the freedom from dues, and points out when it stands in the way of a church.
+func freedom_info(settlement: Settlement) -> String:
+	if settlement.contentment_points()[Contentment.COMMUNITY] < 0:
+		for building: Dictionary in _buildings.values():
+			var cost: int = building.cost.get(SILVER, 0)
+			if building.community > 0 and settlement.stores.amount(SILVER) < cost:
+				return tr("FREEDOM_ADVICE").format({ "cost": cost })
+	return tr("FREEDOM_ABOUT")
 
 
 func demolish_text(type: String, refund: Dictionary) -> String:
@@ -218,6 +232,8 @@ func _build_state(root: Control) -> void:
 	column.add_child(_wrapping(_missing_needs, ""))
 	column.add_child(HSeparator.new())
 	column.add_child(_wrapping(_freedom, ""))
+	_freedom_info.add_theme_font_size_override("font_size", 14)
+	column.add_child(_wrapping(_freedom_info, ""))
 	_end_freedom = _button(tr("FREEDOM_END"), func() -> void: end_freedom_chosen.emit())
 	column.add_child(_end_freedom)
 

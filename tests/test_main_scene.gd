@@ -64,6 +64,15 @@ func test_ending_the_freedom_needs_a_confirmation() -> void:
 	check_eq(_main.chapter.settlement.is_free(), false, "free after confirming")
 
 
+func test_the_freedom_is_explained() -> void:
+	var settlement := _main.chapter.settlement
+	check_eq(_main.hud.freedom_info(settlement), _main.tr("FREEDOM_ABOUT"), "small settlement")
+	settlement.families = 11
+	check(_main.hud.freedom_info(settlement).contains("20 silver"), "church is wanted but silver is missing")
+	settlement.stores.add("silver", 20)
+	check_eq(_main.hud.freedom_info(settlement), _main.tr("FREEDOM_ABOUT"), "enough silver")
+
+
 func test_saved_game_is_offered_after_closing() -> void:
 	check(not _main.hud.dialog.visible, "no start dialog without saved games")
 	_run_days(35)
