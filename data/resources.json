@@ -1,0 +1,4 @@
+{
+	"grain": { "name": "RESOURCE_GRAIN_NAME" },
+	"wood": { "name": "RESOURCE_WOOD_NAME" }
+}

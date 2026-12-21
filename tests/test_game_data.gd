@@ -1,0 +1,35 @@
+extends "res://tests/support/test_case.gd"
+
+const GameData := preload("res://game/game_data.gd")
+
+
+func test_shipped_data_is_valid() -> void:
+	var data := GameData.new()
+	data.load_all()
+	check_eq(data.errors, PackedStringArray(), "errors in data/")
+
+
+func test_unknown_resources_are_reported() -> void:
+	var data := GameData.new()
+	data.load_all("res://tests/fixtures/unknown_resource")
+	check_eq(data.errors, PackedStringArray([
+		"res://tests/fixtures/unknown_resource/buildings.json: hut.cost.wod is not a resource from resources.json",
+		"res://tests/fixtures/unknown_resource/start_places.json: village.stock.gold is not a resource from resources.json",
+	]), "errors")
+
+
+func test_all_names_have_an_english_text() -> void:
+	var texts := {}
+	var file := FileAccess.open("res://locale/strings.csv", FileAccess.READ)
+	while not file.eof_reached():
+		var line := file.get_csv_line()
+		if line.size() > 1:
+			check(not texts.has(line[0]), "key %s exists only once" % line[0])
+			texts[line[0]] = line[1]
+
+	var data := GameData.new()
+	data.load_all()
+	for table: Dictionary in [data.resources, data.buildings, data.start_places]:
+		for id: String in table:
+			var key: String = table[id].name
+			check(not texts.get(key, "").is_empty(), "%s has an English text in strings.csv" % key)

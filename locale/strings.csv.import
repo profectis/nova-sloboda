@@ -6,7 +6,10 @@ uid="uid://ck303rhxei4ma"
 
 [deps]
 
+files=["res://locale/strings.en.translation"]
+
 source_file="res://locale/strings.csv"
+dest_files=["res://locale/strings.en.translation"]
 
 [params]
 
